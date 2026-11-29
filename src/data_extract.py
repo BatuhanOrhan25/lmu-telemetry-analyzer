@@ -13,11 +13,75 @@ from pathlib import Path
 import duckdb
 
 
+CHANNELS = [
+    "Ground Speed", "Throttle Pos", "Brake Pos", "Steering Pos", "Engine RPM",
+    "Lap Dist", "Total Dist", "G Force Lat", "G Force Long", "GPS Latitude",
+    "GPS Longitude", "Path Lateral", "Fuel Level", "Wheel Speed", "Brakes Force",
+    "Tyres Wear", "TyresPressure", "TyresTempCentre", "TyresTempLeft",
+    "TyresTempRight", "Track Temperature", "Ambient Temperature",
+]
+
+EVENTS = [
+    "Lap", "Lap Time", "Best LapTime", "Current LapTime", "Gear",
+    "Current Sector", "Last Sector1", "Last Sector2", "In Pits",
+    "Brake Bias Rear", "TyresCompound", "Yellow Flag State",
+]
+
+
 DEFAULT_DATABASE = (
     Path(__file__).resolve().parents[1]
     / "data"
     / "Circuit de Spa-Francorchamps_R_2026-11-29T12_58_50Z.duckdb"
 )
+
+
+def extract_data(database=DEFAULT_DATABASE):
+    """Load selected tables unchanged, with units and channel frequencies.
+
+    Each channels/events entry is a pandas DataFrame. Channels retain their
+    own sampling rate; events retain their explicit ts column.
+    """
+    database = Path(database).resolve(strict=True)
+    with duckdb.connect(str(database), read_only=True) as connection:
+        available = {row[0] for row in connection.execute("SHOW TABLES").fetchall()}
+        missing = set(CHANNELS + EVENTS) - available
+        if missing:
+            raise ValueError(f"Missing tables: {', '.join(sorted(missing))}")
+        channel_info = {
+            name: {"frequency": frequency, "unit": unit}
+            for name, frequency, unit in connection.execute(
+                'SELECT * FROM "channelsList"'
+            ).fetchall()
+        }
+        event_units = dict(connection.execute('SELECT * FROM "eventsList"').fetchall())
+        return {
+            "recording_start": connection.execute(
+                'SELECT value FROM "GPS Time" LIMIT 1'
+            ).fetchone()[0],
+            "channels": {
+                name: connection.execute(f"SELECT * FROM {identifier(name)}").fetchdf()
+                for name in CHANNELS
+            },
+            "events": {
+                name: connection.execute(f"SELECT * FROM {identifier(name)}").fetchdf()
+                for name in EVENTS
+            },
+            "channel_info": {name: channel_info[name] for name in CHANNELS},
+            "event_units": {name: event_units.get(name, "") for name in EVENTS},
+            "metadata": dict(connection.execute('SELECT * FROM "metadata"').fetchall()),
+        }
+
+
+def get_lap_bounds(data, lap_number):
+    """Return stored session timestamps for a complete lap's [start, end)."""
+    laps = data["events"]["Lap"].sort_values("ts").reset_index(drop=True)
+    matches = laps.index[laps["value"] == lap_number]
+    if len(matches) != 1:
+        raise ValueError(f"Expected one start for lap {lap_number}; found {len(matches)}")
+    index = matches[0]
+    if index + 1 >= len(laps):
+        raise ValueError(f"Lap {lap_number} has no recorded end boundary")
+    return float(laps.loc[index, "ts"]), float(laps.loc[index + 1, "ts"])
 
 
 def identifier(name):
@@ -47,7 +111,7 @@ def export(database, output_dir):
         with report_path.open("w", encoding="utf-8") as report, full_path.open(
             "w", encoding="utf-8", newline=""
         ) as full:
-            for stream in (report, full):
+            for stream in (report,):
                 stream.write(f"TELEMETRY EXPORT\nSource: {database}\n\n")
                 stream.write(
                     "Values and units are preserved as stored. ts is the stored event timestamp.\n"
@@ -74,12 +138,13 @@ def export(database, output_dir):
                     details += f"Sampling frequency: {frequency} Hz | Unit: {unit or '(unspecified)'}\n"
                 elif table in events:
                     details += f"Event channel | Unit: {events[table] or '(unspecified)'}\n"
-                full.write(heading + details)
+                full.write(f"[{table}]\n")
                 writer = csv.writer(full, delimiter="\t", lineterminator="\n")
                 writer.writerow([name for name, _ in columns])
                 # Fetch bounded batches instead of loading the recording into memory.
                 while batch := cursor.fetchmany(8192):
                     writer.writerows([[display(v) for v in row] for row in batch])
+                full.write("\n")
                 report.write(heading + details)
                 if table == "metadata":
                     report.write("Metadata is shown above; complete car setup follows below.\n")
