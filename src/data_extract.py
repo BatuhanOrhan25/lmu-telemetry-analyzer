@@ -12,6 +12,9 @@ from pathlib import Path
 
 import duckdb
 
+# Compatibility for callers using the original extraction API.
+from data_process import get_lap_bounds, get_laps
+
 
 CHANNELS = [
     "Ground Speed", "Throttle Pos", "Brake Pos", "Steering Pos", "Engine RPM",
@@ -70,43 +73,6 @@ def extract_data(database=DEFAULT_DATABASE):
             "event_units": {name: event_units.get(name, "") for name in EVENTS},
             "metadata": dict(connection.execute('SELECT * FROM "metadata"').fetchall()),
         }
-
-
-def get_lap_bounds(data, lap_number):
-    """Return stored session timestamps for a complete lap's [start, end)."""
-    laps = data["events"]["Lap"].sort_values("ts").reset_index(drop=True)
-    matches = laps.index[laps["value"] == lap_number]
-    if len(matches) != 1:
-        raise ValueError(f"Expected one start for lap {lap_number}; found {len(matches)}")
-    index = matches[0]
-    if index + 1 >= len(laps):
-        raise ValueError(f"Lap {lap_number} has no recorded end boundary")
-    return float(laps.loc[index, "ts"]), float(laps.loc[index + 1, "ts"])
-
-
-def get_laps(data):
-    """Describe every recorded lap, including the out lap and final partial lap."""
-    boundaries = data["events"]["Lap"].sort_values("ts").reset_index(drop=True)
-    recording_end = max(
-        float(data["recording_start"]) + len(data["channels"][name]) / info["frequency"]
-        for name, info in data["channel_info"].items()
-        if info["frequency"] and info["frequency"] > 0
-    )
-    times = data["events"]["Lap Time"].sort_values("ts")
-    result = []
-    for index, row in boundaries.iterrows():
-        complete = index + 1 < len(boundaries)
-        end = float(boundaries.iloc[index + 1]["ts"]) if complete else recording_end
-        # Lap Time is emitted at the next lap boundary and describes the lap just finished.
-        reported = times.loc[(times["ts"] - end).abs() < 0.1, "value"]
-        duration = float(reported.iloc[-1]) if complete and len(reported) else end - float(row["ts"])
-        result.append(dict(number=int(row["value"]), start=float(row["ts"]),
-                           end=end, duration=duration, complete=complete,
-                           out_lap=index == 0, best=False))
-    candidates = [lap for lap in result if lap["complete"] and not lap["out_lap"] and lap["duration"] > 0]
-    if candidates:
-        min(candidates, key=lambda lap: lap["duration"])["best"] = True
-    return result
 
 
 def identifier(name):

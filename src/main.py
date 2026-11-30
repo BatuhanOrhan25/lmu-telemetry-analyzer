@@ -1,44 +1,51 @@
-"""Browse all recorded laps in a separate Matplotlib desktop window."""
+"""Launch the LMU Telemetry Analyzer GUI, or export a lap without Qt."""
 
 import argparse
 from pathlib import Path
 
-from data_extract import DEFAULT_DATABASE, extract_data, get_laps
-
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('database', nargs='?', type=Path, default=DEFAULT_DATABASE)
+    parser.add_argument('database', nargs='?', type=Path, help='Recording to open on startup')
     parser.add_argument('--output-dir', type=Path)
     parser.add_argument('--lap', type=int, help='Initially selected lap (default: best lap)')
     parser.add_argument('--no-show', action='store_true', help='Save a PNG without opening a window')
     args = parser.parse_args()
 
-    import matplotlib
     if args.no_show:
-        matplotlib.use('Agg')
-    from data_plot import browse_laps, lap_label, plot_inputs
+        from data_extract import DEFAULT_DATABASE, extract_data
+        from data_process import get_laps, lap_label
+        from data_plot import plot_inputs
 
-    data = extract_data(args.database)
-    laps = get_laps(data)
-    if not laps:
-        parser.error('No laps found in the recording')
-    for lap in laps:
-        print(lap_label(lap))
-    selected = args.lap
-    if selected is None:
-        selected = next((lap['number'] for lap in laps if lap['best']), laps[0]['number'])
-    if selected not in [lap['number'] for lap in laps]:
-        parser.error(f'Lap {selected} is not in the recording')
-    output_dir = args.output_dir or args.database.parent / 'plots'
-    plot_path = plot_inputs(data, output_dir / f'{args.database.stem}_lap{selected}_inputs.png', selected)
-    print(f'Plot saved to: {plot_path}')
-    if not args.no_show:
-        if matplotlib.get_backend().lower() == 'agg':
-            parser.error('A desktop Matplotlib backend is required for the lap browser. '
-                         'Run in a graphical desktop with Tk or Qt installed, or use --no-show to export only.')
-        browse_laps(data, selected)
+        database = args.database or DEFAULT_DATABASE
+        try:
+            data = extract_data(database)
+            laps = get_laps(data)
+            if not laps:
+                parser.error('No laps found in the recording')
+            for lap in laps:
+                print(lap_label(lap))
+            selected = args.lap
+            if selected is None:
+                selected = next((lap['number'] for lap in laps if lap['best']), laps[0]['number'])
+            output_dir = args.output_dir or database.parent / 'plots'
+            path = plot_inputs(data, output_dir / f'{database.stem}_lap{selected}_inputs.png', selected)
+        except Exception as error:
+            parser.error(str(error))
+        print(f'Plot saved to: {path}')
+        return 0
+
+    from PySide6.QtWidgets import QApplication
+    from gui import TelemetryWindow
+
+    app = QApplication([])
+    app.setApplicationName('LMU Telemetry Analyzer')
+    window = TelemetryWindow(args.output_dir)
+    window.show()
+    if args.database is not None:
+        window.load_database(args.database, args.lap)
+    return app.exec()
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())
