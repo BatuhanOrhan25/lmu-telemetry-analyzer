@@ -84,6 +84,31 @@ def get_lap_bounds(data, lap_number):
     return float(laps.loc[index, "ts"]), float(laps.loc[index + 1, "ts"])
 
 
+def get_laps(data):
+    """Describe every recorded lap, including the out lap and final partial lap."""
+    boundaries = data["events"]["Lap"].sort_values("ts").reset_index(drop=True)
+    recording_end = max(
+        float(data["recording_start"]) + len(data["channels"][name]) / info["frequency"]
+        for name, info in data["channel_info"].items()
+        if info["frequency"] and info["frequency"] > 0
+    )
+    times = data["events"]["Lap Time"].sort_values("ts")
+    result = []
+    for index, row in boundaries.iterrows():
+        complete = index + 1 < len(boundaries)
+        end = float(boundaries.iloc[index + 1]["ts"]) if complete else recording_end
+        # Lap Time is emitted at the next lap boundary and describes the lap just finished.
+        reported = times.loc[(times["ts"] - end).abs() < 0.1, "value"]
+        duration = float(reported.iloc[-1]) if complete and len(reported) else end - float(row["ts"])
+        result.append(dict(number=int(row["value"]), start=float(row["ts"]),
+                           end=end, duration=duration, complete=complete,
+                           out_lap=index == 0, best=False))
+    candidates = [lap for lap in result if lap["complete"] and not lap["out_lap"] and lap["duration"] > 0]
+    if candidates:
+        min(candidates, key=lambda lap: lap["duration"])["best"] = True
+    return result
+
+
 def identifier(name):
     """Quote database identifiers, including channel names containing spaces."""
     return '"' + name.replace('"', '""') + '"'
