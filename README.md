@@ -45,4 +45,33 @@ python -m unittest discover -s tests -v
 
 Qt tests use the offscreen platform. Tests cover sample boundaries, reported lap times, best-lap status, gear carry-forward, repeated plot updates, exports, background loading and failed loads.
 
-Ubuntu needs the Qt platform's system libraries to display a native desktop window. Windows uses the same Python entry point and PySide6 backend. This layout supports future PyInstaller packaging, but executable packaging and validation on Windows are not included yet.
+Ubuntu needs the Qt platform's system libraries to display a native desktop window. Windows uses the same Python entry point and PySide6 backend.
+
+## Windows alpha distribution (v0.1.0-alpha)
+
+The manually triggered **Windows alpha build** workflow in `.github/workflows/windows-build.yml` uses a Windows x64 runner and Python 3.12. Push these files to GitHub, open **Actions → Windows alpha build → Run workflow**, and select the branch to build. When the run succeeds, download the `LMU-Telemetry-Analyzer-v0.1.0-alpha-windows-x64` artifact and extract its ZIP.
+
+Run `LMU-Telemetry-Analyzer-v0.1.0-alpha.exe` directly. Testers do not need Python, pip, or separately installed Python libraries. The console stays open alongside the GUI for alpha debugging. One-file startup may take a little time while bundled dependencies are extracted to a temporary directory.
+
+Use **Open telemetry** to select an external DuckDB recording. Exports go to the location selected in the save dialog; choose a writable folder. No telemetry files, virtual environment, or `data/config.json` are bundled. The application does not read that JSON file: channel frequencies and units come from the database. PyInstaller's package hooks bundle Matplotlib's fonts/data and the required PySide6 libraries and Qt platform plugins.
+
+The executable also supports command-line export from PowerShell:
+
+```powershell
+& ".\LMU-Telemetry-Analyzer-v0.1.0-alpha.exe" "C:\Telemetry\recording.duckdb" --no-show --lap 2 --output-dir "C:\Telemetry\plots"
+```
+
+A frozen headless run requires an explicit external database path. The development-only default recording remains supported when running from Python source.
+
+To build locally, run these commands **on Windows** from the repository root in a clean Python 3.12 virtual environment:
+
+```powershell
+python -m pip install -r requirements-build.txt
+python -m unittest discover -s tests -v
+python -m PyInstaller --clean --noconfirm packaging/windows.spec
+python scripts/smoke_windows_build.py dist/LMU-Telemetry-Analyzer-v0.1.0-alpha.exe
+```
+
+The output is `dist/LMU-Telemetry-Analyzer-v0.1.0-alpha.exe`. Build and runtime dependencies are separate; `requirements-build.txt` includes the canonical runtime `requirements.txt`. The legacy `src/requirements.txt` delegates to that same runtime list.
+
+Before uploading the executable, CI runs the regression tests and tests the frozen app from an unrelated temporary directory containing spaces. It generates a disposable synthetic DuckDB database, checks headless PNG export, and checks that the GUI reaches the loaded-recording window. The synthetic recording is not bundled or uploaded. Real-recording interaction, comparison, zoom/pan, and PNG/PDF/SVG exports should also be checked by Windows alpha testers. This preparation does not claim a completed Windows build until the workflow succeeds.

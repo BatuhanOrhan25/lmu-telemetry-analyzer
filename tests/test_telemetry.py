@@ -6,6 +6,9 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
+from contextlib import redirect_stderr
+from io import StringIO
 
 import numpy as np
 import pandas as pd
@@ -31,6 +34,16 @@ def recording():
 
 
 class TelemetryTests(unittest.TestCase):
+    def test_frozen_headless_requires_external_database(self):
+        from main import main
+        errors = StringIO()
+        with patch.object(sys, 'frozen', True, create=True), \
+             patch.object(sys, 'argv', ['analyzer.exe', '--no-show']), \
+             redirect_stderr(errors), self.assertRaises(SystemExit) as result:
+            main()
+        self.assertEqual(result.exception.code, 2)
+        self.assertIn('Specify a DuckDB telemetry file', errors.getvalue())
+
     def test_best_lap_overlay_uses_relative_time_and_full_duration(self):
         data = recording()
         laps = get_laps(data)

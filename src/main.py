@@ -1,6 +1,7 @@
 """Launch the LMU Telemetry Analyzer GUI, or export a lap without Qt."""
 
 import argparse
+import sys
 from pathlib import Path
 
 
@@ -11,6 +12,8 @@ def main():
     parser.add_argument('--lap', type=int, help='Initially selected lap (default: best lap)')
     parser.add_argument('--no-show', action='store_true', help='Save a PNG without opening a window')
     args = parser.parse_args()
+    if args.no_show and args.database is None and getattr(sys, 'frozen', False):
+        parser.error('Specify a DuckDB telemetry file when exporting from the standalone executable')
 
     if args.no_show:
         from data_extract import DEFAULT_DATABASE, extract_data

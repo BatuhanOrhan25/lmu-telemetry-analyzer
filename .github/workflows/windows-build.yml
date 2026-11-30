@@ -1,0 +1,59 @@
+name: Windows alpha build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      PYTHONUTF8: '1'
+      QT_API: pyside6
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-build.txt
+
+      - name: Install runtime and build dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m pip install -r requirements-build.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m pip check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Run regression tests
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python -m unittest discover -s tests -v
+
+      - name: Build standalone console executable
+        run: python -m PyInstaller --clean --noconfirm packaging/windows.spec
+
+      - name: Smoke test packaged executable with synthetic telemetry
+        run: python scripts/smoke_windows_build.py dist/LMU-Telemetry-Analyzer-v0.1.0-alpha.exe
+
+      - name: Upload Windows executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: LMU-Telemetry-Analyzer-v0.1.0-alpha-windows-x64
+          path: dist/LMU-Telemetry-Analyzer-v0.1.0-alpha.exe
+          if-no-files-found: error
+          retention-days: 30
