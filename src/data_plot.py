@@ -1,6 +1,7 @@
 """Reusable Matplotlib figures and exports, independent of Qt and window controls."""
 
 from pathlib import Path
+from theme import BACKGROUND, BORDER, TEXT, REFERENCE, COLORS, style_axis
 
 import numpy as np
 from distance_process import distance_at_times, sample_timestamps
@@ -34,11 +35,16 @@ def draw_lap(data, figure, axes, lap, gear_axis,
         return coordinates(times, current_lap), values
 
     start, end = lap['start'], lap['end']
-    names = ['Brake Pos', 'Throttle Pos', 'Steering Pos', 'Engine RPM']
+    names = ['Ground Speed', 'Brake Pos', 'Throttle Pos', 'Steering Pos', 'Engine RPM']
     for axis in axes:
         axis.clear()
     gear_axis.clear()
-    for axis, name, color in zip(axes, names, ['tab:red', 'tab:green', 'tab:blue', 'tab:orange']):
+    for axis, name in zip(axes, names):
+        style_axis(axis)
+        color = COLORS[name]
+        if name not in data['channels']:
+            axis.text(.5, .5, f'{name} unavailable', color=TEXT, ha='center', transform=axis.transAxes)
+            continue
         info = data['channel_info'][name]
         timestamps, values = channel_for_lap(data, name, lap, throttle_derivative_threshold)
         axis.plot(coordinates(timestamps, lap), values, color=color, linewidth=0.8)
@@ -48,21 +54,23 @@ def draw_lap(data, figure, axes, lap, gear_axis,
             timestamps, values = channel_for_lap(
                 data, name, comparison_lap, throttle_derivative_threshold)
             axis.lines[0].set_label(f"Selected lap {lap['number']}")
-            axis.plot(coordinates(timestamps, comparison_lap), values, color='black', linestyle='--', linewidth=1,
+            axis.plot(coordinates(timestamps, comparison_lap), values, color=REFERENCE, linestyle='--', linewidth=1,
                       alpha=0.75, label=f"Best lap {comparison_lap['number']}")
-            axis.legend(loc='upper right', fontsize=8)
-    axes[-1].yaxis.label.set_color('tab:orange')
-    axes[-1].tick_params(axis='y', colors='tab:orange')
+            axis.legend(loc='upper right', fontsize=8, facecolor=BACKGROUND,
+                        edgecolor=BORDER, labelcolor=TEXT)
+    axes[-1].yaxis.label.set_color(COLORS['Engine RPM'])
+    axes[-1].tick_params(axis='y', colors=COLORS['Engine RPM'])
     timestamps, values = gear_coordinates(lap)
-    gear_axis.step(timestamps, values, where='post', color='tab:purple', linewidth=0.9)
+    gear_axis.step(timestamps, values, where='post', color=COLORS['Gear'], linewidth=0.9)
     if comparison_lap is not None:
         timestamps, values = gear_coordinates(comparison_lap)
-        gear_axis.step(timestamps, values, where='post', color='black',
+        gear_axis.step(timestamps, values, where='post', color=REFERENCE,
                        linestyle='--', linewidth=1, alpha=0.75)
-    gear_axis.set_ylabel('Gear', color='tab:purple')
+    style_axis(gear_axis)
+    gear_axis.set_ylabel('Gear', color=COLORS['Gear'])
     gear_axis.yaxis.set_label_position('right')
     gear_axis.yaxis.tick_right()
-    gear_axis.tick_params(axis='y', colors='tab:purple')
+    gear_axis.tick_params(axis='y', colors=COLORS['Gear'])
     gear_axis.yaxis.set_major_locator(MaxNLocator(integer=True))
     extent = end - start
     if comparison_lap is not None:
@@ -72,7 +80,7 @@ def draw_lap(data, figure, axes, lap, gear_axis,
                   for axis in axes for line in axis.lines]
         extent = max((float(x.max()) for x in finite if len(x)), default=1)
     for axis in axes:
-        axis.grid(True, alpha=0.3)
+        axis.grid(True, color=BORDER, alpha=0.65)
         axis.set_xlim(0, max(extent, 0.001))
     axes[-1].set_xlabel('Lap distance (m)' if horizontal_axis == 'Distance'
                         else 'Time since lap start (s)')
@@ -80,7 +88,7 @@ def draw_lap(data, figure, axes, lap, gear_axis,
     title = f"{metadata.get('TrackName', '')} — {metadata.get('SessionType', '')}\n{lap_label(lap)}"
     if comparison_lap is not None:
         title += f" | Best lap {comparison_lap['number']} (dashed)"
-    figure.suptitle(title)
+    figure.suptitle(title, color=TEXT, fontsize=12)
     figure.canvas.draw_idle()
 
 
@@ -88,14 +96,16 @@ def create_lap_figure(data=None, lap=None,
                       throttle_derivative_threshold=DEFAULT_THROTTLE_DERIVATIVE_THRESHOLD,
                       horizontal_axis="Time"):
     """Return a Figure usable by either a Qt canvas or a headless renderer."""
-    figure = Figure(figsize=(14, 10))
-    axes = figure.subplots(4, 1, sharex=True)
+    figure = Figure(figsize=(14, 11), facecolor=BACKGROUND)
+    axes = figure.subplots(5, 1, sharex=True)
     gear_axis = axes[-1].twinx()
     if data is not None and lap is not None:
         draw_lap(data, figure, axes, lap, gear_axis, throttle_derivative_threshold,
                  horizontal_axis=horizontal_axis)
     else:
-        figure.suptitle('Open a DuckDB telemetry file to begin')
+        figure.suptitle('Open a DuckDB telemetry file to begin', color=TEXT)
+        for axis in [*axes, gear_axis]:
+            style_axis(axis)
     figure.tight_layout(rect=(0, 0, 1, 0.94))
     return figure
 
@@ -110,7 +120,7 @@ def export_figure(figure, output_path):
 
 def plot_inputs(data, output_path, lap_number=2,
                 throttle_derivative_threshold=DEFAULT_THROTTLE_DERIVATIVE_THRESHOLD):
-    """Save all five telemetry traces for one lap without importing Qt."""
+    """Save the telemetry traces for one lap without importing Qt."""
     lap = next((lap for lap in get_laps(data) if lap['number'] == lap_number), None)
     if lap is None:
         raise ValueError(f'Lap {lap_number} is not in the recording')

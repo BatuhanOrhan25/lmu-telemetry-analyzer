@@ -1,6 +1,8 @@
 """PySide6 window controls and embedded Matplotlib telemetry canvas."""
 
 from pathlib import Path
+from theme import STYLESHEET, COLORS
+from map_widget import CircuitPanel
 
 from PySide6.QtCore import Qt, QThread, Signal
 from PySide6.QtGui import QAction, QColor, QKeySequence
@@ -41,7 +43,8 @@ class TelemetryWindow(QMainWindow):
     def __init__(self, output_dir=None):
         super().__init__()
         self.setWindowTitle('LMU Telemetry Analyzer')
-        self.resize(1400, 950)
+        self.resize(1600, 1050)
+        self.setStyleSheet(STYLESHEET)
         self.data = None
         self.laps = []
         self.database = None
@@ -67,7 +70,12 @@ class TelemetryWindow(QMainWindow):
         controls.addAction(self.export_action)
 
         sidebar = QWidget()
+        sidebar.setObjectName('sidebar')
+        sidebar.setMinimumWidth(300)
         sidebar_layout = QVBoxLayout(sidebar)
+        heading = QLabel('LMU  /  TELEMETRY')
+        heading.setStyleSheet('font-size: 17px; font-weight: 600; padding: 8px 0;')
+        sidebar_layout.addWidget(heading)
         metadata_layout = QFormLayout()
         self.metadata_labels = {}
         for name in ('Circuit', 'Vehicle', 'Class', 'Session', 'Driver'):
@@ -92,19 +100,23 @@ class TelemetryWindow(QMainWindow):
             lambda _: self.select_lap(self.lap_list.currentRow()))
         metadata_layout.addRow('Horizontal axis:', self.horizontal_axis)
         sidebar_layout.addLayout(metadata_layout)
-        sidebar_layout.addWidget(QLabel('Laps — BEST marks the fastest completed timed lap'))
+        sidebar_layout.addWidget(QLabel('LAPS  ·  BEST = fastest completed timed lap'))
         self.lap_list = QListWidget()
         self.lap_list.currentRowChanged.connect(self.select_lap)
-        sidebar_layout.addWidget(self.lap_list)
+        self.lap_list.setMinimumHeight(120)
+        sidebar_layout.addWidget(self.lap_list, 1)
         self.compare_button = QPushButton('Compare with best lap')
         self.compare_button.setCheckable(True)
         self.compare_button.setEnabled(False)
         self.compare_button.setToolTip('Overlay the best completed timed lap, aligned by the selected horizontal axis')
         self.compare_button.toggled.connect(lambda _: self.select_lap(self.lap_list.currentRow()))
         sidebar_layout.addWidget(self.compare_button)
+        self.circuit_panel = CircuitPanel(self)
+        sidebar_layout.addWidget(self.circuit_panel, 1)
 
         self.figure = create_lap_figure()
         self.canvas = FigureCanvasQTAgg(self.figure)
+        self.motion_connection = self.canvas.mpl_connect('motion_notify_event', self.circuit_panel.on_motion)
         self.navigation = NavigationToolbar2QT(self.canvas, self)
         # Use the application's export action so errors and file extensions are handled consistently.
         for action in self.navigation.actions():
@@ -119,7 +131,8 @@ class TelemetryWindow(QMainWindow):
         splitter.addWidget(sidebar)
         splitter.addWidget(plot_panel)
         splitter.setStretchFactor(1, 1)
-        splitter.setSizes([330, 1070])
+        splitter.setSizes([360, 1240])
+        splitter.setChildrenCollapsible(False)
         self.setCentralWidget(splitter)
         self.statusBar().showMessage('Open a DuckDB telemetry file to begin')
 
@@ -167,14 +180,17 @@ class TelemetryWindow(QMainWindow):
         except Exception as error:
             self.load_failed(str(error))
             return
+        self.circuit_panel.set_recording(data)
         self.data, self.laps = data, laps
         self.compare_button.setEnabled(any(lap['best'] for lap in laps))
         self.database = Path(path)
         figure.set_dpi(self.figure.dpi)
         figure.set_size_inches(self.figure.get_size_inches(), forward=False)
         figure.tight_layout(rect=(0, 0, 1, 0.94))
+        self.canvas.mpl_disconnect(self.motion_connection)
         self.canvas.figure = figure
         figure.set_canvas(self.canvas)
+        self.motion_connection = self.canvas.mpl_connect('motion_notify_event', self.circuit_panel.on_motion)
         self.figure.clear()
         self.figure = figure
         self.navigation.update()
@@ -190,8 +206,8 @@ class TelemetryWindow(QMainWindow):
                 font = item.font()
                 font.setBold(True)
                 item.setFont(font)
-                item.setBackground(QColor('#d7efda'))
-                item.setForeground(QColor('#16351d'))
+                item.setBackground(QColor('#223A30'))
+                item.setForeground(QColor(COLORS['Throttle Pos']))
             self.lap_list.addItem(item)
         self.lap_list.blockSignals(False)
         self.lap_list.setCurrentRow(selected)
@@ -213,9 +229,10 @@ class TelemetryWindow(QMainWindow):
         try:
             best = next((lap for lap in self.laps if lap['best']), None)
             comparison_lap = best if self.compare_button.isChecked() else None
-            draw_lap(self.data, self.figure, self.figure.axes[:4], self.laps[row], self.figure.axes[4],
+            draw_lap(self.data, self.figure, self.figure.axes[:5], self.laps[row], self.figure.axes[5],
                      self.throttle_threshold.value(), comparison_lap=comparison_lap,
                      horizontal_axis=self.horizontal_axis.currentText())
+            self.circuit_panel.reset_cursor()
             # Discard zoom history from the previous lap.
             self.navigation.update()
             self.canvas.draw_idle()
