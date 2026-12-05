@@ -53,8 +53,6 @@ class CircuitPanel(QWidget):
             first = np.flatnonzero(np.isfinite(track.x) & np.isfinite(track.y))[0]
             self.axis.plot(track.x[first], track.y[first], marker='s', color=TEXT,
                            markersize=5, linestyle='none')
-            self.axis.annotate('S/F*', (track.x[first], track.y[first]), xytext=(6, 6),
-                               textcoords='offset points', color=TEXT, fontsize=8)
             self.axis.margins(.12)
             self.title.setText(f'CIRCUIT · REFERENCE LAP {track.lap_number}')
         self.marker, = self.axis.plot([], [], marker='o', color=COLORS['Ground Speed'],
@@ -83,7 +81,7 @@ class CircuitPanel(QWidget):
             axis.add_collection(cursor)
             self.cursor_artists.append(cursor)
         self.marker.set_data([], [])
-        self.readout.setText('S/F* = first recorded reference position near lap start.\nHover plots · click trajectory to navigate')
+        self.readout.setText('Hover plots · click trajectory to navigate')
         valid = np.flatnonzero(np.isfinite(self.distances))
         if len(valid):
             first = valid[0]

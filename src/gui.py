@@ -95,7 +95,7 @@ class TelemetryWindow(QMainWindow):
         self.throttle_threshold.valueChanged.connect(
             lambda _: self.select_lap(self.lap_list.currentRow()))
         self.horizontal_axis = QComboBox()
-        self.horizontal_axis.addItems(['Time', 'Distance'])
+        self.horizontal_axis.addItems(['Distance', 'Time'])
         self.horizontal_axis.currentTextChanged.connect(
             lambda _: self.select_lap(self.lap_list.currentRow()))
         metadata_layout.addRow('Horizontal axis:', self.horizontal_axis)
