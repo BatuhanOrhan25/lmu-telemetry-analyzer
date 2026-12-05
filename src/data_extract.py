@@ -61,6 +61,8 @@ def extract_data(database=DEFAULT_DATABASE):
             "recording_start": connection.execute(
                 'SELECT value FROM "GPS Time" LIMIT 1'
             ).fetchone()[0],
+            "sample_clock": connection.execute('SELECT value FROM "GPS Time"').fetchnumpy()["value"],
+            "clock_frequency": channel_info["GPS Time"]["frequency"],
             "channels": {
                 name: connection.execute(f"SELECT * FROM {identifier(name)}").fetchdf()
                 for name in CHANNELS

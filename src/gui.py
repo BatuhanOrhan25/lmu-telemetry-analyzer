@@ -5,7 +5,7 @@ from pathlib import Path
 from PySide6.QtCore import Qt, QThread, Signal
 from PySide6.QtGui import QAction, QColor, QKeySequence
 from PySide6.QtWidgets import (
-    QApplication, QDoubleSpinBox, QFileDialog, QFormLayout, QLabel, QListWidget,
+    QApplication, QComboBox, QDoubleSpinBox, QFileDialog, QFormLayout, QLabel, QListWidget,
     QListWidgetItem, QMainWindow, QMessageBox, QPushButton, QSplitter, QVBoxLayout, QWidget,
 )
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg, NavigationToolbar2QT
@@ -86,6 +86,11 @@ class TelemetryWindow(QMainWindow):
         metadata_layout.addRow('Throttle derivative threshold:', self.throttle_threshold)
         self.throttle_threshold.valueChanged.connect(
             lambda _: self.select_lap(self.lap_list.currentRow()))
+        self.horizontal_axis = QComboBox()
+        self.horizontal_axis.addItems(['Time', 'Distance'])
+        self.horizontal_axis.currentTextChanged.connect(
+            lambda _: self.select_lap(self.lap_list.currentRow()))
+        metadata_layout.addRow('Horizontal axis:', self.horizontal_axis)
         sidebar_layout.addLayout(metadata_layout)
         sidebar_layout.addWidget(QLabel('Laps — BEST marks the fastest completed timed lap'))
         self.lap_list = QListWidget()
@@ -94,7 +99,7 @@ class TelemetryWindow(QMainWindow):
         self.compare_button = QPushButton('Compare with best lap')
         self.compare_button.setCheckable(True)
         self.compare_button.setEnabled(False)
-        self.compare_button.setToolTip('Overlay the best completed timed lap, aligned by time since lap start')
+        self.compare_button.setToolTip('Overlay the best completed timed lap, aligned by the selected horizontal axis')
         self.compare_button.toggled.connect(lambda _: self.select_lap(self.lap_list.currentRow()))
         sidebar_layout.addWidget(self.compare_button)
 
@@ -157,7 +162,8 @@ class TelemetryWindow(QMainWindow):
             selected = next((i for i, lap in enumerate(laps) if lap['best']), 0)
         # Validate and render before replacing the previously loaded recording.
         try:
-            figure = create_lap_figure(data, laps[selected], self.throttle_threshold.value())
+            figure = create_lap_figure(data, laps[selected], self.throttle_threshold.value(),
+                                       horizontal_axis=self.horizontal_axis.currentText())
         except Exception as error:
             self.load_failed(str(error))
             return
@@ -208,7 +214,8 @@ class TelemetryWindow(QMainWindow):
             best = next((lap for lap in self.laps if lap['best']), None)
             comparison_lap = best if self.compare_button.isChecked() else None
             draw_lap(self.data, self.figure, self.figure.axes[:4], self.laps[row], self.figure.axes[4],
-                     self.throttle_threshold.value(), comparison_lap=comparison_lap)
+                     self.throttle_threshold.value(), comparison_lap=comparison_lap,
+                     horizontal_axis=self.horizontal_axis.currentText())
             # Discard zoom history from the previous lap.
             self.navigation.update()
             self.canvas.draw_idle()

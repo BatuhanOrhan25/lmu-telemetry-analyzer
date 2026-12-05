@@ -1,7 +1,9 @@
-"""Lap boundaries and time-based telemetry preparation; no GUI or I/O."""
+"""Lap boundaries and native-sample telemetry preparation; no GUI or I/O."""
 
 import numpy as np
 import pandas as pd
+
+from distance_process import sample_timestamps
 
 DEFAULT_THROTTLE_DERIVATIVE_THRESHOLD = 500.0
 
@@ -118,7 +120,7 @@ def channel_for_lap(data, name, lap,
     frequency = data['channel_info'][name]['frequency']
     if frequency is None or frequency <= 0:
         raise ValueError(f'Invalid sampling frequency for {name}: {frequency}')
-    timestamps = data['recording_start'] + np.arange(len(samples)) / frequency
+    timestamps = sample_timestamps(data, name)
     values = samples['value'].to_numpy()
     if name == 'Throttle Pos':
         # Clean before slicing so blips straddling lap boundaries are handled.
