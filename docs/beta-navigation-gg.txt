@@ -1,0 +1,33 @@
+LMU Telemetry Analyzer v0.2.0-beta — navigation and G-G analysis
+
+Interaction and module boundaries
+
+Wheel zoom is centered on the pointer; left/middle drag pans horizontally on telemetry and in both dimensions on G-G. The Full lap button on telemetry and Reset G-G zoom button restore the limits captured after drawing the selected lap and optional best reference. Matplotlib's shared x-axis group includes all five telemetry axes and the gear twin. Active toolbar tools retain their existing gestures. Lap or recording changes discard the previous view and rebind callbacks to the current axes. Map-click navigation and toolbar limit changes also update the cyan visible-range overlay.
+
+plot_navigation.py uses Matplotlib alone. Navigation changes limits and schedules draw_idle; it does not re-extract data, rerun filtering, reconstruct GPS or recreate scatter samples. CircuitPanel caches the selected lap's time/distance relation and reference trajectory elapsed times. Its range highlight clips existing reference segments to distance bounds (Distance mode) or selected-lap elapsed-time bounds (Time mode), preserving gaps and interpolating boundary endpoints. No continuous lap delta is implemented.
+
+gg_process.py handles acceleration units, timestamp pairing and sign evidence without Qt or Matplotlib. gg_plot.py produces standalone Matplotlib figures. The GUI supplies selection and cached recording-level sign evidence. Export saves the active tab with its current view as PNG/PDF/SVG through the existing export function. The dark grey palette is shared with telemetry. Reference samples use light grey at alpha .30; selected samples use cyan at alpha .55. Scatter exports rasterize points inside vector formats while retaining vector axes and labels.
+
+Physical units, directions and timing
+
+All 13 supplied databases declare G Force Lat and G Force Long at 10 Hz with unit G, matching data/config.json. Unit conversion uses declared metadata: G/g is retained; m/s², m/s2, m/s^2 and m/s/s are divided by standard gravity 9.80665 m/s². Unknown/absent units produce an unavailable message instead of guessing from the channel name or magnitude. Unusually large recorded values remain visible; no clipping or acceleration smoothing is applied.
+
+Sign evidence is computed from each recording before display. Ground Speed in km/h is converted to m/s and differentiated against timestamps. GPS latitude/longitude in degrees give a local trajectory; the signed cross product of velocity and acceleration divided by speed gives leftward acceleration. Correlations require at least 30 moving, finite samples and appreciable variation. Absolute correlation >= .70 verifies the corresponding direction; weaker evidence remains unverified. Signs are never automatically inverted or shifted.
+
+For Circuit de la Sarthe_R_2026-12-11T17_14_43Z, longitudinal correlation is about +.985 and lateral correlation about +.932: positive longitudinal means acceleration, negative means braking; positive lateral means leftward acceleration. Other moving Le Mans sessions also support these conventions. Older Spa and Imola streams have weak temporal correlations and stationary snippets cannot verify directions. Their diagrams explicitly show unverified recorded signs. Metadata supports their declared g units, but physical direction is not established for those individual recordings. No inferred acquisition offset is applied.
+
+Pairing uses each channel's sample_timestamps, preferring explicit ts columns. Value-only streams use the recorded GPS Time clock at the declared frequency and the existing shared-start convention. This file format does not establish per-channel phase or latency. Pairing queries longitudinal acceleration on lateral timestamps, interpolating only between adjacent finite increasing longitudinal samples in the same half-open lap interval, no more than 1.5 nominal periods apart. No extrapolation or lap-boundary interpolation occurs. Nulls, duplicate/reversed timestamps and missing intervals remain excluded. Both native clocks coincide in the supplied recordings, so their G-G pairs reproduce original values directly.
+
+Graceful degradation
+
+The two acceleration tables are optional at extraction. Missing acceleration leaves telemetry, lap selection, reference comparison and circuit navigation available. The G-G footer explains missing channels, unsupported units or lack of synchronized samples. An empty selected lap can still display a valid reference overlay. Selecting the best lap avoids duplicate scatter sets. Compare with best lap is shared across both tabs.
+
+Validation
+
+Tests cover cursor-centered wheel zoom, synchronized limits including gear, drag panning, reset, G-G aspect ratio, clipped map endpoints and gaps, raw timestamp pairs for every lap of all 13 local recordings, g and m/s² conversion, unknown units, missing tables, nulls, clock offsets, duplicates, no extrapolation and no boundary interpolation. Offscreen Qt tests exercise both axis modes, cursor/map interaction, comparison, active-tab export, repeated lap changes and reopening. Existing tests continue to verify asynchronous loading, failed-load recovery, distance interpolation, throttle cleanup and Qt-free headless telemetry export. G-G PNG/PDF/SVG exports retain the displayed limits.
+
+Screenshots of both tabs were rendered and inspected at /tmp/lmu-beta-gg.png and /tmp/lmu-beta-navigation.png. Native Windows execution/build must be validated on Windows; the existing manual workflow now targets v0.2.0-beta. Runtime remains offline and uses the same PySide6/Matplotlib/DuckDB dependencies on Windows and Ubuntu.
+
+Additional real-recording navigation checks exercised both axis modes in all 13 databases (26 mode/recording combinations), including native toolbar pan after each figure replacement. Across 156 wheel events, callback scheduling and map-range updates took a median 5.12 ms and 95th percentile 9.56 ms in the Ubuntu offscreen run. These timings exclude the deferred canvas paint and are not a frame-rate guarantee.
+
+Final Ubuntu offscreen regression run: 26 tests passed. Command: QT_QPA_PLATFORM=offscreen MPLCONFIGDIR=/tmp/lmu-matplotlib .venv/bin/python -m unittest discover -s tests -v. Standalone G-G rendering/export was also checked without importing PySide6.

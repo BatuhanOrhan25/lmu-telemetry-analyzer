@@ -19,7 +19,7 @@ from data_plot import create_lap_figure, draw_lap, export_figure
 
 
 def recording():
-    names = ['Brake Pos', 'Throttle Pos', 'Steering Pos', 'Engine RPM']
+    names = ['Ground Speed', 'Brake Pos', 'Throttle Pos', 'Steering Pos', 'Engine RPM']
     return {
         'recording_start': 100.,
         'channels': {name: pd.DataFrame({'value': np.arange(40)}) for name in names},
@@ -49,14 +49,14 @@ class TelemetryTests(unittest.TestCase):
         laps = get_laps(data)
         figure = create_lap_figure(data, laps[1])
         selected = dict(laps[1], end=106.)
-        draw_lap(data, figure, figure.axes[:4], selected, figure.axes[4], comparison_lap=laps[2])
-        self.assertTrue(all(len(axis.lines) == 2 for axis in figure.axes))
+        draw_lap(data, figure, figure.axes[:5], selected, figure.axes[5], comparison_lap=laps[2])
+        self.assertTrue(all(len(axis.lines) == 2 for axis in figure.axes[:6]))
         times, values = channel_for_lap(data, 'Throttle Pos', laps[2])
-        np.testing.assert_array_equal(figure.axes[1].lines[1].get_xdata(), times)
-        np.testing.assert_array_equal(figure.axes[1].lines[1].get_ydata(), values)
+        np.testing.assert_array_equal(figure.axes[2].lines[1].get_xdata(), times)
+        np.testing.assert_array_equal(figure.axes[2].lines[1].get_ydata(), values)
         self.assertEqual(figure.axes[0].get_xlim(), (0, 5))
-        draw_lap(data, figure, figure.axes[:4], laps[2], figure.axes[4], comparison_lap=laps[2])
-        self.assertTrue(all(len(axis.lines) == 1 for axis in figure.axes))
+        draw_lap(data, figure, figure.axes[:5], laps[2], figure.axes[5], comparison_lap=laps[2])
+        self.assertTrue(all(len(axis.lines) == 1 for axis in figure.axes[:6]))
 
     def test_throttle_shift_dips_and_spikes(self):
         gears = pd.DataFrame({'ts': [99., 100.04], 'value': [2, 3]})
@@ -111,9 +111,9 @@ class TelemetryTests(unittest.TestCase):
         laps = get_laps(data)
         figure = create_lap_figure(data, laps[1])
         for lap in laps:
-            draw_lap(data, figure, figure.axes[:4], lap, figure.axes[4])
-            self.assertEqual(len(figure.axes), 5)
-            self.assertTrue(all(len(axis.lines) == 1 for axis in figure.axes))
+            draw_lap(data, figure, figure.axes[:5], lap, figure.axes[5])
+            self.assertEqual(len(figure.axes), 7)
+            self.assertTrue(all(len(axis.lines) == 1 for axis in figure.axes[:6]))
         figure.axes[0].set_xlim(1, 2)
         with tempfile.TemporaryDirectory() as folder:
             for suffix in ('png', 'pdf', 'svg'):

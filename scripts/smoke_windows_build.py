@@ -26,7 +26,8 @@ def create_recording(path):
         connection.execute('CREATE TABLE channelsList (name VARCHAR, frequency DOUBLE, unit VARCHAR)')
         connection.execute('CREATE TABLE eventsList (name VARCHAR, unit VARCHAR)')
         connection.execute('CREATE TABLE "GPS Time" (value DOUBLE)')
-        connection.execute('INSERT INTO "GPS Time" VALUES (100)')
+        connection.execute('INSERT INTO "GPS Time" SELECT 100 + range / 100.0 FROM range(800)')
+        connection.execute("INSERT INTO channelsList VALUES ('GPS Time', 100, 's')")
         for name in CHANNELS:
             connection.execute(f'CREATE TABLE {identifier(name)} (value DOUBLE)')
             connection.execute(f'INSERT INTO {identifier(name)} SELECT 100.0 FROM range(400)')

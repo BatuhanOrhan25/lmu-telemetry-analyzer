@@ -1,0 +1,27 @@
+v0.2.0-beta — distance telemetry implementation and validation
+
+Implementation
+- src/distance_process.py supplies timestamps and lap-distance interpolation without GUI dependencies.
+- Recorded per-channel ts takes priority. Otherwise sample indices are mapped to the recorded GPS Time clock using the ratio of sampling frequencies. A frequency-only fallback supports existing callers. Explicit channel_info.start_time overrides the shared start assumption.
+- Original channel rows, values and sampling frequencies remain unchanged. The existing throttle cleaning algorithm runs unchanged before lap slicing in both axis modes.
+- Time / Distance in the sidebar applies to brake, throttle, steering, RPM and gear, including best-lap comparisons and displayed-figure exports. Each comparison lap uses its own distance measurements.
+- Only adjacent valid distance measurements inside the same half-open lap interval are interpolated. Missing values, negative values, decreasing distance and timestamp gaps over 1.5 nominal periods break interpolation. After a reversal, distance remains unavailable until the preceding maximum is recovered. Duplicate or decreasing timestamps invalidate both adjacent measurements. No extrapolation or synthetic start/finish anchors are used.
+- Gear remains a step signal. Its display additionally includes the original distance measurement times so carried gear states remain visible at coverage boundaries and distance gaps break the trace.
+
+Synchronization investigation
+All five supplied DuckDB recordings have value-only sampled channels; events carry session timestamps. Their GPS Time channels have 100 Hz timestamps spaced by 0.01 s (within floating-point precision). Brake (50 Hz), steering/RPM (100 Hz) and Lap Dist (10 Hz) counts correspond to the same duration, rounded up at their respective sampling periods. Lap Dist resets normally occur within 0.1 s after the corresponding Lap event. The race file also contains an earlier distance reset within the out lap, which is suppressed conservatively as a reversal.
+
+The data supports a shared recording start but does not encode channel-specific starting phases or acquisition latency. The implementation assumes sample zero of each value-only channel shares the first GPS Time value. Counts and resets cannot prove sub-sample phase alignment. No guessed shifts are applied. Missing rows without timestamps cannot be detected; explicit nulls and timestamp gaps can. The throttle cleaner retains its existing frequency-based timing and shared-start assumption.
+
+Limitations
+The first and last telemetry samples outside a lap's valid distance coverage have NaN coordinates. Small gaps around the finish line are intentional. Stationary/duplicate distances are retained and can produce vertical traces. Reversing, mid-lap resets or a spurious high measurement may hide the remaining distance trace until recovery; time mode remains available. Sampling at 10 Hz limits positional fidelity during rapid acceleration/deceleration. Circuit-position verification is relative to recorded Lap Dist, not an independently surveyed circuit reference.
+
+Validation (2026-12-05)
+Command: MPLCONFIGDIR=/tmp/lmu-mpl .venv/bin/python -m unittest discover -s tests -v
+Result: 14 tests passed in 20.818 s.
+
+The real Qt application ran with its offscreen platform, loaded all five supplied recordings through the asynchronous loader, switched both axes, selected every lap (including out/incomplete laps), and enabled best-lap overlays. No application error dialogs occurred. Every plotted brake, filtered throttle and steering value was checked against its original time-mode sample. Each usable distance coordinate was independently checked against the two surrounding native Lap Dist measurements; all matched within 1e-8 m and remained monotonic. Existing throttle, lap selection, comparison, export/zoom, failed-reopen and headless regression tests passed. Synthetic tests cover recorded timestamps, channel start overrides, mixed rates, missing measurements, reversals, lap boundaries, timestamp gaps and no extrapolation.
+
+A Qt screenshot of race lap 2 against best lap 7 was inspected: braking zones, throttle releases/reapplications and steering features overlay at corresponding recorded distances across the circuit, while retaining driver differences. Screenshot: /tmp/lmu-distance-application.png. This was offscreen application validation, not a manual desktop interaction test or an independent measurement of sensor latency. Qt emitted only offscreen-platform and existing Matplotlib deprecation warnings.
+
+No time delta, track map or Git commit was created.

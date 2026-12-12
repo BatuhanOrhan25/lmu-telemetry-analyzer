@@ -1,0 +1,39 @@
+LMU Telemetry Analyzer v0.2.0-beta — circuit map and dashboard
+Validation date: 2026-12-05
+
+Delivered
+- Offline reconstruction in src/track_map.py, independent of Qt and plotting.
+- The fastest completed timed lap is the sole reference trajectory, consistent with existing best-lap selection (out/incomplete laps excluded).
+- Geographic degrees are converted to radians. With R = 6371000 m, the first valid reference GPS coordinate supplies latitude_ref and longitude_ref. x = R*cos(latitude_ref)*(longitude-longitude_ref); y = R*(latitude-latitude_ref).
+- Latitude sample times are used as trajectory times; longitude is synchronized using adjacent valid recorded/reconstructed timestamps. Existing distance_at_times associates those samples with Lap Dist. Missing, invalid, reversed or gapped measurements break the reference line. Nothing is extrapolated or artificially closed.
+- Equal Matplotlib Cartesian axis scaling preserves the projected proportions when the panel is resized. This is a driven trajectory, not circuit boundaries.
+- CircuitPanel in src/map_widget.py displays the reference line, S/F square, vehicle marker and distance/time readout. Hovering any telemetry plot updates one vertical cursor on each of the five shared-axis plots (RPM and gear share the last plot). The vehicle marker follows the selected lap's distance on the reference trajectory.
+- Clicking within 12 display pixels of a trajectory segment projects onto that segment, looks up the corresponding selected-lap time/distance, updates the cursor and marker, and reveals the position when outside the current zoom. Unavailable positions are ignored.
+- The dark Qt/Matplotlib palette lives in src/theme.py. Ground Speed has its own plot, followed by brake, throttle, steering and RPM/gear. Main/sidebar panels resize with a splitter. Reference traces are light grey and dashed.
+- Existing native signal samples, distance processing and throttle cleaning are unchanged. Export still saves the displayed telemetry figure, including its zoom and cursor, to PNG/PDF/SVG. It does not include the separate sidebar map.
+- No dependencies, services, network operations, accounts, continuous lap-time delta or automatic commits were added.
+
+Assumptions and limitations
+Value-only channels still assume a shared recording start and sample phase using the recorded GPS Time clock. Explicit channel timestamps take priority. The files cannot establish individual sensor acquisition latency or sub-sample phase offsets.
+
+Recorded GPS values appear to have a simulator-local origin near latitude 60 degrees and longitude 0, rather than real-world Spa geographic coordinates. The requested equations are applied directly without arbitrary rotation, axis stretching or geographic relocation. Local tangent-plane projection and finite GPS precision limit geometric accuracy.
+
+S/F* denotes the first valid reference GPS sample near the lap boundary, not an extrapolated finish-line coordinate. A small start/end gap is intentional. Vehicle position follows the fastest lap's driven line at the selected lap's distance; it does not claim to show the selected driver's exact lateral position. No independent surveyed circuit boundary or map was used.
+
+Missing GPS, distance gaps, reversals, or time/distance coverage outside the reference hide the vehicle marker. Telemetry and the cursor remain usable. Without a usable completed reference lap the panel displays an unavailable message, while telemetry functionality remains available. There is no fallback to a slower lap. Clicking at a crossing or closely adjacent line sections is inherently ambiguous: the closest displayed segment is selected. At stationary duplicate distances, time lookup is ambiguous; the latest matching segment/sample is selected deterministically. Cursor interaction pauses while Matplotlib pan/zoom tools are active.
+
+Validation results
+Command: MPLCONFIGDIR=/tmp/lmu-mpl .venv/bin/python -m unittest discover -s tests -v
+17 tests passed in 28.430 seconds on Ubuntu with the real Qt application running on its offscreen platform.
+
+- All five local Spa DuckDB recordings loaded through the application's asynchronous loader. Every lap, including out/incomplete laps, was plotted with Time and Distance selection and best-lap comparison.
+- Existing per-sample distance checks still verify every usable brake, filtered throttle and steering coordinate against the two surrounding native Lap Dist samples within 1e-8 m, retaining original values. Existing throttle, gear, lap boundaries, failure recovery, zoom/export and Qt-free headless checks pass.
+- Synthetic projection tests verify both metre equations and fastest-lap choice. Missing GPS, missing distance, timestamp gaps, unavailable reference laps and no extrapolation are covered.
+- Real Matplotlib MouseEvents hover a telemetry plot and click trajectory segments in both axis modes. Assertions check cursor positions across all plots and marker locations against reference coordinates. Out-of-coverage positions hide the marker.
+- Race reference lap 7 supplies 1,352 valid GPS samples, spanning 1,265.481 m east-west and 2,030.101 m north-south. The sampled projected path measures 6,934.474 m; valid recorded distance coverage is 1.159–6,976.843 m. These quantities need not match exactly because they measure sampled Cartesian segments versus recorded Lap Dist.
+- Dashboard and exported figure were visually inspected. Spa's trajectory is recognizable, axis scaling is equal, and the 3,000 m cursor matches the highlighted reference position (selected race lap 2: about 57.966 s). Braking zones, throttle inputs and steering features retain their recorded circuit positions.
+- Preview artifacts: /tmp/lmu-dashboard.png and /tmp/lmu-dashboard-export.png. They are temporary local validation artifacts, not application dependencies.
+- The Windows smoke-test fixture previously lacked GPS Time frequency metadata and had only one clock row. It now provides the complete synthetic 100 Hz clock. Its extraction and headless PNG export pass on Ubuntu. No actual Windows executable build or native desktop interaction test was performed here; no platform-specific runtime API was introduced.
+
+Problems encountered
+Replacing the telemetry Figure on recording load initially discarded the hover callback because Matplotlib stores callbacks with the figure. The application now disconnects the old callback and reconnects after replacement; mouse-event tests verify this path. An initial full-suite process was terminated with exit 143; rerunning completed successfully. The existing Qt offscreen size-hint warnings and Matplotlib Qt deprecation warning remain non-fatal.

@@ -31,7 +31,7 @@ executable = EXE(
     analysis.binaries,
     analysis.datas,
     [],
-    name='LMU-Telemetry-Analyzer-v0.1.0-alpha',
+    name='LMU-Telemetry-Analyzer-v0.2.0-beta',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
