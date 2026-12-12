@@ -5,7 +5,7 @@ import pandas as pd
 
 from distance_process import sample_timestamps
 
-DEFAULT_THROTTLE_DERIVATIVE_THRESHOLD = 500.0
+DEFAULT_THROTTLE_DERIVATIVE_THRESHOLD = 100.0
 
 
 def clean_throttle_blips(values, frequency, recording_start, gear_events,

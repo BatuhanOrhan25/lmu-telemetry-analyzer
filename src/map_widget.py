@@ -5,7 +5,7 @@ from matplotlib.figure import Figure
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg
 from matplotlib.collections import LineCollection
 from theme import BACKGROUND, TEXT, SECONDARY, COLORS, style_axis
-from track_map import reconstruct_track, interpolate_segments
+from track_map import reconstruct_track, interpolate_segments, visible_track_segments
 from distance_process import sample_timestamps, distance_at_times
 
 
@@ -16,14 +16,15 @@ class CircuitPanel(QWidget):
         self.track = None
         self.cursor_artists = []
         self.times = self.distances = np.array([])
+        self.track_times = np.array([])
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
-        self.title = QLabel('CIRCUIT · REFERENCE TRAJECTORY')
+        self.title = QLabel('CIRCUIT · GPS TRAJECTORY')
         layout.addWidget(self.title)
         self.figure = Figure(figsize=(3.5, 2.6), facecolor=BACKGROUND)
         self.canvas = FigureCanvasQTAgg(self.figure)
-        self.canvas.setMinimumHeight(200)
-        self.canvas.setToolTip('Driven reference trajectory, not circuit boundaries. S/F marks the first valid sample near lap start.')
+        self.canvas.setMinimumHeight(240)
+        self.canvas.setToolTip('Fixed fastest-lap GPS trajectory; comparison reference is chosen separately. S/F marks the first valid sample near lap start.')
         self.axis = self.figure.add_subplot(111)
         self.figure.subplots_adjust(left=.04, right=.96, bottom=.04, top=.96)
         layout.addWidget(self.canvas, 1)
@@ -42,7 +43,7 @@ class CircuitPanel(QWidget):
         style_axis(self.axis)
         self.axis.set_aspect('equal', adjustable='box')
         self.axis.set_axis_off()
-        self.title.setText('CIRCUIT · REFERENCE TRAJECTORY')
+        self.title.setText('CIRCUIT · GPS TRAJECTORY')
         if self.track is None:
             self.axis.text(.5, .5, 'Reference trajectory unavailable\nNeeds a completed timed lap and GPS',
                            ha='center', va='center', color=SECONDARY,
@@ -54,9 +55,12 @@ class CircuitPanel(QWidget):
             self.axis.plot(track.x[first], track.y[first], marker='s', color=TEXT,
                            markersize=5, linestyle='none')
             self.axis.margins(.12)
-            self.title.setText(f'CIRCUIT · REFERENCE LAP {track.lap_number}')
+            self.title.setText(f'CIRCUIT · TRAJECTORY LAP {track.lap_number}')
         self.marker, = self.axis.plot([], [], marker='o', color=COLORS['Ground Speed'],
                                       markeredgecolor=TEXT, markersize=7, linestyle='none', zorder=5)
+        self.visible_range = LineCollection([], colors='#00E5FF', linewidths=3,
+                                            alpha=.9, zorder=3)
+        self.axis.add_collection(self.visible_range)
         self.canvas.draw_idle()
 
     def reset_cursor(self):
@@ -75,7 +79,9 @@ class CircuitPanel(QWidget):
             self.distances[breaks] = np.nan
         else:
             self.times = self.distances = np.array([])
-        for axis in window.figure.axes[:5]:
+        if self.track is not None:
+            self.track_times = interpolate_segments(self.track.distance, self.distances, self.times)
+        for axis in [axis for figure in window.telemetry_figures for axis in figure.axes]:
             cursor = LineCollection([], colors=TEXT, linewidths=.8, alpha=.7,
                                     transform=axis.get_xaxis_transform(), zorder=10)
             axis.add_collection(cursor)
@@ -90,10 +96,22 @@ class CircuitPanel(QWidget):
         else:
             self.canvas.draw_idle()
 
+    def update_visible_range(self):
+        if self.track is None:
+            return
+        coordinates = (self.track_times if self.window.horizontal_axis.currentText() == 'Time'
+                       else self.track.distance)
+        self.visible_range.set_segments(visible_track_segments(
+            self.track, coordinates, self.window.figure.axes[0].get_xlim()))
+        self.canvas.draw_idle()
+
     def on_motion(self, event):
         window = self.window
-        if (window.data is None or event.inaxes not in window.figure.axes or
-                event.xdata is None or window.navigation.mode):
+        figures = window.telemetry_figures
+        axes = [axis for figure in figures for axis in figure.axes]
+        busy = any(toolbar.mode for toolbar in window.telemetry_toolbars)
+        if (window.data is None or event.inaxes not in axes or
+                event.xdata is None or busy):
             return
         self.navigate(event.xdata)
 
@@ -101,6 +119,7 @@ class CircuitPanel(QWidget):
         window = self.window
         if not np.isfinite(coordinate):
             return
+        self.coordinate = coordinate
         if window.horizontal_axis.currentText() == 'Time':
             distance = interpolate_segments([coordinate], self.times, self.distances)[0]
             elapsed = coordinate
@@ -118,9 +137,14 @@ class CircuitPanel(QWidget):
             available = False
         position = f'{distance:.1f} m' if np.isfinite(distance) else 'distance unavailable'
         timing = f'{elapsed:.3f} s' if np.isfinite(elapsed) else 'time unavailable'
-        self.readout.setText(f'{position}  ·  {timing}' + ('' if available else '\nPosition outside valid GPS coverage'))
+        result = getattr(window.figure, 'delta_result', None)
+        delta = result.at(distance) if result is not None else np.nan
+        delta_text = f'  ·  Δ {delta:+.3f} s' if np.isfinite(delta) else '  ·  Δ unavailable'
+        self.readout.setText(f'{position}  ·  {timing}' + delta_text + ('' if available else '\nPosition outside valid GPS coverage'))
         self.canvas.draw_idle()
-        window.canvas.draw_idle()
+        for canvas in window.telemetry_canvases:
+            if canvas.isVisible():
+                canvas.draw_idle()
 
     def on_click(self, event):
         if event.button != 1 or event.inaxes != self.axis or self.track is None or not self.cursor_artists:

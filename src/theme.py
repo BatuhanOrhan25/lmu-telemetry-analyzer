@@ -12,8 +12,9 @@ COLORS = {'Ground Speed':'#38BDF8', 'Brake Pos':'#F43F5E',
           'Engine RPM':'#F59E0B', 'Gear':'#A78BFA'}
 STYLESHEET = f'''
 QMainWindow, QWidget {{ background: {BACKGROUND}; color: {TEXT}; font-size: 12px; }}
-QWidget#sidebar {{ background: {SIDEBAR}; }}
+QWidget#sidebar, QWidget#sidebarControls {{ background: {SIDEBAR}; }}
 QLabel {{ background: transparent; }}
+QCheckBox#channelVisibilityToggle {{ spacing: 4px; }}
 QMenuBar, QMenu, QToolBar, QStatusBar {{ background: {SIDEBAR}; color: {TEXT}; }}
 QToolBar {{ border: none; spacing: 8px; padding: 5px; }}
 QToolButton, QPushButton, QComboBox, QDoubleSpinBox {{ background: {PANEL}; color: {TEXT}; border: 1px solid {BORDER}; border-radius: 4px; padding: 5px; }}
@@ -24,6 +25,9 @@ QListWidget {{ background: {PLOT}; border: 1px solid {BORDER}; border-radius: 4p
 QListWidget::item {{ padding: 5px; }}
 QListWidget::item:selected {{ background: #344652; color: {TEXT}; }}
 QSplitter::handle {{ background: {BORDER}; }}
+QTabWidget::pane {{ border: 1px solid {BORDER}; }}
+QTabBar::tab {{ background: {PANEL}; color: {SECONDARY}; padding: 8px 18px; }}
+QTabBar::tab:selected {{ background: {BORDER}; color: {TEXT}; }}
 QToolTip {{ background: {PANEL}; color: {TEXT}; border: 1px solid {BORDER}; }}
 '''
 

@@ -47,7 +47,8 @@ def extract_data(database=DEFAULT_DATABASE):
     database = Path(database).resolve(strict=True)
     with duckdb.connect(str(database), read_only=True) as connection:
         available = {row[0] for row in connection.execute("SHOW TABLES").fetchall()}
-        missing = set(CHANNELS + EVENTS) - available
+        optional = {'G Force Lat', 'G Force Long'}
+        missing = set(CHANNELS + EVENTS) - optional - available
         if missing:
             raise ValueError(f"Missing tables: {', '.join(sorted(missing))}")
         channel_info = {
@@ -65,13 +66,13 @@ def extract_data(database=DEFAULT_DATABASE):
             "clock_frequency": channel_info["GPS Time"]["frequency"],
             "channels": {
                 name: connection.execute(f"SELECT * FROM {identifier(name)}").fetchdf()
-                for name in CHANNELS
+                for name in CHANNELS if name in available and name in channel_info
             },
             "events": {
                 name: connection.execute(f"SELECT * FROM {identifier(name)}").fetchdf()
                 for name in EVENTS
             },
-            "channel_info": {name: channel_info[name] for name in CHANNELS},
+            "channel_info": {name: channel_info[name] for name in CHANNELS if name in channel_info},
             "event_units": {name: event_units.get(name, "") for name in EVENTS},
             "metadata": dict(connection.execute('SELECT * FROM "metadata"').fetchall()),
         }

@@ -42,6 +42,27 @@ class TrackMap:
                 interpolate_segments(distance, self.distance, self.y))
 
 
+def visible_track_segments(track, coordinates, limits):
+    """Clip adjacent trajectory segments to the visible coordinate interval.
+
+    Coordinates can be reference distance or selected-lap elapsed time. Invalid
+    pairs remain gaps; endpoints are interpolated without rebuilding the map.
+    """
+    lower, upper = sorted(limits)
+    c = np.asarray(coordinates)
+    points = np.c_[track.x, track.y]
+    c1, c2 = c[:-1], c[1:]
+    valid = (np.isfinite(points[:-1]).all(axis=1) & np.isfinite(points[1:]).all(axis=1)
+             & np.isfinite(c1) & np.isfinite(c2) & (c2 > c1)
+             & (c2 >= lower) & (c1 <= upper))
+    a, b = points[:-1][valid], points[1:][valid]
+    c1, c2 = c1[valid], c2[valid]
+    start = np.clip((lower - c1) / (c2 - c1), 0, 1)
+    end = np.clip((upper - c1) / (c2 - c1), 0, 1)
+    return np.stack([a + start[:, None] * (b - a),
+                     a + end[:, None] * (b - a)], axis=1)
+
+
 def reconstruct_track(data):
     """Use the fastest completed timed lap; no fallback to a different trajectory.
 

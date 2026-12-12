@@ -3,10 +3,12 @@
 import argparse
 import sys
 from pathlib import Path
+from version import VERSION
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--version', action='version', version=f'%(prog)s {VERSION}')
     parser.add_argument('database', nargs='?', type=Path, help='Recording to open on startup')
     parser.add_argument('--output-dir', type=Path)
     parser.add_argument('--lap', type=int, help='Initially selected lap (default: best lap)')

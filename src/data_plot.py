@@ -5,6 +5,7 @@ from theme import BACKGROUND, BORDER, TEXT, REFERENCE, COLORS, style_axis
 
 import numpy as np
 from distance_process import distance_at_times, sample_timestamps
+from lap_delta import calculate_lap_delta
 
 from matplotlib.figure import Figure
 from matplotlib.backends.backend_agg import FigureCanvasAgg
@@ -15,7 +16,7 @@ from data_process import DEFAULT_THROTTLE_DERIVATIVE_THRESHOLD, channel_for_lap,
 
 def draw_lap(data, figure, axes, lap, gear_axis,
              throttle_derivative_threshold=DEFAULT_THROTTLE_DERIVATIVE_THRESHOLD,
-             comparison_lap=None, horizontal_axis="Time"):
+             comparison_lap=None, horizontal_axis="Time", show_delta=True):
     """Draw a selected lap and optionally overlay a lap on the selected horizontal axis."""
     if comparison_lap is not None and comparison_lap['number'] == lap['number']:
         comparison_lap = None
@@ -89,7 +90,42 @@ def draw_lap(data, figure, axes, lap, gear_axis,
     if comparison_lap is not None:
         title += f" | Best lap {comparison_lap['number']} (dashed)"
     figure.suptitle(title, color=TEXT, fontsize=12)
+    if hasattr(figure, 'delta_axis'):
+        draw_delta(data, figure, lap, horizontal_axis, show_delta)
     figure.canvas.draw_idle()
+
+
+
+def draw_delta(data, figure, lap, horizontal_axis, visible=True):
+    """Render the independent spatial calculation on the shared dashboard axis."""
+    axis = figure.delta_axis
+    axis.clear()
+    style_axis(axis)
+    axis.set_visible(visible)
+    layout = figure.add_gridspec(6 if visible else 5, 1)
+    for i, telemetry_axis in enumerate(figure.axes[:5]):
+        telemetry_axis.set_subplotspec(layout[i])
+    figure.axes[5].set_position(figure.axes[4].get_position())
+    label = 'Lap distance (m)' if horizontal_axis == 'Distance' else 'Time since lap start (s)'
+    figure.axes[4].set_xlabel('' if visible else label)
+    if visible:
+        axis.set_subplotspec(layout[5])
+    best = next((item for item in get_laps(data) if item['best']), None)
+    result = calculate_lap_delta(data, lap, best)
+    figure.delta_result = result
+    x = result.distance if horizontal_axis == 'Distance' else result.selected_time
+    x = np.where(np.isfinite(result.delta), x, np.nan)
+    axis.axhline(0, color=TEXT, linewidth=1.2, alpha=.9, zorder=3)
+    axis.plot(x, result.delta, color=TEXT, linewidth=.7)
+    axis.fill_between(x, result.delta, 0, where=result.delta <= 0,
+                      interpolate=True, color='#42D392', alpha=.8)
+    axis.fill_between(x, result.delta, 0, where=result.delta >= 0,
+                      interpolate=True, color='#FF5C5C', alpha=.8)
+    axis.set_ylabel('Delta to best\n(s)')
+    axis.set_xlabel(label)
+    axis.grid(True, color=BORDER, alpha=.65)
+    if not np.isfinite(result.delta).any():
+        axis.text(.5, .5, result.diagnostic, color=TEXT, ha='center', transform=axis.transAxes)
 
 
 def create_lap_figure(data=None, lap=None,
@@ -97,14 +133,17 @@ def create_lap_figure(data=None, lap=None,
                       horizontal_axis="Time"):
     """Return a Figure usable by either a Qt canvas or a headless renderer."""
     figure = Figure(figsize=(14, 11), facecolor=BACKGROUND)
-    axes = figure.subplots(5, 1, sharex=True)
+    layout = figure.add_gridspec(6, 1)
+    axes = [figure.add_subplot(layout[i], sharex=None if i == 0 else figure.axes[0]) for i in range(5)]
     gear_axis = axes[-1].twinx()
+    figure.delta_axis = figure.add_subplot(layout[5], sharex=axes[0])
+    figure.delta_result = None
     if data is not None and lap is not None:
         draw_lap(data, figure, axes, lap, gear_axis, throttle_derivative_threshold,
                  horizontal_axis=horizontal_axis)
     else:
         figure.suptitle('Open a DuckDB telemetry file to begin', color=TEXT)
-        for axis in [*axes, gear_axis]:
+        for axis in [*axes, gear_axis, figure.delta_axis]:
             style_axis(axis)
     figure.tight_layout(rect=(0, 0, 1, 0.94))
     return figure
