@@ -153,6 +153,7 @@ class TelemetryWindow(QMainWindow):
 
         self.tabs = QTabWidget()
         self.overview = SessionOverviewPanel()
+        self.overview.navigation_requested.connect(self.navigate_from_overview)
         self.tabs.addTab(self.overview, 'Overview')
         self.figure, self.canvas, self.navigation, self.plot_navigation, self.reset_zoom_button = self.make_analysis_tab('Driving')
         self.power_figure, self.power_canvas, self.power_toolbar, self.power_navigation, self.power_reset_button = self.make_analysis_tab('Powertrain')
@@ -260,9 +261,49 @@ class TelemetryWindow(QMainWindow):
         (self.telemetry_canvases[index] if index < 2 else self.gg_canvas).draw_idle()
 
     def reset_telemetry_zoom(self):
+        self.circuit_panel.highlight_sector()
         self.plot_navigation.reset()
         self.power_navigation.reset()
         self.circuit_panel.update_visible_range()
+
+    def navigate_from_overview(self, row, sector):
+        """Apply overview selection once, then reuse synchronized distance zoom."""
+        if self.data is None or not 0 <= row < len(self.laps) or sector not in (0, 1, 2, 3):
+            return
+        reference = self.overview.result.reference
+        if reference is None:
+            return
+        bounds = self.overview.navigation_ranges[row][sector-1] if sector else None
+        if sector and bounds is None:
+            return
+        reference_row = next(i for i, lap in enumerate(self.laps) if lap['number'] == reference.number)
+        controls = (self.horizontal_axis, self.reference_lap, self.compare_button,
+                    self.lap_list, self.selected_lap)
+        blocked = [control.blockSignals(True) for control in controls]
+        try:
+            self.horizontal_axis.setCurrentText('Distance')
+            self.reference_lap.setCurrentIndex(reference_row)
+            self.compare_button.setChecked(True)
+            self.reference_lap.setEnabled(True)
+            self.lap_list.setCurrentRow(row)
+            self.selected_lap.setCurrentIndex(row)
+        finally:
+            for control, previous in zip(controls, blocked):
+                control.blockSignals(previous)
+        # A repeated double-click must also replace an existing zoom with this target.
+        self.rendered_selection = None
+        if not self.select_lap(row):
+            return
+        self.tabs.setCurrentIndex(1)
+        if bounds is not None:
+            for toolbar in self.telemetry_toolbars:
+                toolbar.push_current()
+            self.figure.axes[0].set_xlim(bounds.distance)
+            self.circuit_panel.highlight_sector(bounds.distance, sector)
+            self.circuit_panel.navigate(bounds.distance[0])
+            for toolbar in self.telemetry_toolbars:
+                toolbar.push_current()
+            self.canvas.draw_idle()
 
     def synchronize_range(self, source):
         if self.syncing_range:
@@ -296,6 +337,7 @@ class TelemetryWindow(QMainWindow):
         self.selected_lap.setEnabled(False)
         self.reference_lap.setEnabled(False)
         self.compare_button.setEnabled(False)
+        self.overview.setEnabled(False)
         self.statusBar().showMessage(f'Loading {Path(path).name}…')
         self.loader = RecordingLoader(Path(path), self)
         self.loader.loaded.connect(self.recording_loaded)
@@ -368,6 +410,7 @@ class TelemetryWindow(QMainWindow):
         QMessageBox.critical(self, 'Unable to open telemetry', message)
 
     def loading_finished(self):
+        self.overview.setEnabled(True)
         self.open_action.setEnabled(True)
         self.lap_list.setEnabled(True)
         self.selected_lap.setEnabled(self.data is not None)
@@ -401,7 +444,7 @@ class TelemetryWindow(QMainWindow):
 
     def select_lap(self, row):
         if self.data is None or not 0 <= row < len(self.laps):
-            return
+            return False
         self.selected_lap.blockSignals(True)
         self.selected_lap.setCurrentIndex(row)
         self.selected_lap.blockSignals(False)
@@ -452,9 +495,11 @@ class TelemetryWindow(QMainWindow):
             diagnostic = self.figure.delta_result.diagnostic
             self.statusBar().setToolTip(diagnostic)
             self.statusBar().showMessage(f'{self.database.name} | {diagnostic}')
+            return True
         except Exception as error:
             self.syncing_range = False
             QMessageBox.critical(self, 'Unable to plot lap', str(error))
+            return False
 
     def choose_export(self):
         if self.data is None:

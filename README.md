@@ -1,4 +1,4 @@
-# LMU Telemetry Analyzer v0.2.0-beta
+# LMU Telemetry Analyzer v0.3.0-dev
 
 A PySide6 desktop interface for DuckDB telemetry recordings, with reusable Matplotlib plots and a headless export mode.
 
@@ -17,8 +17,9 @@ python src/main.py "path/to/recording.duckdb" --lap 2
 python src/main.py "path/to/recording.duckdb" --no-show --lap 2 --output-dir plots
 ```
 
-In the GUI, use **Open telemetry** to select a recording. The workspace has three analysis tabs:
+In the GUI, use **Open telemetry** to select a recording. The workspace has four analysis tabs:
 
+- **Overview:** session timings, selectable lap consistency statistics and lap progression.
 - **Driving:** continuous time delta at the top (shorter), ground speed, separate brake and throttle plots, and steering.
 - **Powertrain:** separate engine RPM, gear and ground speed plots.
 - **G-G Diagram:** timestamp-aligned lateral versus longitudinal acceleration.
@@ -51,6 +52,23 @@ recorded total and difference to the fastest valid completed lap. Toggle sector
 values to individual differences; purple marks session best valid sectors, green
 faster, red slower, and grey equal or unavailable. The best valid lap is highlighted.
 The summary shows the fastest valid lap, theoretical best and completed valid count.
+
+Use the **Include** checkbox on each eligible lap to control the mean, median and
+population standard deviation. Valid completed timed laps are selected by default;
+**Reset selection** restores that default. Selection changes affect statistics only,
+leaving the fastest-lap reference, sector bests and theoretical best unchanged.
+The progression graph shows included laps in cyan, excluded recorded times as grey
+crosses, the fastest valid lap with a green ring and the selected mean as a dashed
+amber line. Untimed laps have no graph point. Drag the divider between the table
+and graph to adjust their sizes.
+
+Double-click a sector cell (in either display mode) to compare that lap with the
+fastest valid completed lap in **Driving**, in distance mode, zoomed to the recorded
+sector. Driving and Powertrain share the zoom; the map highlights the sector in
+purple. Double-click **Total lap time** to open the full-lap comparison instead.
+Sector navigation requires reliable recorded sector crossings and native distance
+coverage; unavailable navigation is explained in the cell tooltip. A missing sector
+time does not prevent navigation when its actual recorded crossings are reliable.
 
 Unavailable timings appear as `—`. The initial lap and incomplete or untimed laps
 are excluded from session bests. Validity is inferred from positive recorded timing

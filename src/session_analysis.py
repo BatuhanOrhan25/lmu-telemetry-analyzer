@@ -6,8 +6,12 @@ recorded time consistent with a full observed lap (excluding the first lap).
 """
 from dataclasses import dataclass
 from math import isfinite
+from statistics import fmean, median, pstdev
+
+import numpy as np
 
 from data_process import get_laps
+from distance_process import distance_at_times, sample_timestamps
 
 # Events are quantized to roughly 20 ms; allow two ticks plus float rounding.
 TIMING_TOLERANCE = 0.05
@@ -31,6 +35,98 @@ class SessionOverview:
     best_sectors: tuple[float | None, float | None, float | None]
     theoretical_best: float | None
     valid_count: int
+
+
+@dataclass(frozen=True)
+class LapConsistency:
+    mean: float | None
+    median: float | None
+    population_stddev: float | None
+    count: int
+    included_laps: tuple[int, ...]
+
+
+def calculate_consistency(overview, included_laps=None):
+    """Summarize selected valid laps in seconds; empty selections are unavailable.
+
+    Invalid laps cannot be admitted by a manual selection. Reference and sector
+    best calculations are deliberately independent of this selection.
+    """
+    selection = None if included_laps is None else set(included_laps)
+    laps = [lap for lap in overview.laps
+            if lap.valid and lap.total is not None and isfinite(lap.total) and lap.total > 0
+            and (selection is None or lap.number in selection)]
+    values = [lap.total for lap in laps]
+    if not values:
+        return LapConsistency(None, None, None, 0, ())
+    return LapConsistency(fmean(values), median(values), pstdev(values), len(values),
+                          tuple(lap.number for lap in laps))
+
+
+@dataclass(frozen=True)
+class SectorRange:
+    sector: int
+    elapsed: tuple[float, float]
+    distance: tuple[float, float]
+
+
+def sector_navigation_ranges(data, lap):
+    """Map actual 1→2→0 sector crossings to native lap distance, without extrapolation.
+
+    Missing/ambiguous transitions, conflicting official splits or gaps in distance
+    coverage disable affected sectors. The first and last native samples clip
+    start/finish to supported telemetry (at most 1.5 sample periods from the line).
+    Partial laps may expose already traversed sectors, never an unfinished one.
+    """
+    unavailable = (None, None, None)
+    events = data['events'].get('Current Sector')
+    if (lap['out_lap'] or _state(data, 'In Pits', lap['start']) == 1
+            or events is None or events.empty or 'Lap Dist' not in data['channels']):
+        return unavailable
+    events = events.sort_values('ts')
+    initial = events.loc[events.ts <= lap['start'] + 1e-6]
+    if initial.empty or initial.iloc[-1]['value'] != 1:
+        return unavailable
+    crossings = events.loc[(events.ts > lap['start'] + 1e-6) & (events.ts < lap['end'])]
+    states = crossings['value'].tolist()
+    # A second start, reversed sequence or duplicate split is ambiguous.
+    if states not in ([], [2], [2, 0]):
+        return unavailable
+    if lap['complete']:
+        finish = events.loc[(events.ts-lap['end']).abs() <= 1e-6]
+        if finish.empty or finish.iloc[-1]['value'] != 1:
+            return unavailable
+    frequency = data['channel_info']['Lap Dist']['frequency']
+    if frequency is None or not isfinite(frequency) or frequency <= 0:
+        return unavailable
+    times = sample_timestamps(data, 'Lap Dist')
+    inside = times[(times >= lap['start']) & (times < lap['end']) & np.isfinite(times)]
+    if len(inside) < 2:
+        return unavailable
+    period = 1 / frequency
+    boundary_times = [float(inside[0]), None, None, float(inside[-1]) if lap['complete'] else None]
+    if inside[0] - lap['start'] > 1.5 * period:
+        boundary_times[0] = None
+    if lap['complete'] and lap['end'] - inside[-1] > 1.5 * period:
+        boundary_times[3] = None
+    for i, crossing in enumerate(crossings.itertuples(), 1):
+        elapsed = float(crossing.ts) - lap['start']
+        current = _current_split(data, f'Current Sector{i}', lap)
+        last = _state(data, f'Last Sector{i}', lap['end']) if lap['complete'] else None
+        if any(value is not None and abs(value-elapsed) > TIMING_TOLERANCE
+               for value in (current, last)):
+            continue
+        boundary_times[i] = float(crossing.ts)
+    relative = np.array([t-lap['start'] if t is not None else np.nan for t in boundary_times])
+    distances = distance_at_times(data, lap, relative)
+    ranges = []
+    for i in range(3):
+        start, end = relative[i:i+2]
+        left, right = distances[i:i+2]
+        ranges.append(SectorRange(i+1, (float(start), float(end)), (float(left), float(right)))
+                      if np.isfinite([start, end, left, right]).all() and end > start and right > left
+                      else None)
+    return tuple(ranges)
 
 
 def _state(data, name, timestamp):

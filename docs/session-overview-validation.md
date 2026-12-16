@@ -88,3 +88,71 @@ sector display toggle, and all local recordings. Qt regression tests exercise th
 new tab ordering and existing Driving, Powertrain, G-G navigation and exports.
 Linux Qt tests run offscreen. Native Windows execution was not performed here;
 the implementation uses the existing cross-platform Python/PySide6 stack.
+
+## Lap consistency and progression
+
+`calculate_consistency()` returns an immutable `LapConsistency` containing the
+mean, median, **population** standard deviation (`ddof=0`), count and included lap
+numbers. All values are calculated from original recorded seconds, before display
+rounding. Default selection includes all valid completed timed laps. Checkboxes
+can remove or restore eligible laps; ineligible laps have disabled checkboxes.
+Reset restores the default, as does opening another recording. Statistics do not
+modify the overview's fastest reference or theoretical best.
+
+An empty selection returns unavailable statistics and count zero; a single lap
+has its own time as mean/median and zero population standard deviation. No automatic
+traffic/outlier filtering is performed. Excluded laps with a recorded time remain
+visible as grey crosses; untimed laps cannot be plotted. The fastest valid lap
+always retains a green ring, including when excluded from statistics. The mean
+line is omitted for an empty selection.
+
+Independent validation compares the standard-library calculations to NumPy
+`mean`, `median` and `std(ddof=0)` for all 13 recordings, both default and manually
+reduced selections (agreement to 10 decimal places in seconds). A separate hand
+calculation for 60, 62, 64 s checks mean/median = 62 s and population deviation =
+sqrt(8/3) s. Default examples, before display rounding:
+
+| Recording | Included | Mean (s) | Median (s) | Population deviation (s) |
+| --- | ---: | ---: | ---: | ---: |
+| Spa race `12_58_50Z` | 9 | 137.359887017 | 135.918914795 | 3.256351509 |
+| Imola practice `17_54_34Z` | 10 | 110.145605469 | 103.796142578 | 10.288033804 |
+| Le Mans race `17_14_43Z` | 5 | 237.636254883 | 235.827209473 | 4.377497007 |
+
+## Sector navigation
+
+`sector_navigation_ranges()` returns up to three immutable `SectorRange` results
+with lap-relative elapsed-time and distance limits. It requires an unambiguous
+recorded Current Sector sequence starting in 1, crossing into 2 at the first
+split, and into 0 at the second. Completed laps must also have a recorded return
+to 1 at their end. Available official cumulative times must agree with crossing
+timestamps within the existing 0.050 s tolerance. Missing official split times
+are never substituted in the timing table; the separate recorded sector events
+can nevertheless provide reliable navigation boundaries (e.g. Spa qualifying
+lap 2). No equal-distance thirds or circuit-length estimates are used.
+
+Crossing timestamps use the existing `distance_at_times()` interpolation. Missing
+distance, gaps at a crossing, reversals, contradictory split times or ambiguous
+sector sequences disable affected sectors. A missing first split therefore
+disables sectors 1 and 2; a missing second split disables sectors 2 and 3. Initial
+and pit-out laps are excluded from sector navigation because their timing origin
+is uncertain. A partial lap may expose fully traversed sectors 1/2, never its
+unfinished sector. Navigation also requires a valid completed reference lap.
+
+Start/finish limits are clipped to the first/last supported native distance
+samples inside the lap. These samples must lie within 1.5 native sample periods
+of the recorded boundary; otherwise that endpoint is unavailable. This omits at
+most a small sampling interval at the line, without extrapolating or importing a
+reset distance from the next lap. Missing GPS keeps plot navigation available,
+but naturally leaves the map highlight unavailable or fragmented. The map still
+uses the existing fixed fastest-lap trajectory and distance coordinates.
+
+Across the 13 recordings, **113 traversed sectors** have reliable navigation
+ranges, including some on partial or untimed laps. Their limits were independently
+checked against native distance samples and actual sector event timestamps.
+Synthetic tests use deliberately unequal sectors and nonlinear distance, reject
+missing/duplicate transitions and conflicting splits, and verify that a distance
+gap disables navigation rather than being bridged. Qt double-click tests use Spa,
+Imola and Le Mans recordings and check all three sectors, fastest-reference
+selection even when unchecked, comparison re-enabling, distance mode, every
+synchronized axis, map highlighting and full-lap/reset behavior. Original processed
+throttle values remain unchanged through navigation.

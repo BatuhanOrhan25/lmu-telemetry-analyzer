@@ -61,9 +61,22 @@ class CircuitPanel(QWidget):
         self.visible_range = LineCollection([], colors='#00E5FF', linewidths=3,
                                             alpha=.9, zorder=3)
         self.axis.add_collection(self.visible_range)
+        self.sector_highlight = LineCollection([], colors='#C084FC', linewidths=5,
+                                               alpha=.9, zorder=4)
+        self.axis.add_collection(self.sector_highlight)
+        self.canvas.draw_idle()
+
+    def highlight_sector(self, limits=None, sector=None):
+        """Highlight a recorded sector on the fixed trajectory, preserving GPS gaps."""
+        self.sector_highlight.set_segments(
+            visible_track_segments(self.track, self.track.distance, limits)
+            if self.track is not None and limits is not None else [])
+        title = f'CIRCUIT · TRAJECTORY LAP {self.track.lap_number}' if self.track else 'CIRCUIT · GPS TRAJECTORY'
+        self.title.setText(title + (f' · SECTOR {sector}' if sector is not None else ''))
         self.canvas.draw_idle()
 
     def reset_cursor(self):
+        self.highlight_sector()
         self.cursor_artists = []
         window = self.window
         lap = window.laps[window.lap_list.currentRow()]
