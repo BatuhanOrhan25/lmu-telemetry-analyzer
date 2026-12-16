@@ -26,7 +26,7 @@ CHANNELS = [
 
 EVENTS = [
     "Lap", "Lap Time", "Best LapTime", "Current LapTime", "Gear",
-    "Current Sector", "Last Sector1", "Last Sector2", "In Pits",
+    "Current Sector", "Current Sector1", "Current Sector2", "Last Sector1", "Last Sector2", "In Pits",
     "Brake Bias Rear", "TyresCompound", "Yellow Flag State",
 ]
 
@@ -47,7 +47,7 @@ def extract_data(database=DEFAULT_DATABASE):
     database = Path(database).resolve(strict=True)
     with duckdb.connect(str(database), read_only=True) as connection:
         available = {row[0] for row in connection.execute("SHOW TABLES").fetchall()}
-        optional = {'G Force Lat', 'G Force Long'}
+        optional = {'G Force Lat', 'G Force Long', 'Current Sector1', 'Current Sector2'}
         missing = set(CHANNELS + EVENTS) - optional - available
         if missing:
             raise ValueError(f"Missing tables: {', '.join(sorted(missing))}")
@@ -70,7 +70,7 @@ def extract_data(database=DEFAULT_DATABASE):
             },
             "events": {
                 name: connection.execute(f"SELECT * FROM {identifier(name)}").fetchdf()
-                for name in EVENTS
+                for name in EVENTS if name in available
             },
             "channel_info": {name: channel_info[name] for name in CHANNELS if name in channel_info},
             "event_units": {name: event_units.get(name, "") for name in EVENTS},

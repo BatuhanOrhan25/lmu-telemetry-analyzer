@@ -1,5 +1,6 @@
 """PySide6 analysis workspace; calculations and renderers remain independent."""
 from pathlib import Path
+from session_overview import SessionOverviewPanel
 from theme import STYLESHEET, COLORS, TEXT
 from map_widget import CircuitPanel
 from gg_plot import create_gg_figure, draw_gg
@@ -151,6 +152,8 @@ class TelemetryWindow(QMainWindow):
         sidebar_root.addWidget(self.sidebar_splitter)
 
         self.tabs = QTabWidget()
+        self.overview = SessionOverviewPanel()
+        self.tabs.addTab(self.overview, 'Overview')
         self.figure, self.canvas, self.navigation, self.plot_navigation, self.reset_zoom_button = self.make_analysis_tab('Driving')
         self.power_figure, self.power_canvas, self.power_toolbar, self.power_navigation, self.power_reset_button = self.make_analysis_tab('Powertrain')
         self.telemetry_figures = [self.figure, self.power_figure]
@@ -248,6 +251,10 @@ class TelemetryWindow(QMainWindow):
             figure.canvas.draw_idle()
 
     def tab_changed(self, index):
+        self.export_action.setEnabled(self.data is not None and index > 0)
+        if index == 0:
+            return
+        index -= 1
         if self.data is not None:
             self.circuit_panel.update_visible_range()
         (self.telemetry_canvases[index] if index < 2 else self.gg_canvas).draw_idle()
@@ -351,6 +358,8 @@ class TelemetryWindow(QMainWindow):
         self.lap_list.setCurrentRow(selected)
         for control in (self.lap_list, self.selected_lap, self.reference_lap):
             control.blockSignals(False)
+        self.overview.set_recording(data, laps)
+        self.tabs.setCurrentIndex(0)
         self.select_lap(selected)
         self.setWindowTitle(f'LMU Telemetry Analyzer v{VERSION} — {self.database.name}')
 
@@ -364,7 +373,7 @@ class TelemetryWindow(QMainWindow):
         self.selected_lap.setEnabled(self.data is not None)
         self.reference_lap.setEnabled(self.data is not None and self.compare_button.isChecked())
         self.compare_button.setEnabled(self.data is not None)
-        self.export_action.setEnabled(self.data is not None)
+        self.export_action.setEnabled(self.data is not None and self.tabs.currentIndex() > 0)
 
     def update_comparison_summary(self, selected, reference):
         def timing(lap):
@@ -452,7 +461,9 @@ class TelemetryWindow(QMainWindow):
             return
         lap = self.laps[self.lap_list.currentRow()]
         folder = Path(self.output_dir) if self.output_dir else self.database.parent / 'plots'
-        index = self.tabs.currentIndex()
+        index = self.tabs.currentIndex() - 1
+        if index < 0:
+            return
         kind = ('driving', 'powertrain', 'gg')[index]
         figure = (self.figure, self.power_figure, self.gg_figure)[index]
         default = folder / f'{self.database.stem}_lap{lap["number"]}_{kind}.png'
