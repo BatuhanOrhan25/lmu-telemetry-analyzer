@@ -43,6 +43,21 @@ Throttle plots remove short gear-correlated dips and spikes. The throttle deriva
 
 The legacy headless export retains its combined all-channel layout and fastest-lap delta reference. With `--no-show`, no Qt modules are imported and no window opens. Omitting the database in this mode uses the original default recording in `data/`. Omitting `--lap` selects the fastest completed timed lap, falling back to the first recorded lap.
 
+## v0.3.0 development: Session Overview
+
+Opening a recording now defaults to **Overview**, before Driving, Powertrain and
+G-G Diagram. It lists every recorded lap, official split-derived sector times,
+recorded total and difference to the fastest valid completed lap. Toggle sector
+values to individual differences; purple marks session best valid sectors, green
+faster, red slower, and grey equal or unavailable. The best valid lap is highlighted.
+The summary shows the fastest valid lap, theoretical best and completed valid count.
+
+Unavailable timings appear as `—`. The initial lap and incomplete or untimed laps
+are excluded from session bests. Validity is inferred from positive recorded timing
+and full lap boundaries because the recordings have no explicit validity flag.
+Plot export remains available in the three plot tabs. See
+[recording validation and assumptions](docs/session-overview-validation.md).
+
 ## Modules
 
 - `src/main.py`: command-line arguments, application initialization and headless entry point.

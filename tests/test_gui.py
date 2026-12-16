@@ -86,6 +86,7 @@ class GuiTests(unittest.TestCase):
             # Replacing the figure must retain the actual canvas dimensions.
             self.assertAlmostEqual(window.figure.bbox.width, window.canvas.width(), delta=2)
             self.assertAlmostEqual(window.figure.bbox.height, window.canvas.height(), delta=2)
+            window.tabs.setCurrentIndex(1)
             with tempfile.TemporaryDirectory() as folder:
                 target = Path(folder) / 'displayed.png'
                 window.figure.axes[0].set_xlim(1, 2)

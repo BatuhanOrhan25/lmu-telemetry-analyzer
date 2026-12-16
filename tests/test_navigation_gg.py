@@ -174,7 +174,7 @@ class NavigationTests(unittest.TestCase):
                     for sibling, ylim in zip(window.figure.axes, full_vertical):
                         np.testing.assert_allclose(sibling.get_xlim(), home)
                         np.testing.assert_allclose(sibling.get_ylim(), ylim)
-                window.tabs.setCurrentIndex(2)
+                window.tabs.setCurrentIndex(3)
                 app.processEvents()
                 self.assertEqual(len(window.gg_figure.axes[0].collections), 2)
                 window.gg_toolbar.push_current()
@@ -188,7 +188,7 @@ class NavigationTests(unittest.TestCase):
                 window.gg_reset_button.click()
                 self.assertNotEqual(window.gg_figure.axes[0].get_xlim(), (-1, 1))
                 window.grab().save('/tmp/lmu-beta-gg.png')
-                window.tabs.setCurrentIndex(0)
+                window.tabs.setCurrentIndex(1)
                 window.figure.axes[0].set_xlim(2500, 4500)
                 window.canvas.draw()
                 app.processEvents()

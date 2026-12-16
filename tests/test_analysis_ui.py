@@ -45,9 +45,13 @@ class AnalysisWorkspaceTests(unittest.TestCase):
         w = self.window
         best_index = next(i for i, lap in enumerate(self.laps) if lap['best'])
         self.assertEqual(w.reference_lap.currentIndex(), best_index)
-        self.assertEqual([w.tabs.tabText(i) for i in range(3)], ['Driving', 'Powertrain', 'G-G Diagram'])
+        self.assertEqual([w.tabs.tabText(i) for i in range(4)], ['Overview', 'Driving', 'Powertrain', 'G-G Diagram'])
+        self.assertEqual(w.tabs.currentIndex(), 0)
+        self.assertEqual(w.overview.table.rowCount(), len(self.laps))
+        overview_reference = w.overview.result.reference
         raw = self.data['channels']['Throttle Pos'].copy(deep=True)
         w.reference_lap.setCurrentIndex(1)
+        self.assertIs(w.overview.result.reference, overview_reference)
         selected, reference = self.laps[2], self.laps[1]
         expected = calculate_lap_delta(self.data, selected, reference)
         np.testing.assert_allclose(w.figure.delta_result.delta, expected.delta, equal_nan=True)
@@ -95,7 +99,7 @@ class AnalysisWorkspaceTests(unittest.TestCase):
         for mode, limits, coordinate in [('Distance', (2200, 4200), 3000), ('Time', (20, 80), 50)]:
             w.horizontal_axis.setCurrentText(mode)
             w.power_figure.axes[1].set_xlim(limits)
-            w.tabs.setCurrentIndex(1)
+            w.tabs.setCurrentIndex(2)
             self.app.processEvents()
             w.power_canvas.draw()
             axis = w.power_figure.channel_axes['Ground Speed']
@@ -110,7 +114,7 @@ class AnalysisWorkspaceTests(unittest.TestCase):
             w.power_canvas.callbacks.process('scroll_event', MouseEvent(
                 'scroll_event', w.power_canvas, x, y, button='up', step=1))
             saved = w.power_figure.axes[0].get_xlim()
-            w.tabs.setCurrentIndex(0)
+            w.tabs.setCurrentIndex(1)
             w.reference_lap.setCurrentIndex(1 if w.reference_lap.currentIndex() != 1 else 3)
             np.testing.assert_allclose(w.figure.axes[0].get_xlim(), saved)
             np.testing.assert_allclose(w.power_figure.axes[0].get_xlim(), saved)
@@ -156,7 +160,7 @@ class AnalysisWorkspaceTests(unittest.TestCase):
         w.reference_lap.setCurrentIndex(1)
         with tempfile.TemporaryDirectory() as folder:
             for index, suffix in enumerate(('png', 'pdf', 'svg')):
-                w.tabs.setCurrentIndex(index)
+                w.tabs.setCurrentIndex(index + 1)
                 self.app.processEvents()
                 figure = [w.figure, w.power_figure, w.gg_figure][index]
                 limits = figure.axes[0].get_xlim()
