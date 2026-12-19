@@ -1,4 +1,4 @@
-name: Windows beta build
+name: Windows portable release preparation
 
 on:
   workflow_dispatch:
@@ -9,18 +9,19 @@ permissions:
 jobs:
   build:
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     defaults:
       run:
         shell: pwsh
     env:
       PYTHONUTF8: '1'
       QT_API: pyside6
+      PYTHONHASHSEED: '0'
     steps:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Set up Python 3.12
+      - name: Set up Python 3.12 x64
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -30,30 +31,69 @@ jobs:
             requirements.txt
             requirements-build.txt
 
-      - name: Install runtime and build dependencies
+      - name: Use an isolated build environment
         run: |
-          python -m pip install --upgrade pip
+          python -m venv .release-venv
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python -m pip install -r requirements-build.txt
+          (Join-Path $env:GITHUB_WORKSPACE '.release-venv/Scripts') | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          "VIRTUAL_ENV=$(Join-Path $env:GITHUB_WORKSPACE '.release-venv')" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+      - name: Install pinned dependencies and record resolver evidence
+        run: |
+          New-Item -ItemType Directory -Force build/release-evidence, build/wheels | Out-Null
+          python -m pip install --report build/release-evidence/pip-install-report.json -r requirements-build.txt
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -m pip check
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m pip freeze --all > build/release-evidence/dependency-versions.txt
+          python -VV > build/release-evidence/python-version.txt
+          python -m pip download --only-binary=:all: --dest build/wheels -r requirements-build.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-ChildItem build/wheels -File | ForEach-Object {
+            "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)"
+          } | Set-Content -Encoding utf8 build/release-evidence/wheel-SHA256SUMS.txt
+
+      - name: Fetch checksum-pinned corresponding sources and notices
+        run: python scripts/fetch_release_sources.py
 
       - name: Run regression tests
         env:
           QT_QPA_PLATFORM: offscreen
         run: python -m unittest discover -s tests -v
 
-      - name: Build standalone console executable
+      - name: Build portable one-directory application
         run: python -m PyInstaller --clean --noconfirm packaging/windows.spec
 
-      - name: Smoke test packaged executable with synthetic telemetry
-        run: python scripts/smoke_windows_build.py dist/LMU-Telemetry-Analyzer-v0.2.0-beta.exe
+      - name: Smoke test complete portable directory with synthetic external telemetry
+        run: python scripts/smoke_windows_build.py dist/LMU-Telemetry-Analyzer-v0.3.0/LMU-Telemetry-Analyzer-v0.3.0.exe
 
-      - name: Upload Windows executable
+      - name: Validate replaceable external LGPL libraries without repacking
+        run: python scripts/smoke_windows_build.py dist/LMU-Telemetry-Analyzer-v0.3.0/LMU-Telemetry-Analyzer-v0.3.0.exe --replacement
+
+      - name: Include complete notices and generate native/component inventory
+        run: python scripts/prepare_release.py stage
+
+      - name: Enforce publication blockers and prepare both release ZIPs
+        run: python scripts/prepare_release.py package
+
+      # A failed gate must not upload an unaudited public binary, even as a "candidate".
+      - name: Upload approved portable ZIP and matching corresponding-source ZIP together
         uses: actions/upload-artifact@v4
         with:
-          name: LMU-Telemetry-Analyzer-v0.2.0-beta-windows-x64
-          path: dist/LMU-Telemetry-Analyzer-v0.2.0-beta.exe
+          name: LMU-Telemetry-Analyzer-v0.3.0-windows-x64-and-sources
+          path: dist/release/*
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 90
+
+      - name: Export allowlisted audit evidence without credential-bearing resolver URLs
+        if: always()
+        run: python scripts/prepare_release.py audit
+
+      - name: Upload audit evidence only (including blocker report)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LMU-v0.3.0-release-audit-evidence
+          path: build/public-release-evidence/*
+          if-no-files-found: warn
+          retention-days: 90

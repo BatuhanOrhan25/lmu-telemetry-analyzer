@@ -1,0 +1,87 @@
+Copyright lines retained from upstream source headers; full context remains in the source archive.
+
+"Contribution" shall mean any work of authorship, including the original version of the Work and any modifications or additions to that Work or Derivative Works thereof, that is intentionally submitted to Licensor for inclusion in the Work by the copyright owner or by an individual or Legal Entity authorized to submit on behalf of the copyright owner. For the purposes of this definition, "submitted" means any form of electronic, verbal, or written communication sent to the Licensor or its representatives, including but not limited to communication on electronic mailing lists, source code control systems, and issue tracking systems that are managed by, or on behalf of, the Licensor for the purpose of discussing and improving the Work, but excluding communication that is conspicuously marked or otherwise designated in writing by the copyright owner as "Not a Contribution."
+"Copyright" also means copyright-like laws that apply to other kinds of
+"Copyright": "Copyright (c) 2011-2018, Christopher Jeffrey",
+"Copyright": "Copyright 2011 Kevin Burke
+"Copyright": "Copyright 2018 Google, Inc. All Rights Reserved."
+"Copyright": "Ulisse Perusin <uli.peru@gmail.com>
+"Copyright": "© Copyright 2001-2018, Python Software Foundation."
+"Licensor" shall mean the copyright owner or entity authorized by the copyright owner that is granting the License.
+"The Program" refers to any copyrightable work licensed under this
+"Work" shall mean the work of authorship, whether in Source or Object form, made available under the License, as indicated by a copyright notice that is included in or attached to the work (an example is provided in the Appendix below).
+# Copyright (C) 2009 Darryl Wallace, 2009 <wallacdj@gmail.com>
+# Copyright (C) 2010 Hans-Peter Jansen <hpj@urpla.net>
+# Copyright (C) 2010 Riverbank Computing Limited.
+# Copyright (C) 2010 velociraptor Genjix <aphidia@hotmail.com>
+# Copyright (C) 2011 Arun Srinivasan  <rulfzid@gmail.com>
+# Copyright (C) 2011 Arun Srinivasan <rulfzid@gmail.com>
+# Copyright (C) 2011 Thomas Perl <m@thp.io>
+# Copyright (C) 2011 Thomas Perl <thp.io/about>
+# Copyright (C) 2013 Riverbank Computing Limited.
+# Copyright (C) 2016 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com,
+# Copyright (C) 2017 Ford Motor Company
+# Copyright (C) 2017 Klaralvdalens Datakonsult AB (KDAB).
+# Copyright (C) 2017 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Milian Wolff <milian.wolff@kdab.com>
+# Copyright (C) 2018 The Qt Company Ltd.
+# Copyright (C) 2019 Andreas Beckermann
+# Copyright (C) 2020 Mikhail Svetkin <mikhail.svetkin@gmail.com>
+# Copyright (C) 2020 The Qt Company Ltd.
+# Copyright (C) 2021 The Qt Company Ltd.
+# Copyright (C) 2022 The Qt Company Ltd.
+# Copyright (C) 2022The Qt Company Ltd.
+# Copyright (C) 2023 The Qt Company Ltd.
+# Copyright (C) 2024 The Qt Company Ltd.
+# Copyright (C) 2025 Ford Motor Company
+# Copyright (C) 2025 The Qt Company Ltd.
+# Copyright (C) 2026 The Qt Company Ltd.
+(1) assert copyright on the software, and (2) offer you this License
+(c) You must retain, in the Source form of any Derivative Works that You distribute, all copyright, patent, trademark, and attribution notices from the Source form of the Work, excluding those notices that do not pertain to any part of the Derivative Works; and
+/ Copyright (C) \
+// Copyright (C) 2002-2005 Roberto Raggi <roberto@kdevelop.org>
+// Copyright (C) 2013 Kitware, Inc.
+// Copyright (C) 2016 The Qt Company Ltd.
+// Copyright (C) 2017 The Qt Company Ltd.
+// Copyright (C) 2018 The Qt Company Ltd.
+// Copyright (C) 2019 The Qt Company Ltd.
+// Copyright (C) 2020 The Qt Company Ltd.
+// Copyright (C) 2021 The Qt Company Ltd.
+// Copyright (C) 2022 The Qt Company Ltd.
+// Copyright (C) 2023 The Qt Company Ltd.
+// Copyright (C) 2024 Ford Motor Company
+// Copyright (C) 2024 The Qt Company Ltd.
+// Copyright (C) 2025 Ford Motor Company
+// Copyright (C) 2025 The Qt Company Ltd.
+// Copyright (C) 2026 The Qt Company Ltd.
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+2. Grant of Copyright License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare Derivative Works of, publicly display, publicly perform, sublicense, and distribute the Work and such Derivative Works in Source or Object form.
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+:copyright: Copyright 2007-2011 by the Sphinx team, see AUTHORS.
+:copyright: Copyright 2010-2011 by the PySide team.
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+Copyright (C) 1989, 1991 Free Software Foundation, Inc.,
+Copyright (C) 2000, 2001, 2002, 2007, 2008 Free Software Foundation, Inc.
+Copyright (C) 2007 Free Software Foundation, Inc. <http://fsf.org/>
+Copyright (c) 2011-2018, Christopher Jeffrey (https://github.com/chjj/)
+Copyright (c) 2026 The Qt Company Ltd.
+Copyright 2011 Kevin Burke unless otherwise noted.
+Copyright Twitter Inc.",
+Copyright [yyyy] [name of copyright owner]
+Some content is copyrighted by Twitter, Inc., and also released under an
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+The above copyright notice and this permission notice shall be included in
+To apply the Apache License to your work, attach the following boilerplate notice, with the fields enclosed by brackets "[]" replaced with your own identifying information. (Don't include the brackets!) The text should be enclosed in the appropriate comment syntax for the file format. We also recommend that a file or class name and description of purpose be included on the same "printed page" as the copyright notice for easier identification within third-party archives.
+We protect your rights with two steps: (1) copyright the software, and
+You may add Your own copyright statement to Your modifications and may provide additional or different license terms and conditions for use, reproduction, or distribution of Your modifications, or for any such Derivative Works as a whole, provided Your use, reproduction, and distribution of the Work otherwise complies with the conditions stated in this License.
+a notice placed by the copyright holder saying it may be distributed
+c) For a Combined Work that displays copyright notices during
+contains a notice placed by the copyright holder saying it can be
+copyright = entry['Copyright']
+copyright notice and disclaimer of warranty; keep intact all the
+copyright, i.e., "Copyright © 2001-2018 Python Software Foundation; All Rights
+execution, include the copyright notice for the Library among
+in a fashion requiring copyright permission, other than the making of an
+infringement under applicable copyright law, except executing it on a
+means either the Program or any derivative work under copyright law:
+under copyright law.

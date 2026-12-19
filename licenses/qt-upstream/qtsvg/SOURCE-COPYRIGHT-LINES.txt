@@ -1,0 +1,47 @@
+Copyright lines retained from upstream source headers; full context remains in the source archive.
+
+"Copyright" also means copyright-like laws that apply to other kinds of
+"The Program" refers to any copyrightable work licensed under this
+# Copyright (C) 2022 The Qt Company Ltd.
+# Copyright (C) 2023 The Qt Company Ltd.
+# Copyright (C) 2025 The Qt Company Ltd.
+# Copyright (C) 2026 The Qt Company Ltd.
+(1) assert copyright on the software, and (2) offer you this License
+// Copyright (C) 2015 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Giuseppe D'Angelo <giuseppe.dangelo@kdab.com>
+// Copyright (C) 2016 Intel Corporation.
+// Copyright (C) 2016 The Qt Company Ltd.
+// Copyright (C) 2017 The Qt Company Ltd.
+// Copyright (C) 2019 The Qt Company Ltd.
+// Copyright (C) 2020 The Qt Company Ltd.
+// Copyright (C) 2021 The Qt Company Ltd.
+// Copyright (C) 2022 The Qt Company Ltd.
+// Copyright (C) 2023 The Qt Company Ltd.
+// Copyright (C) 2024 The Qt Company Ltd.
+// Copyright (C) 2025 The Qt Company Ltd.
+// Copyright (C) 2026 The Qt Company Ltd.
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+Copyright  2002 USC/Information Sciences Institute
+Copyright (C) 1989, 1991 Free Software Foundation, Inc.,
+Copyright (C) 2000, 2001, 2002, 2007, 2008 Free Software Foundation, Inc.
+Copyright (C) 2007 Ariya Hidayat (ariya@kde.org)
+Copyright (C) 2007 Free Software Foundation, Inc. <http://fsf.org/>
+Copyright (c) <year> <owner>.
+ORIGINAL COPYRIGHT HEADER
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+The above copyright notice and this permission notice shall be included in
+We protect your rights with two steps: (1) copyright the software, and
+a notice placed by the copyright holder saying it may be distributed
+and that both that copyright notice and this permission notice
+c) For a Combined Work that displays copyright notices during
+contains a notice placed by the copyright holder saying it can be
+copyright notice and disclaimer of warranty; keep intact all the
+execution, include the copyright notice for the Library among
+fee, provided that the above copyright notice appear in all copies
+https://www.w3.org/copyright/test-suites-licenses/
+in a fashion requiring copyright permission, other than the making of an
+infringement under applicable copyright law, except executing it on a
+means either the Program or any derivative work under copyright law:
+under copyright law.

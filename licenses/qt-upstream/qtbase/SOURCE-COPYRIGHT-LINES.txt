@@ -1,0 +1,1157 @@
+Copyright lines retained from upstream source headers; full context remains in the source archive.
+
+" deflate 1.3.2 Copyright 1995-2026 Jean-loup Gailly and Mark Adler ";
+" inflate 1.3.1 Copyright 1995-2024 Mark Adler ";
+" inflate 1.3.2 Copyright 1995-2026 Mark Adler ";
+"// " QT_COPYRIGHT "\n"
+"Contribution" shall mean any work of authorship, including the original version of the Work and any modifications or additions to that Work or Derivative Works thereof, that is intentionally submitted to Licensor for inclusion in the Work by the copyright owner or by an individual or Legal Entity authorized to submit on behalf of the copyright owner. For the purposes of this definition, "submitted" means any form of electronic, verbal, or written communication sent to the Licensor or its representatives, including but not limited to communication on electronic mailing lists, source code control systems, and issue tracking systems that are managed by, or on behalf of, the Licensor for the purpose of discussing and improving the Work, but excluding communication that is conspicuously marked or otherwise designated in writing by the copyright owner as "Not a Contribution."
+"Copyright (C) 1991-2026 The libjpeg-turbo Project and many others"
+"Copyright (C) 2003-2017 Josef Weidendorfer."]
+"Copyright (C) 2004, 2005 Red Hat, Inc."]
+"Copyright (C) 2006 Peter Hutterer",
+"Copyright (C) 2008-2011, Red Hat, Inc., Ingo Molnar",
+"Copyright (C) 2008-2011, Red Hat, Inc., Peter Zijlstra"]
+"Copyright (C) 2009, 2023  Red Hat, Inc."]
+"Copyright (C) 2012-2014 Daniel J. Bernstein <djb@cr.yp.to>",
+"Copyright (C) 2012-2014 Jean-Philippe Aumasson",
+"Copyright (C) 2013 Daniel Martin"],
+"Copyright (C) 2013 Olivier Goffart <ogoffart@woboq.com>"
+"Copyright (C) 2014 Olivier Goffart <ogoffart@woboq.org>"
+"Copyright (C) 2016 Intel Corporation"
+"Copyright (C) 2016 Intel Corporation."
+"Copyright (C) 2016 The Qt Company Ltd"],
+"Copyright (C) 2018 Intel Corporation."
+"Copyright (C) 2018 The Qt Company Ltd."
+"Copyright (C) 2019 Olivier Goffart <ogoffart@woboq.com>"
+"Copyright (C) 2026 Sbom Test Parent Authors",
+"Copyright (C) 2026 Sbom Test Parent Contributors"
+"Copyright (c) 1990, 1994, 1998 The Open Group"]
+"Copyright (c) 1995-1996 Dave Martindale",
+"Copyright (c) 1995-1996 Guy Eric Schalnat, Group 42, Inc.",
+"Copyright (c) 1995-1996 Paul Schmidt",
+"Copyright (c) 1995-1996 Tim Wegner"]
+"Copyright (c) 1996-1997 Andreas Dilger",
+"Copyright (c) 1996-1997 Greg Roelofs",
+"Copyright (c) 1996-1997 John Bowler",
+"Copyright (c) 1996-1997 Kevin Bracey",
+"Copyright (c) 1996-1997 Magnus Holmgren",
+"Copyright (c) 1996-1997 Sam Bushell",
+"Copyright (c) 1996-1997 Tom Tanner",
+"Copyright (c) 1996-2026 David Turner, Robert Wilhelm, Dominik Röttsches, and Werner Lemberg",
+"Copyright (c) 1996-2026 Just van Rossum, David Turner, Robert Wilhelm, and Werner Lemberg",
+"Copyright (c) 1998-2000 Tom Lane",
+"Copyright (c) 1998-2000 Willem van Schaik",
+"Copyright (c) 1998-2018 Glenn Randers-Pehrson",
+"Copyright (c) 2000 Computing Research Labs, New Mexico State University",
+"Copyright (c) 2000-2014 Francesco Zappa Nardelli",
+"Copyright (c) 2000-2017 Eric S. Raymond",
+"Copyright (c) 2000-2017 Gilles Vollant",
+"Copyright (c) 2000-2017 James Yu",
+"Copyright (c) 2000-2017 Mandar Sahastrabuddhe",
+"Copyright (c) 2000-2017 Mans Rullgard",
+"Copyright (c) 2000-2017 Simon-Pierre Cadieux",
+"Copyright (c) 2000-2026 Cosmin Truta",
+"Copyright (c) 2001-2014 Francesco Zappa Nardelli"]
+"Copyright (c) 2001-2015 Francesco Zappa Nardelli",
+"Copyright (c) 2002-2026 Roberto Alameda",
+"Copyright (c) 2003 Huw D M Davies for Codeweavers",
+"Copyright (c) 2003, 2007-14 Massachusetts Institute of Technology"
+"Copyright (c) 2003, 2007-14 Matteo Frigo",
+"Copyright (c) 2003-2026 David Turner, Robert Wilhelm, and Werner Lemberg",
+"Copyright (c) 2003-2026 Masatake YAMATO and Redhat K.K.",
+"Copyright (c) 2004-2026 Albert Chin-A-Young",
+"Copyright (c) 2004-2026 David Turner, Robert Wilhelm, Werner Lemberg and George Williams",
+"Copyright (c) 2004-2026 Masatake YAMATO, Redhat K.K, David Turner, Robert Wilhelm, and Werner Lemberg",
+"Copyright (c) 2004-2026 suzuki toshiya, Masatake YAMATO, Red Hat K.K., David Turner, Robert Wilhelm, and Werner Lemberg",
+"Copyright (c) 2005, 2007, 2008, 2013 George Williams",
+"Copyright (c) 2005-2026 David Turner",
+"Copyright (c) 2006 by Tavmjong Bah",
+"Copyright (c) 2006,2007 Laurent Montel, <montel@kde.org>"
+"Copyright (c) 2007 Dmitry Timoshkov for Codeweavers",
+"Copyright (c) 2007-2024 Philip Hazel",
+"Copyright (c) 2007-2026 Derek Clegg and Michael Toftdal",
+"Copyright (c) 2007-2026 Rahul Bhalerao <rahul.bhalerao@redhat.com>",
+"Copyright (c) 2008-2026 David Turner, Robert Wilhelm, Werner Lemberg, and suzuki toshiya",
+"Copyright (c) 2009-2026 Oran Agra and Mickey Gabel",
+"Copyright (c) 2010-2024 Zoltan Herczeg"]
+"Copyright (c) 2010-2026 Joel Klinghed",
+"Copyright (c) 2013-2022 Google, Inc.",
+"Copyright (c) 2013-2026 Google, Inc. Google Author(s) Behdad Esfahbod and Stuart Gill",
+"Copyright (c) 2015-2026 Werner Lemberg",
+"Copyright (c) 2018-2026 Armin Hasitzka, David Turner, Robert Wilhelm, and Werner Lemberg",
+"Copyright (c) 2019 nyorain",
+"Copyright (c) 2019-2026 Nikhil Ramakrishnan, David Turner, Robert Wilhelm, and Werner Lemberg",
+"Copyright (c) 2022-2026 David Turner, Robert Wilhelm, Werner Lemberg, George Williams, and Dominik Röttsches",
+"Copyright (c) 2022-2026 David Turner, Robert Wilhelm, Werner Lemberg, and Moazin Khatti",
+"Copyright 1987, 1988 by Digital Equipment Corporation, Maynard, Massachusetts."],
+"Copyright 2014 Alex Merry <alex.merry@kde.org>",
+"Copyright 2014 Martin Gräßlin <mgraesslin@kde.org>",
+"Copyright © 1998-2005  David Turner and Werner Lemberg",
+"Copyright © 2004,2007,2008,2009,2010,2013,2021,2022,2023  Red Hat, Inc.",
+"Copyright © 2005,2006,2020,2021,2022,2023  Behdad Esfahbod",
+"Copyright © 2007  Chris Wilson",
+"Copyright © 2008,2010  Nokia Corporation and/or its subsidiary(-ies)",
+"Copyright © 2009  Keith Stribley",
+"Copyright © 2011  Codethink Limited",
+"Copyright © 2011  Martin Hosken and SIL International",
+"Copyright © 2012,2015  Mozilla Foundation",
+"Copyright © 2013-2015  Alexei Podtelezhnikov"]
+"Copyright © 2015-2020  Ebrahim Byagowi",
+"Copyright © 2016  Igalia S.L.",
+"Copyright © 2018,2019,2020  Adobe, Inc",
+"Copyright © 2018,2021  Khaled Hosny",
+"Copyright © 2019,2020  Facebook, Inc.",
+"Copyright © 2022  Matthias Clasen",
+"Copyright © [$date-of-software] World Wide Web Consortium,
+"Copyright" also means copyright-like laws that apply to other kinds of
+"Copyright": "(C) 1995-2026 Jean-loup Gailly and Mark Adler"
+"Copyright": "Copyright (C) 1991-2025 Unicode, Inc."
+"Copyright": "Copyright (C) 1995-2024 Jean-loup Gailly and Mark Adler"
+"Copyright": "Copyright (C) 2004-2025 Unicode, Inc."
+"Copyright": "Copyright (C) 2005 The Android Open Source Project",
+"Copyright": "Copyright (C) 2015-2025 Intel Corporation"
+"Copyright": "Copyright (C) 2016 Intel Corporation
+"Copyright": "Copyright (C) 2025 Gradle Inc."
+"Copyright": "Copyright (C) 2026 Sbom Test Child Authors"
+"Copyright": "Copyright (c) 1998-2013, Brian Gladman, Worcester, UK. All rights reserved.",
+"Copyright": "Copyright (c) 2001 Robert Penner"
+"Copyright": "Copyright (c) 2007-2008, Apple, Inc."
+"Copyright": "Copyright (c) 2007-2008, Apple, Inc.",
+"Copyright": "Copyright (c) 2011 IETF Trust and the persons identified as authors of the code."
+"Copyright": "Copyright (c) 2013-2014 The Khronos Group Inc.",
+"Copyright": "Copyright (c) 2015 Microsoft",
+"Copyright": "Copyright (c) 2015-2025 The Khronos Group Inc."
+"Copyright": "Copyright (c) 2017 itmeo"
+"Copyright": "Copyright (c) 2017, NVIDIA CORPORATION. All rights reserved."
+"Copyright": "Copyright (c) 2017-2025 Advanced Micro Devices, Inc. All rights reserved.",
+"Copyright": "Copyright (c) 2019-2026 Advanced Micro Devices, Inc. All rights reserved.",
+"Copyright": "Copyright (c) 2022 Two Blue Cubes Ltd. All rights reserved."
+"Copyright": "Copyright 1991-1998 by LCS/Telegraphics."
+"Copyright": "Copyright 2000-2016 by David Turner, Robert Wilhelm, and Werner Lemberg.",
+"Copyright": "Copyright 2002 USC/Information Sciences Institute"
+"Copyright": "Copyright 2002, 2003, 2005, 2006, 2008, 2010, 2015 Adobe Systems",
+"Copyright": "Copyright 2006-2012, the V8 project authors"
+"Copyright": "Copyright 2012, Samuel Neves <sneves@dei.uc.pt>"
+"Copyright": "Copyright 2014 © Stephen \"Lyude\" Chandler Paul\nCopyright 2015-2016 © Red Hat, Inc."
+"Copyright": "Copyright 2014-2016 The Chromium Authors. All rights reserved.",
+"Copyright": "Copyright 2017 David Edmundson"
+"Copyright": "Copyright 2018 Mike Blumenkrantz\nCopyright 2018 Samsung Electronics Co., Ltd\nCopyright 2018 Red Hat Inc."
+"Copyright": "Copyright 2019 Google LLC"
+"Copyright": "Copyright 2019 Sebastian Wick\nCopyright 2019 Erwin Burema\nCopyright 2020 AMD\nCopyright 2020-2024 Collabora, Ltd.\nCopyright 2024 Xaver Hugl\nCopyright 2022-2025 Red Hat, Inc."
+"Copyright": "Copyright 2026 The Apache Software Foundation"
+"Copyright": "Copyright International Color Consortium, 2015"
+"Copyright": "Copyright Zoltan Herczeg"
+"Copyright": "Copyright © 2000-2024 Kitware, Inc. and Contributors"
+"Copyright": "Copyright © 2008-2011 Kristian Høgsberg\nCopyright © 2010-2011 Intel Corporation\nCopyright © 2012-2013 Collabora, Ltd."
+"Copyright": "Copyright © 2008-2013 Kristian Høgsberg\nCopyright © 2013      Rafael Antognolli\nCopyright © 2013      Jasper St. Pierre\nCopyright © 2010-2013 Intel Corporation\nCopyright © 2015-2017 Samsung Electronics Co., Ltd\nCopyright © 2015-2017 Red Hat Inc.\n"
+"Copyright": "Copyright © 2009 Nokia Corporation",
+"Copyright": "Copyright © 2011-2018 The KDE community"
+"Copyright": "Copyright © 2012, 2013 Intel Corporation"
+"Copyright": "Copyright © 2012, 2013 Intel Corporation\nCopyright © 2015, 2016 Jan Arne Petersen"
+"Copyright": "Copyright © 2012, 2013 Intel Corporation\nCopyright © 2015, 2016 Jan Arne Petersen\nCopyright © 2017, 2018 Red Hat, Inc.\nCopyright © 2018       Purism SPC"
+"Copyright": "Copyright © 2013, 2014 Collabora, Ltd."
+"Copyright": "Copyright © 2013-2014 Collabora, Ltd."
+"Copyright": "Copyright © 2013-2016 Collabora, Ltd."
+"Copyright": "Copyright © 2014, 2015 Collabora, Ltd."
+"Copyright": "Copyright © 2015, 2016 Red Hat"
+"Copyright": "Copyright © 2015-2016 Red Hat Inc."
+"Copyright": "Copyright © 2016 Yong Bakos\nCopyright © 2015 Jason Ekstrand\nCopyright © 2015 Jonas Ådahl"
+"Copyright": "Copyright © 2016, 2023 Red Hat\n"
+"Copyright": "Copyright © 2016-2024 Martin Mitáš"
+"Copyright": "Copyright © 2017 Red Hat Inc."
+"Copyright": "Copyright © 2018 Simon Ser"
+"Copyright": "Copyright © 2018 Simon Ser\nCopyright © 2019 Ivan Molodetskikht"
+"Copyright": "Copyright © 2020 Aleix Pol Gonzalez &lt;aleixpol@kde.org&gt;\nCopyright © 2020 Carlos Garnacho &lt;carlosg@gnome.org&gt;"
+"Copyright": "Copyright © 2022 Kenny Levinsen"
+"Copyright": "Copyright © 2023 Carlos Garnacho"
+"Copyright": "Copyright © 2024 Matthias Klumpp 2024 David Edmundson"
+"Copyright": "Copyright © 2024 Neal Gompa\nCopyright © 2024 Xaver Hugl\nCopyright © 2024 Matthias Klumpp\nCopyright © 2024 Vlad Zahorodnii"
+"Copyright": "Guido Bertoni, Joan Daemen, Michaël Peeters and Gilles Van Assche.\nTo the extent possible under law, the implementers have waived all copyright
+"Copyright": "The authors disclaim copyright to the source code. However, a license can be obtained if needed."
+"Copyright": "The list was originally provided by Jo Hermans <jo.hermans@gmail.com>.\nIt is now maintained on github (https://github.com/publicsuffix/list)."
+"Copyright": "To the extent possible under law, Sy Brand has waived all copyright and related or neighboring rights to the expected library. This work is published from: United Kingdom."
+"Copyright": "Written by Alexander Peslyak - better known as Solar Designer <solar@openwall.com> - in 2001, and placed in the public domain. There's absolutely no warranty."
+"Copyright": "Written by Colin Plumb in 1993, no copyright is claimed. Ian Jackson <ian@chiark.greenend.org.uk>."
+"Copyright": [
+"Copyright": ["Copyright (C) 2000-2017 Julian Seward",
+"Copyright": ["Copyright (C) 2001-2006 Bart Massey, Jamey Sharp, and Josh Triplett.",
+"Copyright": ["Copyright (C) 2002, 2003 CodeFactory AB",
+"Copyright": ["Copyright (C) 2004, 2005 Daniel M. Duley.",
+"Copyright": ["Copyright (C) 2008-2009, Linutronix GmbH, Thomas Gleixner <tglx@kernel.org>",
+"Copyright": ["Copyright (C) Dominik Reichl <dominik.reichl@t-online.de>",
+"Copyright": ["Copyright (c) 1987, 1988 X Consortium",
+"Copyright": ["Copyright (c) 1995-2026 The PNG Reference Library Authors",
+"Copyright": ["Copyright (c) 1997-2007 University of Cambridge",
+"Copyright": ["Copyright (c) 2000 Computing Research Labs, New Mexico State University",
+"Copyright": ["Copyright (c) 2001, 2012 David Turner, Robert Wilhelm, and Werner Lemberg",
+"Copyright": ["Copyright (c) 2003 by Bitstream, Inc",
+"Copyright": ["Copyright (c) 2007-2014 Adobe Systems Incorporated",
+"Copyright": ["Copyright © 2010-2022  Google, Inc.",
+"CopyrightFile": "COPYRIGHT.txt"
+"LicenseFile": "Copyright.txt",
+"Licensor" shall mean the copyright owner or entity authorized by
+"Licensor" shall mean the copyright owner or entity authorized by the copyright owner that is granting the License.
+"The Program" refers to any copyrightable work licensed under this
+"Work" shall mean the work of authorship, whether in Source or Object form, made available under the License, as indicated by a copyright notice that is included in or attached to the work (an example is provided in the Appendix below).
+"bullet", "paragraph", "germandbls", "registered", "copyright",
+"colon\0colonmonetary\0comma\0congruent\0copyright\0currency\0d\0dagger\0"
+#  define deflate_copyright     z_deflate_copyright
+# Copyright (C) 1996-2026 by
+# Copyright (C) 2016 The Qt Company Ltd.
+# Copyright (C) 2017 Pier Luigi Fiorini <pierluigi.fiorini@gmail.com>
+# Copyright (C) 2017 The Qt Company Ltd.
+# Copyright (C) 2020 The Qt Company Ltd.
+# Copyright (C) 2021 The Qt Company Ltd.
+# Copyright (C) 2022 Intel Corporation.
+# Copyright (C) 2022 The Qt Company Ltd.
+# Copyright (C) 2023 Intel Corporation.
+# Copyright (C) 2023 The Qt Company Ltd.
+# Copyright (C) 2024 Intel Corporation.
+# Copyright (C) 2024 Klaralvdalens Datakonsult AB (KDAB)
+# Copyright (C) 2024 The Qt Company Ltd.
+# Copyright (C) 2025 Intel Corporatin
+# Copyright (C) 2025 Intel Corporation.
+# Copyright (C) 2025 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Giuseppe D'Angelo <giuseppe.dangelo@kdab.com>
+# Copyright (C) 2025 The Qt Company Ltd.
+# Copyright (C) 2025 Vlad Zahorodnii <vlad.zahorodnii@kde.org>
+# Copyright (C) 2026 Aurélien Brooke <aurelien@bahiasoft.fr>
+# Copyright (C) 2026 Intel Corporation.
+# Copyright (C) 2026 The Qt Company Ltd.
+# Copyright (c) 1991-2015 Unicode, Inc.
+# Copyright 2003, 2005-2008, 2010 Adobe Systems Incorporated.
+# DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR
+# Joins wrapped copyright lines, e.g. a year list that continues onto the
+# Scrapes the copyright notices from the header comments of the libjpeg-turbo
+# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND
+# Usage: generate_copyright.py [TARGET_DIR]
+# copyright notice, this list of conditions and the following
+# that holder's year specifications combined) to COPYRIGHT.txt.
+#define JCOPYRIGHT \
+#define PROGRAMCOPYRIGHT QT_COPYRIGHT
+(1) assert copyright on the software, and (2) offer you this License
+(c) You must retain, in the Source form of any Derivative Works that You distribute, all copyright, patent, trademark, and attribution notices from the Source form of the Work, excluding those notices that do not pertain to any part of the Derivative Works; and
+*    Copyright (C) 2008-2009, Linutronix GmbH, Thomas Gleixner <tglx@kernel.org>
+*    Copyright (C) 2008-2011, Red Hat, Inc., Ingo Molnar
+*    Copyright (C) 2008-2011, Red Hat, Inc., Peter Zijlstra
+*    Copyright Zoltan Herczeg (hzmester@freemail.hu). All rights reserved.
+*   1. Redistributions of source code must retain the above copyright notice, this list of
+*   2. Redistributions in binary form must reproduce the above copyright notice, this list
+*   family name, copyright, version, etc.
+*   to hold font names, copyright info, notices, etc.) (body).
+*   to hold font names, copyright info, notices, etc.) (specification).
+*  * Copyright (c) 1995-1996 Guy Eric Schalnat, Group 42, Inc.
+*  * Copyright (c) 1995-2026 The PNG Reference Library Authors.
+*  * Copyright (c) 1996-1997 Andreas Dilger.
+*  * Copyright (c) 2000-2002, 2004, 2006-2018 Glenn Randers-Pehrson.
+*  * Copyright (c) 2018-2026 Cosmin Truta.
+*  3. This Copyright notice may not be removed or altered from any
+*  Copyright (c) 2022 Two Blue Cubes Ltd. All rights reserved.
+* 1. Redistributions of source code must retain the above copyright
+* 2. Redistributions in binary form must reproduce the above copyright
+* @HB_OT_NAME_ID_COPYRIGHT: Copyright notice
+* AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+* COPYRIGHT NOTICE, DISCLAIMER, and LICENSE
+* Copyright (C) 1991-1994, Thomas G. Lane.
+* Copyright (C) 1991-1995, Thomas G. Lane.
+* Copyright (C) 1991-1996, Thomas G. Lane.
+* Copyright (C) 1991-1997, Thomas G. Lane.
+* Copyright (C) 1991-1998, Thomas G. Lane.
+* Copyright (C) 1991-2020, Thomas G. Lane, Guido Vollbeding.
+* Copyright (C) 1992-1996, Thomas G. Lane.
+* Copyright (C) 1992-1997, Thomas G. Lane.
+* Copyright (C) 1994-1996, Thomas G. Lane.
+* Copyright (C) 1994-1997, Thomas G. Lane.
+* Copyright (C) 1994-1998, Thomas G. Lane.
+* Copyright (C) 1995-1997, Thomas G. Lane.
+* Copyright (C) 1995-1998, Thomas G. Lane.
+* Copyright (C) 1995-2003, 2010 Mark Adler
+* Copyright (C) 1995-2005, 2010 Mark Adler
+* Copyright (C) 1995-2011, 2016 Mark Adler
+* Copyright (C) 1995-2017 Jean-loup Gailly
+* Copyright (C) 1995-2017 Mark Adler
+* Copyright (C) 1995-2019 Mark Adler
+* Copyright (C) 1995-2022 Mark Adler
+* Copyright (C) 1995-2024 Jean-loup Gailly, Mark Adler
+* Copyright (C) 1995-2024 Mark Adler
+* Copyright (C) 1995-2026 Jean-loup Gailly
+* Copyright (C) 1995-2026 Jean-loup Gailly and Mark Adler
+* Copyright (C) 1995-2026 Jean-loup Gailly, Mark Adler
+* Copyright (C) 1995-2026 Mark Adler
+* Copyright (C) 1996-2022 by
+* Copyright (C) 1996-2025 by
+* Copyright (C) 1996-2026 by
+* Copyright (C) 1997-1998, Thomas G. Lane, Todd Newman.
+* Copyright (C) 1998, Thomas G. Lane.
+* Copyright (C) 1999, Ken Murchison.
+* Copyright (C) 1999-2006, MIYASAKA Masaru.
+* Copyright (C) 2000-2025 by
+* Copyright (C) 2000-2026 by
+* Copyright (C) 2001-2025 by
+* Copyright (C) 2001-2026 by
+* Copyright (C) 2002, 2003  CodeFactory AB
+* Copyright (C) 2002, 2003, 2004, 2005 Red Hat, Inc.
+* Copyright (C) 2002-2025 by
+* Copyright (C) 2002-2026 by
+* Copyright (C) 2003-2025 by
+* Copyright (C) 2003-2026 by
+* Copyright (C) 2004, 2005 Daniel M. Duley
+* Copyright (C) 2004, 2010 Mark Adler
+* Copyright (C) 2004-2024 Mark Adler
+* Copyright (C) 2004-2025 by
+* Copyright (C) 2004-2026 Mark Adler
+* Copyright (C) 2004-2026 by
+* Copyright (C) 2005 The Android Open Source Project
+* Copyright (C) 2005-2026 by
+* Copyright (C) 2006-2025 by
+* Copyright (C) 2006-2026 by
+* Copyright (C) 2007-2025 by
+* Copyright (C) 2007-2026 by
+* Copyright (C) 2008-2025 by
+* Copyright (C) 2008-2026 by
+* Copyright (C) 2009, 2011, 2014-2015, 2018, 2020, 2022, 2026,
+* Copyright (C) 2009, 2011, 2014-2015, 2020, 2022, 2025, D. R. Commander.
+* Copyright (C) 2009, 2011, 2015, 2022-2023, 2025, D. R. Commander.
+* Copyright (C) 2009, 2011-2012, 2014-2015, 2022, 2024-2025, D. R. Commander.
+* Copyright (C) 2009, 2014-2015, 2020, 2022-2023, D. R. Commander.
+* Copyright (C) 2009, 2015, 2022-2023, D. R. Commander.
+* Copyright (C) 2009-2011, 2013-2014, 2016-2017, 2020, 2022-2024,
+* Copyright (C) 2009-2011, 2014-2016, 2018-2026, D. R. Commander.
+* Copyright (C) 2009-2011, 2016, 2018-2019, 2022, D. R. Commander.
+* Copyright (C) 2009-2011, 2016, 2019, 2022-2024, 2026, D. R. Commander.
+* Copyright (C) 2009-2011, 2018, 2023-2024, D. R. Commander.
+* Copyright (C) 2009-2012, 2015, 2022, 2024-2025, D. R. Commander.
+* Copyright (C) 2009-2012, 2015, 2022, 2025, D. R. Commander.
+* Copyright (C) 2009-2026 by
+* Copyright (C) 2010, 2012-2026, D. R. Commander.
+* Copyright (C) 2010, 2015, 2022, 2025-2026, D. R. Commander.
+* Copyright (C) 2010, 2015-2016, 2019-2020, 2022-2026, D. R. Commander.
+* Copyright (C) 2010, 2015-2016, 2022, 2024-2026, D. R. Commander.
+* Copyright (C) 2010, 2015-2020, 2022-2026, D. R. Commander.
+* Copyright (C) 2010, 2016, 2018, 2022, 2024, D. R. Commander.
+* Copyright (C) 2010, 2016, 2018, 2022-2024, 2026, D. R. Commander.
+* Copyright (C) 2010, 2016, 2022, 2024, 2026, D. R. Commander.
+* Copyright (C) 2010, 2020, D. R. Commander.
+* Copyright (C) 2010, 2022, D. R. Commander.
+* Copyright (C) 2010-2011, 2015-2016, 2021, D. R. Commander.
+* Copyright (C) 2010-2025 by
+* Copyright (C) 2010-2026 by
+* Copyright (C) 2011  Google, Inc.
+* Copyright (C) 2011, 2014-2015, 2022, 2024-2026, D. R. Commander.
+* Copyright (C) 2011, 2015, 2018, 2021-2022, 2024-2025, D. R. Commander.
+* Copyright (C) 2011, 2015, 2020, 2022-2023, 2025, D. R. Commander.
+* Copyright (C) 2012, 2015, 2022, 2024, 2026, D. R. Commander.
+* Copyright (C) 2012-2025 by
+* Copyright (C) 2013, 2016, 2022, 2026, D. R. Commander.
+* Copyright (C) 2013, 2016, 2022, D. R. Commander.
+* Copyright (C) 2013, 2022, 2024, D. R. Commander.
+* Copyright (C) 2013, Linaro Limited.
+* Copyright (C) 2013-2026 by
+* Copyright (C) 2014, 2017, 2021-2023, 2026, D. R. Commander.
+* Copyright (C) 2014, 2021, 2024-2025, D. R. Commander.
+* Copyright (C) 2014, 2022, 2026, D. R. Commander.
+* Copyright (C) 2014, Olle Liljenzin.
+* Copyright (C) 2014-2015, 2018, 2020, 2022, D. R. Commander.
+* Copyright (C) 2014-2015, 2022, D. R. Commander.
+* Copyright (C) 2015 Konstantin Ritt
+* Copyright (C) 2015 The Qt Company Ltd.
+* Copyright (C) 2015, 2018, 2021-2022, D. R. Commander.
+* Copyright (C) 2015, 2018, D. R. Commander.
+* Copyright (C) 2015, 2019, 2022, 2024-2026, D. R. Commander.
+* Copyright (C) 2015, 2020, 2022, 2026, D. R. Commander.
+* Copyright (C) 2015, 2020, 2022, D. R. Commander.
+* Copyright (C) 2015, 2020, Google, Inc.
+* Copyright (C) 2015, 2022, 2025, D. R. Commander.
+* Copyright (C) 2015, 2022, 2026, D. R. Commander.
+* Copyright (C) 2015, D. R. Commander.
+* Copyright (C) 2015, Google, Inc.
+* Copyright (C) 2015, Matthieu Darbois.
+* Copyright (C) 2015-2016, 2018-2022, D. R. Commander.
+* Copyright (C) 2015-2017, 2019, 2021-2022, 2024-2026, D. R. Commander.
+* Copyright (C) 2015-2020, 2022, D. R. Commander.
+* Copyright (C) 2016 The Qt Company Ltd.
+* Copyright (C) 2016, 2018, 2022, Matthieu Darbois.
+* Copyright (C) 2016, 2021-2022, 2024, D. R. Commander.
+* Copyright (C) 2016, 2022, 2024-2025, D. R. Commander.
+* Copyright (C) 2016, D. R. Commander.
+* Copyright (C) 2016-2025 by
+* Copyright (C) 2017, D. R. Commander.
+* Copyright (C) 2017-2018, 2024, D. R. Commander.
+* Copyright (C) 2017-2025 by
+* Copyright (C) 2017-2026 by
+* Copyright (C) 2018, Matthias Räncker.
+* Copyright (C) 2018-2025 by
+* Copyright (C) 2018-2026 by
+* Copyright (C) 2019-2020, Arm Limited.
+* Copyright (C) 2019-2026 by
+* Copyright (C) 2020, 2022, 2024, 2026, D. R. Commander.
+* Copyright (C) 2020, 2022, D. R. Commander.
+* Copyright (C) 2020, Arm Limited.
+* Copyright (C) 2020, Google, Inc.
+* Copyright (C) 2020-2025 by
+* Copyright (C) 2020-2026 by
+* Copyright (C) 2021, Alex Richardson.
+* Copyright (C) 2022, 2024, 2026, D. R. Commander.
+* Copyright (C) 2022, 2024, D. R. Commander.
+* Copyright (C) 2022, 2024-2025, D. R. Commander.
+* Copyright (C) 2022, 2024-2026, D. R. Commander.
+* Copyright (C) 2022, 2025, D. R. Commander.
+* Copyright (C) 2022, 2026, D. R. Commander.
+* Copyright (C) 2022, D. R. Commander.
+* Copyright (C) 2022, Felix Hanau.
+* Copyright (C) 2022-2023, D. R. Commander.
+* Copyright (C) 2022-2024, D. R. Commander.
+* Copyright (C) 2022-2025 by
+* Copyright (C) 2022-2026 by
+* Copyright (C) 2023-2026 by
+* Copyright (C) 2024, D. R. Commander.
+* Copyright (C) 2024-2026 by
+* Copyright (C) 2024-2026, D. R. Commander.
+* Copyright (C) 2025-2026 by
+* Copyright (C) 2026  Behdad Esfahbod
+* Copyright (C) 2026 The Qt Company Ltd.
+* Copyright (c) 1995-1996 Guy Eric Schalnat, Group 42, Inc.
+* Copyright (c) 1995-2024 The PNG Reference Library Authors.
+* Copyright (c) 1996-1997 Andreas Dilger
+* Copyright (c) 1996-1997 Andreas Dilger.
+* Copyright (c) 1998-2000 Glenn Randers-Pehrson, are derived from
+* Copyright (c) 1998-2002,2004,2006-2013 Glenn Randers-Pehrson
+* Copyright (c) 1998-2002,2004,2006-2013,2018 Glenn Randers-Pehrson
+* Copyright (c) 1998-2002,2004,2006-2014,2016 Glenn Randers-Pehrson
+* Copyright (c) 1998-2002,2004,2006-2014,2016,2018 Glenn Randers-Pehrson
+* Copyright (c) 1998-2002,2004,2006-2016,2018 Glenn Randers-Pehrson
+* Copyright (c) 1998-2002,2004,2006-2017 Glenn Randers-Pehrson
+* Copyright (c) 1998-2002,2004,2006-2018 Glenn Randers-Pehrson
+* Copyright (c) 1998-2018 Glenn Randers-Pehrson
+* Copyright (c) 2000-2002, 2004, 2006-2018 Glenn Randers-Pehrson, are
+* Copyright (c) 2000-2002, 2004, 2006-2018 Glenn Randers-Pehrson.
+* Copyright (c) 2001 Alexander Peslyak and it is hereby released to the
+* Copyright (c) 2003, 2007-14 Massachusetts Institute of Technology
+* Copyright (c) 2003, 2007-14 Matteo Frigo
+* Copyright (c) 2010, 2017 Craig A. Berry
+* Copyright (c) 2015-2016 LunarG, Inc.
+* Copyright (c) 2015-2016 The Khronos Group Inc.
+* Copyright (c) 2015-2016 Valve Corporation
+* Copyright (c) 2016-2024 Martin Mitáš
+* Copyright (c) 2018 Cosmin Truta
+* Copyright (c) 2018-2024 Cosmin Truta.
+* Copyright (c) 2018-2025 Cosmin Truta
+* Copyright (c) 2018-2026 Cosmin Truta
+* Copyright 2000 Computing Research Labs, New Mexico State University
+* Copyright 2001, 2002, 2012 Francesco Zappa Nardelli
+* Copyright 2001, 2012 by
+* Copyright 2001-2004, 2011 Francesco Zappa Nardelli
+* Copyright 2001-2014
+* Copyright 2001-2015
+* Copyright 2003 Huw D M Davies for Codeweavers
+* Copyright 2003 by
+* Copyright 2006-2013 Adobe Systems Incorporated.
+* Copyright 2007 Dmitry Timoshkov for Codeweavers
+* Copyright 2007-2013 Adobe Systems Incorporated.
+* Copyright 2007-2014 Adobe Systems Incorporated.
+* Copyright 2009 Pierre Ossman <ossman@cendio.se> for Cendio AB
+* Copyright 2009-2013 Adobe Systems Incorporated.
+* Copyright 2009-2014 Adobe Systems Incorporated.
+* Copyright 2011-2013 Adobe Systems Incorporated.
+* Copyright 2013 Adobe Systems Incorporated.
+* Copyright 2013 by Google, Inc.
+* Copyright 2013-2014 Adobe Systems Incorporated.
+* Copyright © 1998-2004  David Turner and Werner Lemberg
+* Copyright © 2004,2007,2009  Red Hat, Inc.
+* Copyright © 2007,2008,2009  Red Hat, Inc.
+* Copyright © 2009  Red Hat, Inc.
+* Copyright © 2009 Nokia Corporation
+* Copyright © 2009, 2023  Red Hat, Inc.
+* Copyright © 2011  Codethink Limited
+* Copyright © 2011  Google, Inc.
+* Copyright © 2011  Martin Hosken
+* Copyright © 2011  SIL International
+* Copyright © 2011,2012  Google, Inc.
+* Copyright © 2012  Google, Inc.
+* Copyright © 2012  Mozilla Foundation.
+* Copyright © 2013  Google, Inc.
+* Copyright © 2013  Red Hat, Inc.
+* Copyright © 2014  Google, Inc.
+* Copyright © 2015  Google, Inc.
+* Copyright © 2015-2019  Ebrahim Byagowi
+* Copyright © 2016  Google, Inc.
+* Copyright © 2016  Igalia S.L.
+* Copyright © 2017  Google, Inc.
+* Copyright © 2018  Ebrahim Byagowi
+* Copyright © 2018  Ebrahim Byagowi.
+* Copyright © 2018  Google, Inc.
+* Copyright © 2018  Khaled Hosny
+* Copyright © 2019  Ebrahim Byagowi
+* Copyright © 2019-2020  Ebrahim Byagowi
+* Copyright © 2020  Ebrahim Byagowi
+* Copyright © 2022  Google, Inc.
+* Copyright © 2022 Matthias Clasen
+* Copyright © 2022 Red Hat, Inc.
+* Copyright © 2023  Behdad Esfahbod
+* Copyright © 2024  Adobe, Inc.
+* Copyright © 2026  Khaled Hosny
+* For conditions of distribution and use, see copyright notice in zlib.h
+* IF THE COPYRIGHT HOLDER HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH
+* IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE TO ANY PARTY FOR
+* In case this attempt to disclaim copyright and place the software in the
+* NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+* ON AN "AS IS" BASIS, AND THE COPYRIGHT HOLDER HAS NO OBLIGATION TO
+* Redistributions in binary form must reproduce the above copyright
+* Redistributions in binary form must reproduce the above copyright notice,
+* Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+* Redistributions of source code must retain the above copyright
+* Redistributions of source code must retain the above copyright notice,
+* Redistributions of source code must retain the above copyright notice, this
+* Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+* Redistributions of source code must retain the above copyright notices,
+* SHALL THE COPYRIGHT HOLDER(S) OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
+* THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+* THE COPYRIGHT HOLDER SPECIFICALLY DISCLAIMS ANY WARRANTIES, INCLUDING,
+* THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDER(S) AND CONTRIBUTORS ``AS IS'' AND ANY
+* The above copyright notice and this permission notice (including the next
+* The above copyright notice and this permission notice shall be
+* The above copyright notice and this permission notice shall be included in
+* This software was written by Alexander Peslyak in 2001.  No copyright is
+* above copyright notice and the following two paragraphs appear in
+* files that are distributed with libpng have other copyright owners, and
+* non-infringement.  In no event shall the Copyright owners, or
+* object code form as indicated by the copyright notice(s) included
+* qdbusxml2cpp is Copyright (C) 2015 The Qt Company Ltd.
+* qdbusxml2cpp is Copyright (C) 2023 The Qt Company Ltd and other contributors.
+* written by Colin Plumb in 1993, no copyright is claimed.
+** AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+** Copyright (C) 2015 Intel Corporation
+** Copyright (C) 2015 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com
+** Copyright (C) 2016 Intel Corporation
+** Copyright (C) 2016 Intel Corporation.
+** Copyright (C) 2017 Intel Corporation
+** Copyright (C) 2019 Intel Corporation.
+** Copyright (C) 2019 S.Phirsov
+** Copyright (C) 2020 Intel Corporation.
+** Copyright (C) 2021 Intel Corporation
+** Copyright (C) 2022 The Qt Company Ltd.
+** Copyright (C) 2024 Intel Corporation.
+** Copyright (C) 2025 Intel Corporation
+** Copyright (c) 2013-2018 The Khronos Group Inc.
+** IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+** In addition, as a special exception, the copyright holders listed above give
+** The above copyright notice and this permission notice shall be included
+** The above copyright notice and this permission notice shall be included in
+** The author disclaims copyright to this source code.  In place of
+** glgen is Copyright (C) 2012 Klaralvdalens Datakonsult AB (KDAB)
+** glgen is Copyright (C) 2013 Klaralvdalens Datakonsult AB (KDAB)
+/*  Copyright 1996-2001 by                                                 */
+/*  Copyright 1996-2001, 2002, 2003, 2004 by                               */
+/*  Copyright 2000-2016 by                                                 */
+/* Copyright (C) 2005, 2007, 2008, 2013 by George Williams */
+/* Copyright (c) 1998-2002,2004,2006-2018 Glenn Randers-Pehrson */
+/* Copyright (c) 2011 IETF Trust and the persons identified as */
+/* Copyright (c) 2018-2026 Cosmin Truta */
+/* Copyright 1985, 1987, 1990, 1998  The Open Group
+/* Copyright 2015-2016 The Chromium Authors. All rights reserved.
+/* Copyright 2019 Google LLC
+//       copyright notice, this list of conditions and the following
+//     * Redistributions of source code must retain the above copyright
+// A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+// Copyright (C) %(copyright_year)d The Qt Company Ltd.
+// Copyright (C) 2000-2016 by David Turner, Robert Wilhelm, and Werner Lemberg.
+// Copyright (C) 2002, 2003  CodeFactory AB
+// Copyright (C) 2002, 2003, 2004, 2005 Red Hat, Inc.
+// Copyright (C) 2004, 2005 Daniel M. Duley., (C) Carsten Haitzler and various contributors., (C) Willem Monsuwe <willem@stack.nl>
+// Copyright (C) 2009 Marco Martin <notmart@gmail.com>
+// Copyright (C) 2009 Stephen Kelly <steveire@gmail.com>
+// Copyright (C) 2011 - 2012 Research In Motion
+// Copyright (C) 2011 - 2013 BlackBerry Limited. All rights reserved.
+// Copyright (C) 2011 - 2014 BlackBerry Limited. All rights reserved.
+// Copyright (C) 2011 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Stephen Kelly <stephen.kelly@kdab.com>
+// Copyright (C) 2011 Olivier Goffart.
+// Copyright (C) 2011 Richard J. Moore <rich@kde.org>
+// Copyright (C) 2011 Robin Burchell <robin+qt@viroteck.net>
+// Copyright (C) 2011 Thiago Macieira <thiago@kde.org>
+// Copyright (C) 2012 - 2014 BlackBerry Limited. All rights reserved.
+// Copyright (C) 2012 BogDan Vatra <bogdan@kde.org>
+// Copyright (C) 2012 Collabora Ltd, author <robin.burchell@collabora.co.uk>
+// Copyright (C) 2012 David Faure <faure@kde.org>
+// Copyright (C) 2012 Giuseppe D'Angelo <dangelog@gmail.com>
+// Copyright (C) 2012 Giuseppe D'Angelo <dangelog@gmail.com>.
+// Copyright (C) 2012 Hewlett-Packard Development Company, L.P.
+// Copyright (C) 2012 Intel Corporation.
+// Copyright (C) 2012 Jeremy Lainé <jeremy.laine@m4x.org>
+// Copyright (C) 2012 KDAB
+// Copyright (C) 2012 Klaralvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Christoph Schleifenbaum <christoph.schleifenbaum@kdab.com>
+// Copyright (C) 2012 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Giuseppe D'Angelo <giuseppe.dangelo@kdab.com>
+// Copyright (C) 2012 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author James Turner <james.turner@kdab.com>
+// Copyright (C) 2012 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Marc Mutz <marc.mutz@kdab.com>
+// Copyright (C) 2012 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Stephen Kelly <stephen.kelly@kdab.com>
+// Copyright (C) 2012 Olivier Goffart <ogoffart@woboq.com>
+// Copyright (C) 2012 Research In Motion
+// Copyright (C) 2012 Thorbjørn Lund Martsum - tmartsum[at]gmail.com
+// Copyright (C) 2012-2014 Daniel J. Bernstein <djb@cr.yp.to>
+// Copyright (C) 2012-2014 Jean-Philippe Aumasson
+// Copyright (C) 2013 - 2014 BlackBerry Limited. All rights reserved.
+// Copyright (C) 2013 2013 Thorbjørn Lund Martsum - tmartsum[at]gmail.com
+// Copyright (C) 2013 Aleix Pol Gonzalez <aleixpol@kde.org>
+// Copyright (C) 2013 BlackBerry Limited. All rights reserved.
+// Copyright (C) 2013 BogDan Vatra <bogdan@kde.org>
+// Copyright (C) 2013 David Faure <david.faure@kdab.com>
+// Copyright (C) 2013 David Faure <faure+bluesystems@kde.org>
+// Copyright (C) 2013 David Faure <faure@kde.org>
+// Copyright (C) 2013 Imagination Technologies Limited, www.imgtec.com
+// Copyright (C) 2013 Ivan Komissarov.
+// Copyright (C) 2013 John Layt <jlayt@kde.org>
+// Copyright (C) 2013 Klaralvdalens Datakonsult AB (KDAB)
+// Copyright (C) 2013 Klaralvdalens Datakonsult AB (KDAB).
+// Copyright (C) 2013 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Giuseppe D'Angelo <giuseppe.dangelo@kdab.com>
+// Copyright (C) 2013 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Marc Mutz <marc.mutz@woboq.com>
+// Copyright (C) 2013 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Stephen Kelly <stephen.kelly@kdab.com>
+// Copyright (C) 2013 Konstantin Ritt
+// Copyright (C) 2013 Laszlo Papp <lpapp@kde.org>
+// Copyright (C) 2013 Olivier Goffart <ogoffart@woboq.com>
+// Copyright (C) 2013 Richard J. Moore <rich@kde.org>.
+// Copyright (C) 2013 Ruslan Nigmatullin <euroelessar@yandex.ru>
+// Copyright (C) 2013 Samuel Gaist <samuel.gaist@deltech.ch>
+// Copyright (C) 2013 Samuel Gaist <samuel.gaist@edeltech.ch>
+// Copyright (C) 2013 Teo Mrnjavac <teo@kde.org>
+// Copyright (C) 2013 Thorbjørn Lund Martsum - tmartsum[at]gmail.com
+// Copyright (C) 2013 Thorbjørn Martsum - tmartsum[at]gmail.com
+// Copyright (C) 2014 BlackBerry Limited. All rights reserved.
+// Copyright (C) 2014 BogDan Vatra <bogdan@kde.org>
+// Copyright (C) 2014 David Faure <david.faure@kdab.com>
+// Copyright (C) 2014 Drew Parsons <dparsons@emerall.com>
+// Copyright (C) 2014 Governikus GmbH & Co. KG.
+// Copyright (C) 2014 Ivan Komissarov
+// Copyright (C) 2014 Ivan Komissarov <ABBAPOH@gmail.com>
+// Copyright (C) 2014 Jeremy Lainé <jeremy.laine@m4x.org>
+// Copyright (C) 2014 John Layt <jlayt@kde.org>
+// Copyright (C) 2014 Keith Gardner <kreios4004@gmail.com>
+// Copyright (C) 2014 Klaralvdalens Datakonsult AB (KDAB)
+// Copyright (C) 2014 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Giuseppe D'Angelo <giuseppe.dangelo@kdab.com>
+// Copyright (C) 2014 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Sean Harmer <sean.harmer@kdab.com>
+// Copyright (C) 2014 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Stephen Kelly <stephen.kelly@kdab.com>
+// Copyright (C) 2014 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Tobias Koenig <tobias.koenig@kdab.com>
+// Copyright (C) 2014 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Volker Krause <volker.krause@kdab.com>
+// Copyright (C) 2014 Martin Graesslin <mgraesslin@kde.org>
+// Copyright (C) 2014 Olivier Goffart <ogoffart@woboq.com>
+// Copyright (C) 2014 Olivier Goffart <ogoffart@woboq.org>
+// Copyright (C) 2014 Robin Burchell <robin.burchell@viroteck.net>
+// Copyright (C) 2014 by Southwest Research Institute (R)
+// Copyright (C) 2015 Alex Trotsenko <alex1973tr@gmail.com>
+// Copyright (C) 2015 André Klitzing <aklitzing@gmail.com>
+// Copyright (C) 2015 Giuseppe D'Angelo <dangelog@gmail.com>.
+// Copyright (C) 2015 Green Hills Software
+// Copyright (C) 2015 Green Hills Software. All rights reserved.
+// Copyright (C) 2015 Intel Corporation.
+// Copyright (C) 2015 Ivan Komissarov <ABBAPOH@gmail.com>
+// Copyright (C) 2015 Keith Gardner <kreios4004@gmail.com>
+// Copyright (C) 2015 Klaralvdalens Datakonsult AB (KDAB)
+// Copyright (C) 2015 Klaralvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author David Faure <david.faure@kdab.com>
+// Copyright (C) 2015 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com
+// Copyright (C) 2015 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Giuseppe D'Angelo <giuseppe.dangelo@kdab.com>
+// Copyright (C) 2015 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Marc Mutz <marc.mutz@kdab.com>
+// Copyright (C) 2015 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Tobias Koenig <tobias.koenig@kdab.com>
+// Copyright (C) 2015 Konstantin Ritt <ritt.ks@gmail.com>
+// Copyright (C) 2015 Mikkel Krautz <mikkel@krautz.dk>
+// Copyright (C) 2015 Olivier Goffart <ogoffart@woboq.com>
+// Copyright (C) 2015 Pier Luigi Fiorini <pierluigi.fiorini@gmail.com>
+// Copyright (C) 2015 Robin Burchell <robin.burchell@viroteck.net>
+// Copyright (C) 2015 The Qt Company Ltd.
+// Copyright (C) 2015 ownCloud Inc
+// Copyright (C) 2015-2016 Oleksandr Tymoshenko <gonzo@bluezbox.com>
+// Copyright (C) 2016 Alex Trotsenko <alex1973tr@gmail.com>
+// Copyright (C) 2016 Borgar Ovsthus
+// Copyright (C) 2016 David Faure <david.faure@kdab.com>
+// Copyright (C) 2016 David Faure <faure@kde.org>
+// Copyright (C) 2016 Dmitry Shachnev <mitya57@gmail.com>
+// Copyright (C) 2016 Giuseppe D'Angelo <dangelog@gmail.com>.
+// Copyright (C) 2016 Intel Corporation
+// Copyright (C) 2016 Intel Corporation.
+// Copyright (C) 2016 Ivan Komissarov
+// Copyright (C) 2016 Jeremy Lainé <jeremy.laine@m4x.org>
+// Copyright (C) 2016 Jolla Ltd
+// Copyright (C) 2016 Jolla Ltd, author: <giulio.camuffo@jollamobile.com>
+// Copyright (C) 2016 Jolla Ltd, author: <gunnar.sletta@jollamobile.com>
+// Copyright (C) 2016 Kai Pastor
+// Copyright (C) 2016 Keith Gardner <kreios4004@gmail.com>
+// Copyright (C) 2016 Klarälvdalens Datakonsult AB (KDAB).
+// Copyright (C) 2016 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com
+// Copyright (C) 2016 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author David Faure <david.faure@kdab.com>
+// Copyright (C) 2016 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Giuseppe D'Angelo <giuseppe.dangelo@kdab.com>
+// Copyright (C) 2016 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Stephen Kelly <stephen.kelly@kdab.com>
+// Copyright (C) 2016 Kurt Pattyn <pattyn.kurt@gmail.com>.
+// Copyright (C) 2016 LG Electronics Inc, author: <mikko.levonmaa@lge.com>
+// Copyright (C) 2016 LG Electronics Ltd
+// Copyright (C) 2016 Laszlo Papp <lpapp@kde.org>
+// Copyright (C) 2016 Olivier Goffart <ogoffart@woboq.com>
+// Copyright (C) 2016 Pelagicore AG
+// Copyright (C) 2016 QNX Software Systems. All rights reserved.
+// Copyright (C) 2016 Research In Motion.
+// Copyright (C) 2016 Richard J. Moore <rich@kde.org>
+// Copyright (C) 2016 Richard Moore <rich@kde.org>
+// Copyright (C) 2016 Robin Burchell <robin.burchell@viroteck.net>
+// Copyright (C) 2016 Ruslan Nigmatullin <euroelessar@yandex.ru>
+// Copyright (C) 2016 Samuel Gaist <samuel.gaist@edeltech.ch>
+// Copyright (C) 2016 Stephen Kelly <steveire@gmail,com>
+// Copyright (C) 2016 Stephen Kelly <steveire@gmail.com>
+// Copyright (C) 2016 Sune Vuorela <sune@kde.org>
+// Copyright (C) 2016 The Qt Company Ltd.
+// Copyright (C) 2016 TheQt Company Ltd.
+// Copyright (C) 2016 Thiago Macieira <thiago@kde.org>
+// Copyright (C) 2016 by Southwest Research Institute (R)
+// Copyright (C) 2017 Borgar Ovsthus
+// Copyright (C) 2017 Erik Larsson.
+// Copyright (C) 2017 Eurogiciel, author: <philippe.coval@eurogiciel.fr>
+// Copyright (C) 2017 Giulio Camuffo.
+// Copyright (C) 2017 ITAGE Corporation, author: <yusuke.binsaki@itage.co.jp>
+// Copyright (C) 2017 Intel Corporation.
+// Copyright (C) 2017 Klaralvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author David Faure <david.faure@kdab.com>
+// Copyright (C) 2017 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Giuseppe D'Angelo <giuseppe.dangelo@kdab.com>
+// Copyright (C) 2017 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Kevin Funk <kevin.funk@kdab.com>
+// Copyright (C) 2017 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Marc Mutz <marc.mutz@kdab.com>
+// Copyright (C) 2017 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Rafael Roquetto <rafael.roquetto@kdab.com>
+// Copyright (C) 2017 Pier Luigi Fiorini <pierluigi.fiorini@gmail.com>
+// Copyright (C) 2017 QNX Software Systems. All rights reserved.
+// Copyright (C) 2017 Robin Burchell <robin.burchell@viroteck.net>
+// Copyright (C) 2017 Samuel Gaist <samuel.gaist@edeltech.ch>
+// Copyright (C) 2017 Sy Brand (tartanllama@gmail.com, @TartanLlama)
+// Copyright (C) 2017 The Qt Company Ltd.
+// Copyright (C) 2017-2018 Red Hat, Inc
+// Copyright (C) 2018 Intel Corporation.
+// Copyright (C) 2018 Kitware, Inc.
+// Copyright (C) 2018 Klaralvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author David Faure <david.faure@kdab.com>
+// Copyright (C) 2018 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Giuseppe D'Angelo <giuseppe.dangelo@kdab.com>
+// Copyright (C) 2018 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Marc Mutz <marc.mutz@kdab.com>
+// Copyright (C) 2018 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Sérgio Martins <sergio.martins@kdab.com>
+// Copyright (C) 2018 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, authors Filipe Azevedo <filipe.azevedo@kdab.com> and David Faure <david.faure@kdab.com>
+// Copyright (C) 2018 Luca Beldi <v.ronin@yahoo.it>
+// Copyright (C) 2018 Pier Luigi Fiorini <pierluigi.fiorini@gmail.com>
+// Copyright (C) 2018 QNX Software Systems. All rights reserved.
+// Copyright (C) 2018 Samuel Gaist <samuel.gaist@idiap.ch>
+// Copyright (C) 2018 The Qt Company Ltd.
+// Copyright (C) 2018 The Qt Company. All rights reserved.
+// Copyright (C) 2019 BogDan Vatra <bogdan@kde.org>
+// Copyright (C) 2019 Crimson AS <info@crimson.no>
+// Copyright (C) 2019 Intel Corporation
+// Copyright (C) 2019 Intel Corporation.
+// Copyright (C) 2019 Klaralvdalens Datakonsult AB (KDAB)
+// Copyright (C) 2019 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Giuseppe D'Angelo <giuseppe.dangelo@kdab.com>
+// Copyright (C) 2019 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Marc Mutz <marc.mutz@kdab.com>
+// Copyright (C) 2019 Klarälvdalens Datakonsult AB.
+// Copyright (C) 2019 Mail.ru Group.
+// Copyright (C) 2019 Olivier Goffart <ogoffart@woboq.com>
+// Copyright (C) 2019 Samuel Gaist <samuel.gaist@idiap.ch>
+// Copyright (C) 2019 The Qt Company Ltd.
+// Copyright (C) 2019 Volker Krause <vkrause@kde.org>
+// Copyright (C) 2020 Aleix Pol Gonzalez <aleixpol@kde.org>
+// Copyright (C) 2020 Giuseppe D'Angelo <dangelog@gmail.com>.
+// Copyright (C) 2020 Harald Meyer.
+// Copyright (C) 2020 Intel Corporation
+// Copyright (C) 2020 Intel Corporation.
+// Copyright (C) 2020 Klaralvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Giuseppe D'Angelo <giuseppe.dangelo@kdab.com>
+// Copyright (C) 2020 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Giuseppe D'Angelo <giuseppe.dangelo@kdab.com>
+// Copyright (C) 2020 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Marc
+// Copyright (C) 2020 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Marc Mutz <marc.mutz@kdab.com>
+// Copyright (C) 2020 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Sean Harmer <sean.harmer@kdab.com>
+// Copyright (C) 2020 Olivier Goffart <ogoffart@woboq.com>
+// Copyright (C) 2020 The Qt Company Ltd.
+// Copyright (C) 2020 UBports Foundataion.
+// Copyright (C) 2021 Alex Trotsenko <alex1973tr@gmail.com>
+// Copyright (C) 2021 Alex Trotsenko.
+// Copyright (C) 2021 David Edmundson <davidedmundson@kde.org>
+// Copyright (C) 2021 David Faure <faure@kde.org>
+// Copyright (C) 2021 David Redondo <qt@david-redondo.de>
+// Copyright (C) 2021 Igor Kushnir <igorkuo@gmail.com>
+// Copyright (C) 2021 Ilya Fedin <fedin-ilja2010@ya.ru>
+// Copyright (C) 2021 Intel Corporation.
+// Copyright (C) 2021 Intel Corportaion.
+// Copyright (C) 2021 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com
+// Copyright (C) 2021 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Giuseppe D'Angelo <giuseppe.dangelo@kdab.com>
+// Copyright (C) 2021 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Marc Mutz <marc.mutz@kdab.com>
+// Copyright (C) 2021 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Stephen Kelly <stephen.kelly@kdab.com>
+// Copyright (C) 2021 Klarälvdalens Datakonsult AB.
+// Copyright (C) 2021 The Qt Company Ltd.
+// Copyright (C) 2021 zccrs <zccrs@live.com>, JiDe Zhang <zhangjide@uniontech.com>.
+// Copyright (C) 2022 David Edmundson <davidedmundson@kde.org>
+// Copyright (C) 2022 David Reondo <kde@david-redondo.de>
+// Copyright (C) 2022 Giuseppe D'Angelo <dangelog@gmail.com>.
+// Copyright (C) 2022 Intel Corporation
+// Copyright (C) 2022 Intel Corporation.
+// Copyright (C) 2022 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Giuseppe D'Angelo <giuseppe.dangelo@kdab.com>
+// Copyright (C) 2022 Laszlo Papp <lpapp@kde.org>
+// Copyright (C) 2022 Mimer Information Technology
+// Copyright (C) 2022 The Qt Company Ltd.
+// Copyright (C) 2023 Ahmad Samir <a.samirh78@gmail.com>
+// Copyright (C) 2023 David Edmundson <davidedmundson@kde.org>
+// Copyright (C) 2023 David Reondo <kde@david-redondo.de>
+// Copyright (C) 2023 Intel Corporation.
+// Copyright (C) 2023 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Giuseppe D'Angelo <giuseppe.dangelo@kdab.com>
+// Copyright (C) 2023 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Marc Mutz <marc.mutz@kdab.com>, Giuseppe D'Angelo <giuseppe.dangelo@kdab.com>
+// Copyright (C) 2023 Samuel Gaist <samuel.gaist@edeltech.ch>
+// Copyright (C) 2023 The Qt Company Ltd.
+// Copyright (C) 2024 Ahmad Samir <a.samirh78@gmail.com>
+// Copyright (C) 2024 Christian Ehrlicher <ch.ehrlicher@gmx.de>
+// Copyright (C) 2024 Christoph Cullmann <christoph@cullmann.io>
+// Copyright (C) 2024 David Edmundson <davidedmundson@kde.org>
+// Copyright (C) 2024 David Redondo <kde@david-redondo.de>
+// Copyright (C) 2024 David Reondo <kde@david-redondo.de>
+// Copyright (C) 2024 Intel Corporation
+// Copyright (C) 2024 Intel Corporation.
+// Copyright (C) 2024 Jie Liu <liujie01@kylinos.cn>
+// Copyright (C) 2024 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Giuseppe D'Angelo <giuseppe.dangelo@kdab.com>
+// Copyright (C) 2024 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Marc Mutz <marc.mutz@kdab.com>
+// Copyright (C) 2024 Loongson Technology Corporation Limited.
+// Copyright (C) 2024 Qt Group
+// Copyright (C) 2024 The Qt Company GmbH.
+// Copyright (C) 2024 The Qt Company Ltd.
+// Copyright (C) 2025 Aurélien Brooke <aurelien@bahiasoft.fr>
+// Copyright (C) 2025 Intel Corporation
+// Copyright (C) 2025 Intel Corporation.
+// Copyright (C) 2025 Klaralvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Giuseppe D'Angelo <giuseppe.dangelo@kdab.com>
+// Copyright (C) 2025 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com, author Giuseppe D'Angelo <giuseppe.dangelo@kdab.com>
+// Copyright (C) 2025 Qt Group
+// Copyright (C) 2025 The Qt Company Ltd.
+// Copyright (C) 2025 Vlad Zahorodnii <vlad.zahorodnii@kde.org>
+// Copyright (C) 2026 Aurélien Brooke <aurelien@bahiasoft.fr>
+// Copyright (C) 2026 David Redondo <kde@david-redondo.de>
+// Copyright (C) 2026 Governikus GmbH & Co. KG.
+// Copyright (C) 2026 The Qt Company Ltd.
+// Copyright (C) 2026 UnionTech Software Technology Co., Ltd.
+// Copyright (C) Dominik Reichl <dominik.reichl@t-online.de>
+// Copyright (C) The Qt Company Ltd. and other contributors.
+// Copyright (c) 2007-2008, Apple, Inc.
+// Copyright (c) 2017-2025 Advanced Micro Devices, Inc. All rights reserved.
+// Copyright (c) 2019 nyorain
+// Copyright (c) 2019-2026 Advanced Micro Devices, Inc. All rights reserved.
+// Copyright (c) 2020 BlackBerry Limited
+// Copyright (c) 2023 LLC «V Kontakte»
+// Copyright 2010 the V8 project authors. All rights reserved.
+// Copyright 2012 the V8 project authors. All rights reserved.
+// Copyright © 2004-2023 Unicode, Inc.
+// Mutz <marc.mutz@kdab.com> Copyright (C) 2025 The Qt Company Ltd.
+// See LICENSE.txt for copyright and licensing details (standard MIT License).
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// The above copyright notice and this permission notice shall be included in
+// copyright and related and neighboring rights to this software to the
+// copyright header
+// which carry the following copyright:
+0. This License applies to any program or other work which contains a notice placed by the copyright holder saying it may be distributed under the terms of this General Public License. The "Program", below, refers to any such program or work, and a "work based on the Program" means either the Program or any derivative work under copyright law: that is to say, a work containing the Program or a portion of it, either verbatim or with modifications and/or translated into another language. (Hereinafter, translation is included without limitation in the term "modification".) Each licensee is addressed as "you".
+00A9           ; N  # So         COPYRIGHT SIGN
+00A9          ; Common # So       COPYRIGHT SIGN
+00A9          ; Emoji                # E0.6   [1] (©️)       copyright
+00A9          ; valid      ;      ; NV8    # 1.1  COPYRIGHT SIGN
+1) Grant of Copyright License. Licensor hereby grants You a world-wide, royalty-free, non-exclusive, perpetual, sublicenseable license to do the following:
+1. Copyright and Related Rights. A Work made available under CC0 may be
+1. Redistributions of source code must retain the above copyright
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+1. You may copy and distribute verbatim copies of the Program's source code as you receive it, in any medium, provided that you conspicuously and appropriately publish on each copy an appropriate copyright notice and disclaimer of warranty; keep intact all the notices that refer to this License and to the absence of any warranty; and give any other recipients of the Program a copy of this License along with the Program.
+11) Jurisdiction, Venue and Governing Law. Any action or suit relating to this License may be brought only in the courts of a jurisdiction wherein the Licensor resides or in which Licensor conducts its primary business, and under the laws of that jurisdiction excluding its conflict-of-law provisions. The application of the United Nations Convention on Contracts for the International Sale of Goods is expressly excluded. Any use of the Original Work outside the scope of this License or after its termination shall be subject to the requirements and penalties of the U.S. Copyright Act, 17 U.S.C. § 101 et seq., the equivalent laws of other countries, and international treaty. This section shall survive the termination of this License.
+2. Grant of Copyright License. Subject to the terms and conditions of
+2. Grant of Copyright License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare Derivative Works of, publicly display, publicly perform, sublicense, and distribute the Work and such Derivative Works in Source or Object form.
+2. Redistributions in binary form must reproduce the above copyright
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+3) Grant of Source Code License. The term "Source Code" means the preferred form of the Original Work for making modifications to it and all available documentation describing how to modify the Original Work. Licensor hereby agrees to provide a machine-readable copy of the Source Code of the Original Work along with each copy of the Original Work that Licensor distributes. Licensor reserves the right to satisfy this obligation by placing a machine-readable copy of the Source Code in an information repository reasonably calculated to permit inexpensive and convenient access by You for as long as Licensor continues to distribute the Original Work, and by publishing the address of that information repository in a notice immediately following the copyright notice that applies to the Original Work.
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+3. This Copyright notice may not be removed or altered from any
+3. This Copyright notice may not be removed or altered from any source or altered source distribution.
+4) Exclusions From License Grant. Neither the names of Licensor, nor the names of any contributors to the Original Work, nor any of their trademarks or service marks, may be used to endorse or promote products derived from this Original Work without express prior written permission of the Licensor. Nothing in this License shall be deemed to grant any rights to trademarks, copyrights, patents, trade secrets or any other intellectual property of Licensor except as expressly stated herein. No patent license is granted to make, use, sell or offer to sell embodiments of any patent claims other than the licensed claims defined in Section 2. No right is granted to the trademarks of Licensor even if such marks are included in the Original Work. Nothing in this License shall be interpreted to prohibit Licensor from licensing under different terms from this License any Original Work that Licensor otherwise would have a right to license.
+4. Neither the name of the copyright holder nor the names the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+6) Attribution Rights. You must retain, in the Source Code of any Derivative Works that You create, all copyright, patent or trademark notices from the Source Code of the Original Work, as well as any notices of licensing and any descriptive text identified therein as an "Attribution Notice." You must cause the Source Code for any Derivative Works that You create to carry a prominent Attribution Notice reasonably calculated to inform recipients that You have modified the Original Work.
+7) Warranty of Provenance and Disclaimer of Warranty. Licensor warrants that the copyright in and to the Original Work and the patent rights granted herein by Licensor are owned by the Licensor or are sublicensed to You under the terms of this License with the permission of the contributor(s) of those copyrights and patent rights. Except as expressly stated in the immediately proceeding sentence, the Original Work is provided under this License on an "AS IS" BASIS and WITHOUT WARRANTY, either express or implied, including, without limitation, the warranties of NON-INFRINGEMENT, MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. THE ENTIRE RISK AS TO THE QUALITY OF THE ORIGINAL WORK IS WITH YOU. This DISCLAIMER OF WARRANTY constitutes an essential part of this License. No license to Original Work is granted hereunder except under this disclaimer.
+9) Acceptance and Termination. If You distribute copies of the Original Work or a Derivative Work, You must make a reasonable effort under the circumstances to obtain the express assent of recipients to the terms of this License. Nothing else but this License (or another written agreement between Licensor and You) grants You permission to create Derivative Works based upon the Original Work or to exercise any of the rights granted in Section 1 herein, and any attempt to do so except under the terms of this License (or another written agreement between Licensor and You) is expressly prohibited by U.S. copyright law, the equivalent laws of other countries, and by international treaty. Therefore, by exercising any of the rights granted to You in Section 1 herein, You indicate Your acceptance of this License and all of its terms and conditions.
+<< "  --qt\t\t\tadd the Qt copyright header and Qt-specific types and macros" << Qt::endl
+<copyright holder> DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE,
+A "png_get_copyright" function is available, for convenient use in "about" boxes and the like:
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR
+ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+Affirmer's Copyright and Related Rights and associated claims and causes
+Agreement. You (or your employer) retain the copyright to your contribution;
+Also note that the GPL below is copyrighted by the Free Software
+Arev Fonts Copyright
+Bitstream Vera Fonts Copyright
+CFF_FIELD_STRING  ( 0x100, copyright,           "Copyright" )
+COPYRIGHT
+COPYRIGHT AND PERMISSION NOTICE
+COPYRIGHT HOLDERS WILL NOT BE LIABLE FOR ANY DIRECT, INDIRECT, SPECIAL
+COPYRIGHT NOTICE, DISCLAIMER, and LICENSE
+COPYRIGHT NOTICE, DISCLAIMER, and LICENSE:
+COPYRIGHTS
+COPYRIGHT_LINE_RE = re.compile(
+Copyright
+Copyright  2002 USC/Information Sciences Institute
+Copyright (C) 1989, 1991 Free Software Foundation, Inc.
+Copyright (C) 1989, 1991 Free Software Foundation, Inc.,
+Copyright (C) 1991, 1999 Free Software Foundation, Inc.
+Copyright (C) 1991-1998 Thomas G. Lane
+Copyright (C) 1991-2020 Thomas G. Lane, Guido Vollbeding
+Copyright (C) 1995-2002 Jean-loup Gailly and Mark Adler
+Copyright (C) 1995-2024 Jean-loup Gailly and Mark Adler
+Copyright (C) 1995-2026 Jean-loup Gailly and Mark Adler
+Copyright (C) 1996 X Consortium
+Copyright (C) 1996, 1999 International Business Machines Corporation and others. All Rights Reserved.
+Copyright (C) 1997-1998 Thomas G. Lane, Todd Newman
+Copyright (C) 1999 Ken Murchison
+Copyright (C) 1999-2006 MIYASAKA Masaru
+Copyright (C) 2000 Carsten Haitzler and various contributors (see
+Copyright (C) 2000 by Francesco Zappa Nardelli
+Copyright (C) 2000, 2001, 2002, 2003, 2006, 2010 by
+Copyright (C) 2000, 2001, 2002, 2007, 2008 Free Software Foundation, Inc.
+Copyright (C) 2000-2004, 2006-2011, 2013, 2014 by
+Copyright (C) 2000-2017 Julian Seward.  All rights reserved.
+Copyright (C) 2001, 2002 by
+Copyright (C) 2001, 2002, 2003, 2004 by
+Copyright (C) 2001-2002 by Francesco Zappa Nardelli
+Copyright (C) 2001-2008, 2011, 2013, 2014 by
+Copyright (C) 2002, 2003  CodeFactory AB
+Copyright (C) 2003-2017 Josef Weidendorfer.  All rights reserved.
+Copyright (C) 2004, 2005 Daniel M. Duley
+Copyright (C) 2004, 2005 Red Hat, Inc.
+Copyright (C) 2007 Free Software Foundation, Inc. <http://fsf.org/>
+Copyright (C) 2009 Pierre Ossman for Cendio AB
+Copyright (C) 2009-2026 D. R. Commander
+Copyright (C) 2013 Linaro Limited
+Copyright (C) 2014 Olle Liljenzin
+Copyright (C) 2015 Klarälvdalens Datakonsult AB, a KDAB Group company, info@kdab.com"
+Copyright (C) 2015, 2020 Google, Inc.
+Copyright (C) 2015-2016, 2018, 2022 Matthieu Darbois
+Copyright (C) 2016 The Qt Company Ltd.
+Copyright (C) 2018 Matthias Räncker
+Copyright (C) 2019-2020 Arm Limited
+Copyright (C) 2021 Alex Richardson
+Copyright (C) 2022 Felix Hanau
+Copyright (C) The Internet Society (2002).  All Rights Reserved.
+Copyright (c) 1987, 1988  X Consortium
+Copyright (c) 1995, 1996 Frank J. T. Wojcik
+Copyright (c) 1995, 1996 Guy Eric Schalnat, Group 42, Inc.
+Copyright (c) 1995, 1996 Xerox Corporation. All Rights Reserved.
+Copyright (c) 1995-1996 Guy Eric Schalnat, Group 42, Inc.
+Copyright (c) 1996, 1997 Andreas Digger
+Copyright (c) 1996, 1997 Andreas Dilger
+Copyright (c) 1996-1997 Andreas Dilger, are derived from libpng-0.88,
+Copyright (c) 1997-2007 University of Cambridge
+Copyright (c) 1998, 1999 Glenn Randers-Pehrson, and are distributed according to the same disclaimer and license as libpng-0.96, with the following individuals added to the list of Contributing Authors:
+Copyright (c) 1998-2000 Glenn Randers-Pehrson, are derived from
+Copyright (c) 1998-2013, Brian Gladman, Worcester, UK. All rights reserved.
+Copyright (c) 1998-2018 Glenn Randers-Pehrson
+Copyright (c) 2000-2002 Glenn Randers-Pehrson, and are distributed according to the same disclaimer and license as libpng-1.0.6 with the following individuals added to the list of Contributing Authors
+Copyright (c) 2000-2002, 2004, 2006-2018 Glenn Randers-Pehrson, are
+Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved. Bitstream Vera is
+Copyright (c) 2006 by Tavmjong Bah. All Rights Reserved.
+Copyright (c) 2007-2008, Apple, Inc.
+Copyright (c) 2007-2024 Philip Hazel
+Copyright (c) 2009-2024 Zoltan Herczeg
+Copyright (c) 2010-2024 Zoltan Herczeg
+Copyright (c) 2011 IETF Trust and the persons identified as
+Copyright (c) 2013-2014 The Khronos Group Inc.
+Copyright (c) 2014-2020 The Khronos Group Inc.
+Copyright (c) 2014-2022 Omar Cornut
+Copyright (c) 2015 Microsoft
+Copyright (c) 2015-2020 The Khronos Group Inc.
+Copyright (c) 2016-2024 University of Cambridge
+Copyright (c) 2017 itmeo
+Copyright (c) 2017-2019 Advanced Micro Devices, Inc. All rights reserved.
+Copyright (c) 2017-2025 Advanced Micro Devices, Inc. All rights reserved. \n
+Copyright (c) 2018-2026 Cosmin Truta
+Copyright (c) 2019-2026 Advanced Micro Devices, Inc. All rights reserved.
+Copyright (c) 2019-2026 Advanced Micro Devices, Inc. All rights reserved. \n
+Copyright (c) 2023 University of Cambridge
+Copyright (c) <year> <copyright holders>
+Copyright (c) <year> <owner>.
+Copyright (c) <year> <owner>. All rights reserved.
+Copyright 1987, 1988 by Digital Equipment Corporation, Maynard, Massachusetts.
+Copyright 1990, 1994, 1998  The Open Group
+Copyright 1996-2002, 2006 by
+Copyright 2000 Computing Research Labs, New Mexico State University
+Copyright 2000, 2001, 2004 by
+Copyright 2000-2001, 2002 by
+Copyright 2000-2001, 2003 by
+Copyright 2000-2010, 2012-2014 by
+Copyright 2000-2024 Kitware, Inc. and Contributors
+Copyright 2001-2002, 2011 Francesco Zappa Nardelli
+Copyright 2003 by
+Copyright 2012, Samuel Neves <sneves@dei.uc.pt>.  You may use this under the
+Copyright <year> <copyright holder>
+Copyright <yyyy, yyyy> The Open Group
+Copyright International Color Consortium, 2015
+Copyright Notice
+Copyright [yyyy] [name of copyright owner]
+Copyright © 1994-2002 World Wide Web Consortium, (Massachusetts
+Copyright © 2001 Robert Penner
+Copyright © 2004-2023 Unicode, Inc.
+Copyright © 2009 Dan Nicholson
+Copyright © 2016-2024 Martin Mitáš
+DISCLAIMED.  IN NO EVENT SHALL THE COPYRIGHT OWNER OR
+DOCUMENTATION WILL NOT INFRINGE ANY THIRD PARTY PATENTS, COPYRIGHTS,
+EVENT SHALL <copyright holder> BE LIABLE FOR ANY SPECIAL, INDIRECT OR
+Except as contained in this notice, the name of a copyright holder shall
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT,
+FITNESS, IN NO EVENT SHALL THE COPYRIGHT HOLDERS BE LIABLE FOR ANY
+Files or Software, or (b) this copyright and permission notice appear in
+For conditions of distribution and use, see copyright
+For the purposes of this copyright and license, "Contributing Authors"
+For the purposes of this copyright and license, "Contributing Authors" is defined as the following set of individuals:
+HB_OT_NAME_ID_COPYRIGHT		= 0,
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+NOTE! This copyright does *not* cover user programs that use kernel
+NOTE! This copyright does *not* cover user programs that use kernel services by normal system calls - this is merely considered normal use of the kernel, and does *not* fall under the heading of "derived work". Also note that the GPL below is copyrighted by the Free Software Foundation, but the instance of code that it refers to (the Linux kernel) is copyrighted by me and others who actually wrote it.
+New API code Copyright (c) 2015-2024 University of Cambridge
+New API code Copyright (c) 2016 University of Cambridge
+New API code Copyright (c) 2016-2019 University of Cambridge
+New API code Copyright (c) 2016-2020 University of Cambridge
+New API code Copyright (c) 2016-2021 University of Cambridge
+New API code Copyright (c) 2016-2022 University of Cambridge
+New API code Copyright (c) 2016-2023 University of Cambridge
+New API code Copyright (c) 2016-2024 University of Cambridge
+New API code Copyright (c) 2018-2021 University of Cambridge
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL
+OUTPUT_FILE = BASE_DIR / "COPYRIGHT.txt"
+Original API code Copyright (c) 1997-2012 University of Cambridge
+PURPOSE.  IN NO EVENT WILL ANY OF THE AUTHORS OR COPYRIGHT HOLDERS
+Permission is hereby granted to copy and distribute this license without modification. This license may not be modified without the express written permission of its copyright owner.
+Permission to use, copy, modify, distribute, and sell this software and its documentation for any purpose is hereby granted without fee, provided that the above copyright notice appear in all copies and that both that copyright notice and this permission notice appear in supporting documentation.
+Portions of this software are copyright © <year> The FreeType
+QByteArray CppGenerator::copyrightHeader() const
+QByteArray copyrightHeader() const;
+QString privateCopyrightHeader() const;
+README file must be included, with this copyright and no-warranty notice
+Redistributions in binary form must reproduce the above copyright
+Redistributions of source code must retain the above copyright notice,
+Related Rights"). Copyright and Related Rights include, but are not
+SHALL THE COPYRIGHT HOLDERS OR ANYONE DISTRIBUTING THE SOFTWARE BE LIABLE
+Some files in the "scripts" directory have other copyright owners,
+THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+THE COPYRIGHT HOLDERS DISCLAIM ALL WARRANTIES WITH REGARD TO THIS
+THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,OUT OF OR IN CONNECTION WITH THE MATERIALS OR THE USE OR OTHER DEALINGS IN THE MATERIALS.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDERS OR ANYONE DISTRIBUTING THE SOFTWARE BE LIABLE FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+THIS SOFTWARE AND DOCUMENTATION IS PROVIDED "AS IS," AND COPYRIGHT
+THIS SOFTWARE IS PROVIDED BY COPYRIGHT HOLDER "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL COPYRIGHT HOLDER BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+The FreeType  2 font  engine is  copyrighted work  and cannot  be used
+The FreeType  Project is copyright (C) 1996-2000  by David Turner,
+The Original Code is _________________. The Initial Developer of the Original Code is ___________. Portions created by ______ are Copyright (C)_________. All Rights Reserved.
+The above copyright and trademark notices and this permission notice
+The above copyright and trademark notices and this permission notice shall
+The above copyright notice and this permission notice (including the next
+The above copyright notice and this permission notice (including the next paragraph) shall be included in all copies or substantial portions of the Software.
+The above copyright notice and this permission notice shall be
+The above copyright notice and this permission notice shall be included
+The above copyright notice and this permission notice shall be included in
+The above copyright notice and this permission notice shall be included in all
+The above copyright notice and this permission notice shall be included in all copies of the Software and its Copyright notices. In addition publicly documented acknowledgment must be given that this software has been used if no source code of this software is made available publicly. Making the source available publicly means including the source for this software with the distribution, or a method to get this software via some reasonable mechanism (electronic transfer via a network or media) as well as making an offer to supply the source on request. This Copyright notice serves as an offer to supply the source on on request as well. Instead of this, supplying acknowledgments of use of this software in either Copyright notices, Manuals, Publicity and Marketing documents or any documentation provided with any product containing this software. This License does not apply to any software that links to the libraries provided by this software (statically or dynamically), but only to the software provided.
+The above copyright notice and this permission notice shall be included in all copies or
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Materials.
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+The author disclaims copyright to this source code. In place of a legal notice, here is a blessing:
+The copyright notices in the Software and this entire statement, including
+The copyright notices in the Software and this entire statement, including the above license grant, this restriction and the following disclaimer, must be included in all copies of the Software, in whole or in part, and all derivative works of the Software, unless such copies or derivative works are solely in the form of machine-executable object code generated by a source language processor.
+The name and trademarks of copyright holders may NOT be used in
+This Academic Free License (the "License") applies to any original work of authorship (the "Original Work") whose owner (the "Licensor") has placed the following notice immediately following the copyright notice for the Original Work:
+This file is copyright 1991-1998 by LCS/Telegraphics.
+This includes acknowledgments in either Copyright notices, Manuals,
+This license is Copyright (C) 2003-2004 Lawrence E. Rosen. All rights reserved.
+This software is copyright (C) 1991-2020, Thomas G. Lane, Guido Vollbeding.
+To apply the Apache License to your work, attach the following boilerplate notice, with the fields enclosed by brackets "[]" replaced with your own identifying information. (Don't include the brackets!) The text should be enclosed in the appropriate comment syntax for the file format. We also recommend that a file or class name and description of purpose be included on the same "printed page" as the copyright notice for easier identification within third-party archives.
+To the extent possible under law, the implementer has waived all copyright
+Use and copying of this software and preparation of derivative works based upon this software are permitted. Any copy of this software or of any derivative work must include the above copyright notice of Xerox Corporation, this paragraph and the one after it. Any distribution of this software or derivative works must comply with all applicable United States export control laws.
+We protect your rights with a two-step method: (1) we copyright the library,
+We protect your rights with two steps: (1) copyright the software, and
+We protect your rights with two steps: (1) copyright the software, and (2) offer you this license which gives you legal permission to copy, distribute and/or modify the software.
+You may add Your own copyright statement to Your modifications and may provide additional or different license terms and conditions for use, reproduction, or distribution of Your modifications, or for any such Derivative Works as a whole, provided Your use, reproduction, and distribution of the Work otherwise complies with the conditions stated in this License.
+a notice placed by the copyright holder saying it may be distributed
+a) avoid copyright issues
+a. Subject to the terms of this Agreement, each Contributor hereby grants Recipient a non-exclusive, worldwide, royalty-free copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, distribute and sublicense the Contribution of such Contributor, if any, and such derivative works, in source code and object code form.
+all copies and that both that copyright notice and this permission
+and that both that copyright notice and this permission notice
+assignment agreement, all contributions have copyright retained by each
+associated documentation will at all times remain with copyright
+authorization of the copyright holder.
+binary distributions include the above copyright notice, this list
+bool copyright;
+bool qt_copyright = false;
+both that copyright notice and this permission notice appear in
+c) For a Combined Work that displays copyright notices during
+c) If the modified program normally reads commands interactively when run, you must cause it, when started running for such interactive use in the most ordinary way, to print or display an announcement including an appropriate copyright notice and a notice that there is no warranty (or else, saying that you provide a warranty) and that users may redistribute the program under these conditions, and telling the user how to view a copy of this License. (Exception: if the Program itself is interactive but does not normally print such an announcement, your work based on the Program is not required to print an announcement.)
+const char deflate_copyright[] =
+const char inflate_copyright[] =
+contains a notice placed by the copyright holder saying it can be
+copyright (false),
+copyright = """// Copyright (C) 2017 Pier Luigi Fiorini <pierluigi.fiorini@gmail.com>
+copyright details.
+copyright license set forth in this Agreement.
+copyright license to reproduce, prepare Derivative Works of,
+copyright notice and disclaimer of warranty; keep intact all the
+copyright notice and this permission notice appear in supporting
+copyright notice that is included in or attached to the work
+copyright notice, this list of conditions and
+copyright notice, this list of conditions and the following
+copyright string in the executable of your product.
+copyrightHeader(1),
+def copyright_statements(lines):
+designated in writing by the copyright owner as "Not a Contribution."
+documentation , and that the name of <copyright holder> <or related entities>
+exclusive Copyright and Related Rights (defined below) upon the creator
+execution, include the copyright notice for the Library among
+extern const char deflate_copyright[];
+extern const char inflate9_copyright[];
+extern const char inflate_copyright[];
+fee, provided that the above copyright notice appear in all copies
+files that are distributed with libpng have other copyright owners, and
+has never required a Contributor Licensing Agreement, or other copyright
+if line.startswith('Copyright'):
+in a fashion requiring copyright permission, other than the making of an
+in all copies of the Software and its Copyright notices. In addition
+infringement under applicable copyright law, except executing it on a
+irrevocable and unconditional license to exercise Affirmer's Copyright and
+is an owner of Copyright and Related Rights in the Work, voluntarily
+is being provided by the copyright holders under the following
+kernel) is copyrighted by me and others who actually wrote it.
+libpng versions 1.2.6, August 15, 2004, through 1.4.5, December 9, 2010, are Copyright (c) 2004, 2006-2010 Glenn Randers-Pehrson, and are distributed according to the same disclaimer and license as libpng-1.2.5 with the following individual added to the list of Contributing Authors
+means either the Program or any derivative work under copyright law:
+non-infringement.  In no event shall the Copyright owners, or
+notice in png.h. Copyright (c) 1995, 1996 Guy Eric
+or comments into the image data (e.g., for storing copyright
+print(copyright)
+printf("%s",png_get_copyright(NULL));
+profile shall have the original identification and copyright information removed and
+protected by copyright and related or neighboring rights ("Copyright and
+provided that the above copyright notice appear in all copies and that
+qt_copyright = true;
+r'^Copyright\s+(?:\(C\)\s*)?'
+software without specific, written prior permission. <copyright holder>
+source code distributions include the above copyright notice, this
+static const char inflate_copyright[] =
+submitted to Licensor for inclusion in the Work by the copyright owner
+sufficient copyright rights in its Contribution, if any, to grant the
+terms, with knowledge of his or her Copyright and Related Rights in the
+testdata directory is not copyrighted and is in the public domain.
+that the above copyright notice appear in all copies, and that both that
+the above copyright notice appear in all copies and that both that
+the copyright holders not be used in advertising or publicity
+the copyright owner that is granting the License.
+the copyright owner. For the purposes of this definition, "submitted"
+this copyright and permission notice appear with all copies of the Data
+under copyright law.
+unsigned int copyrightHeader : 1;
+void Uic::writeCopyrightHeaderCpp(const DomUI *ui) const
+void setCopyright (bool t) { copyright = t; }
+void writeCopyrightHeaderCpp(const DomUI *ui) const;
+void writeCopyrightHeaderPython(const DomUI *ui) const;
+will not (i) exercise any of his or her remaining Copyright and Related
+without fee, provided that the above copyright notice appear in
+written prior permission.  The copyright holders make no
+written prior permission. Title to copyright in this software and any
+{ "COPYRIGHT",               BDF_ATOM,     1, { 0 } },
+÷ 000A ÷ 00A9 ÷	#  ÷ [0.2] <LINE FEED (LF)> (LF) ÷ [4.0] COPYRIGHT SIGN (ExtPict) ÷ [0.3]
+÷ 000A ÷ 0308 ÷ 00A9 ÷	#  ÷ [0.2] <LINE FEED (LF)> (LF) ÷ [4.0] COMBINING DIAERESIS (Extend_ConjunctExtendermConjunctLinker) ÷ [999.0] COPYRIGHT SIGN (ExtPict) ÷ [0.3]
+÷ 000D ÷ 00A9 ÷	#  ÷ [0.2] <CARRIAGE RETURN (CR)> (CR) ÷ [3.1] COPYRIGHT SIGN (ExtPictmALetter) ÷ [0.3]
+÷ 000D ÷ 00A9 ÷	#  ÷ [0.2] <CARRIAGE RETURN (CR)> (CR) ÷ [4.0] COPYRIGHT SIGN (ExtPict) ÷ [0.3]
+÷ 000D ÷ 0308 ÷ 00A9 ÷	#  ÷ [0.2] <CARRIAGE RETURN (CR)> (CR) ÷ [3.1] COMBINING DIAERESIS (Extend) ÷ [999.0] COPYRIGHT SIGN (ExtPictmALetter) ÷ [0.3]
+÷ 000D ÷ 0308 ÷ 00A9 ÷	#  ÷ [0.2] <CARRIAGE RETURN (CR)> (CR) ÷ [4.0] COMBINING DIAERESIS (Extend_ConjunctExtendermConjunctLinker) ÷ [999.0] COPYRIGHT SIGN (ExtPict) ÷ [0.3]
+﻿// Copyright (C) 2019 Volker Krause <vkrause@kde.org>

@@ -1,0 +1,10 @@
+{
+  "ownership_confirmed": true,
+  "ownership_evidence": "Owner confirmed ownership or permission to MIT-license original application code in release preparation, 2026-12-19.",
+  "qt_source_correspondence_review": null,
+  "windows_native_and_asset_license_review": null,
+  "replacement_validation_review": null,
+  "release_inventory_sha256": null,
+  "reviewer": null,
+  "review_notes": "Publication blocked until actual Windows inventory, matching upstream sources/build provenance and library replacement evidence have been reviewed. Bind approval to the final inventory SHA-256. Never clear by version strings alone."
+}

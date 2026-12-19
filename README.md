@@ -1,6 +1,34 @@
-# LMU Telemetry Analyzer v0.3.0-dev
+# LMU Telemetry Analyzer v0.3.0
 
 A PySide6 desktop interface for DuckDB telemetry recordings, with reusable Matplotlib plots and a headless export mode.
+
+**Unofficial, independent community application** for analyzing locally recorded
+Le Mans Ultimate telemetry. It is not affiliated with or endorsed by the game's
+developers or publishers. Game names identify compatibility; no game artwork,
+logos, proprietary circuit layouts or game assets are distributed.
+
+Original application code is **MIT-licensed**: see [LICENSE](LICENSE), copyright
+(c) 2026 Batuhan Orhan. MIT does not replace the licenses of Python, Qt, PySide6,
+Shiboken6 or other dependencies. Complete third-party texts and copyright notices
+are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [licenses/](licenses/).
+
+**Public binary release is currently blocked** pending the mandatory Windows and
+LGPL reviews listed in [release status](docs/release/RELEASE_STATUS.md). The files
+below describe the prepared release process, not an already approved public binary.
+
+## Installation and offline use
+
+For a cleared portable Windows release, download and extract the entire binary ZIP
+into a writable folder, then launch `LMU-Telemetry-Analyzer-v0.3.0.exe`. Keep its
+`_internal` directory beside it. There is no installer, Python installation,
+administrator step, activation, telemetry upload or internet requirement. Select
+your own local DuckDB recording using **Open telemetry**. Export to a writable
+folder of your choice. Download the matching corresponding-source ZIP from the
+same release page; see [source availability](docs/release/CORRESPONDING_SOURCE.md).
+
+All analysis, visualization and export run completely offline. Installing Python
+packages or preparing a release may require build-time downloads; running the
+application does not. Ubuntu users can run from source as follows.
 
 Install Python 3.12 or later, create a virtual environment, and install the dependencies:
 
@@ -44,14 +72,16 @@ Throttle plots remove short gear-correlated dips and spikes. The throttle deriva
 
 The legacy headless export retains its combined all-channel layout and fastest-lap delta reference. With `--no-show`, no Qt modules are imported and no window opens. Omitting the database in this mode uses the original default recording in `data/`. Omitting `--lap` selects the fastest completed timed lap, falling back to the first recorded lap.
 
-## v0.3.0 development: Session Overview
+## Session Overview
 
 Opening a recording now defaults to **Overview**, before Driving, Powertrain and
 G-G Diagram. It lists every recorded lap, official split-derived sector times,
 recorded total and difference to the fastest valid completed lap. Toggle sector
 values to individual differences; purple marks session best valid sectors, green
 faster, red slower, and grey equal or unavailable. The best valid lap is highlighted.
-The summary shows the fastest valid lap, theoretical best and completed valid count.
+Four summary cards show the fastest valid lap and lap number, theoretical best and
+its difference to fastest, average/median lap time, and population standard deviation
+with the selected-lap count. Statistical selection does not change the reference.
 
 Use the **Include** checkbox on each eligible lap to control the mean, median and
 population standard deviation. Valid completed timed laps are selected by default;
@@ -65,7 +95,7 @@ and graph to adjust their sizes.
 Double-click a sector cell (in either display mode) to compare that lap with the
 fastest valid completed lap in **Driving**, in distance mode, zoomed to the recorded
 sector. Driving and Powertrain share the zoom; the map highlights the sector in
-purple. Double-click **Total lap time** to open the full-lap comparison instead.
+purple. Double-click **Lap Time** to open the full-lap comparison instead.
 Sector navigation requires reliable recorded sector crossings and native distance
 coverage; unavailable navigation is explained in the cell tooltip. A missing sector
 time does not prevent navigation when its actual recorded crossings are reliable.
@@ -106,34 +136,73 @@ Qt tests use the offscreen platform. Tests cover sample boundaries, reported lap
 
 Ubuntu needs the Qt platform's system libraries to display a native desktop window. Windows uses the same Python entry point and PySide6 backend.
 
-## Windows beta distribution (v0.2.0-beta)
+## Portable Windows build and release preparation
 
-The manually triggered **Windows beta build** workflow in `.github/workflows/windows-build.yml` uses a Windows x64 runner and Python 3.12. Push these files to GitHub, open **Actions → Windows beta build → Run workflow**, and select the branch to build. When the run succeeds, download the `LMU-Telemetry-Analyzer-v0.2.0-beta-windows-x64` artifact and extract its ZIP.
-
-Run `LMU-Telemetry-Analyzer-v0.2.0-beta.exe` directly. Testers do not need Python, pip, or separately installed Python libraries. The console stays open alongside the GUI for beta debugging. One-file startup may take a little time while bundled dependencies are extracted to a temporary directory.
-
-Use **Open telemetry** to select an external DuckDB recording. Exports go to the location selected in the save dialog; choose a writable folder. No telemetry files, virtual environment, or `data/config.json` are bundled. The application does not read that JSON file: channel frequencies and units come from the database. PyInstaller's package hooks bundle Matplotlib's fonts/data and the required PySide6 libraries and Qt platform plugins.
-
-The executable also supports command-line export from PowerShell:
-
-```powershell
-& ".\LMU-Telemetry-Analyzer-v0.2.0-beta.exe" "C:\Telemetry\recording.duckdb" --no-show --lap 2 --output-dir "C:\Telemetry\plots"
-```
-
-A frozen headless run requires an explicit external database path. The development-only default recording remains supported when running from Python source.
-
-To build locally, run these commands **on Windows** from the repository root in a clean Python 3.12 virtual environment:
+Use Windows x64 and Python 3.12 in a clean virtual environment. Ubuntu source
+operation remains supported; Windows binaries must be built/tested on Windows.
+The manual **Windows portable release preparation** Actions workflow runs tests,
+records exact dependency versions and wheel hashes, fetches checksum-pinned Qt
+sources, builds one-directory output, tests portable loading and library replacement,
+generates bundle/native/font inventories and preserves complete applicable notices.
+It uploads binary/source ZIPs and SHA-256 checksums only after the publication gate
+passes. It never creates a tag, publishes the repository or creates a GitHub Release.
+Audit evidence is available independently when publication is blocked.
 
 ```powershell
+python -m venv .release-venv
+.\.release-venv\Scripts\Activate.ps1
 python -m pip install -r requirements-build.txt
+python -m pip check
+python scripts/fetch_release_sources.py
 python -m unittest discover -s tests -v
 python -m PyInstaller --clean --noconfirm packaging/windows.spec
-python scripts/smoke_windows_build.py dist/LMU-Telemetry-Analyzer-v0.2.0-beta.exe
+python scripts/smoke_windows_build.py dist/LMU-Telemetry-Analyzer-v0.3.0/LMU-Telemetry-Analyzer-v0.3.0.exe
+python scripts/smoke_windows_build.py dist/LMU-Telemetry-Analyzer-v0.3.0/LMU-Telemetry-Analyzer-v0.3.0.exe --replacement
+python scripts/prepare_release.py stage
+# Review the exact Windows inventory/provenance and mandatory approvals first:
+python scripts/prepare_release.py package
 ```
 
-The output is `dist/LMU-Telemetry-Analyzer-v0.2.0-beta.exe`. Build and runtime dependencies are separate; `requirements-build.txt` includes the canonical runtime `requirements.txt`. The legacy `src/requirements.txt` delegates to that same runtime list.
+The final command deliberately refuses ZIP generation while mandatory reviews are
+unset or do not match the exact inventory. Follow the workflow to retain resolver,
+wheel and interpreter evidence in addition to the local commands above. A cleared
+build produces `dist/release/` with the portable Windows ZIP, matching corresponding-
+source ZIP and `SHA256SUMS.txt`. Publish all three together only after review;
+expiring Actions artifacts alone are not a durable public source-delivery mechanism.
+See [release status](docs/release/RELEASE_STATUS.md) and
+[LGPL source/replacement instructions](docs/release/CORRESPONDING_SOURCE.md).
 
-Before uploading the executable, CI runs the regression tests and tests the frozen app from an unrelated temporary directory containing spaces. It generates a disposable synthetic DuckDB database, checks headless PNG export, and checks that the GUI reaches the loaded-recording window. The synthetic recording is not bundled or uploaded. Real-recording interaction, comparison, zoom/pan, and PNG/PDF/SVG exports should also be checked by Windows beta testers. This preparation does not claim a completed Windows build until the workflow succeeds.
+The source archive deliberately includes source/build/test instructions; the binary
+ZIP contains only the frozen runtime, required data/fonts, legal notices and release
+evidence. No personal recordings, `data/config.json`, credentials, game assets,
+virtual environment, IDE files or Git checkout are included. Tests generate only
+disposable synthetic telemetry outside the bundle. Native libraries and plugins are
+allowlisted, and new/unapproved Qt modules stop release preparation.
+
+Users launch the entire extracted directory without Python or network access:
+
+```powershell
+& ".\LMU-Telemetry-Analyzer-v0.3.0.exe" "C:\Telemetry\recording.duckdb" --no-show --lap 2 --output-dir "C:\Telemetry\plots"
+```
+
+A frozen headless run requires an explicit external database path. Replacing
+compatible LGPL-covered DLLs, bindings and Python support files does not require
+repacking the executable. See the supplied instructions, ABI requirements and
+validation limitations; one-directory packaging alone is not a compliance claim.
+
+## Known limitations
+
+* Lap validity is inferred when no explicit validity flag is recorded. Initial,
+  incomplete and untimed laps and unavailable sectors retain their status.
+* Sector navigation needs actual recorded crossings and reliable native distance
+  coverage. Missing GPS/distance creates gaps; no circuit sections are invented.
+* Clock phase/latency cannot be recovered from value-only channels. Acceleration
+  direction checks may remain unverified on some recordings.
+* The Linux preparation environment cannot validate the actual Windows native
+  bundle, non-administrator use or a rebuilt-library replacement. These remain
+  mandatory publication checks, not waived limitations.
+* Qt needs the platform's desktop libraries on Ubuntu. The Windows release must
+  carry its approved native dependencies; keep the full extracted directory intact.
 
 The Driving tab includes a switchable **time delta to the chosen reference
 lap** panel (the fastest completed lap by default). Red means behind, green means ahead; the horizontal line is zero.
