@@ -117,5 +117,62 @@ class ReleasePreparationTests(unittest.TestCase):
             self.assertTrue(all(value is not None for value in ranges))
 
 
+class WindowsEvidenceTests(unittest.TestCase):
+    def test_step_failure_keeps_log_and_exit_status(self):
+        from run_validation_step import run_step
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            code = run_step('portable-smoke', [sys.executable, '-c', "print('synthetic failure detail'); raise SystemExit(7)"], root)
+            self.assertEqual(code, 7)
+            self.assertIn('synthetic failure detail', (root / 'portable-smoke.log').read_text())
+            report = json.loads((root / 'validation-steps.json').read_text())
+            self.assertFalse(report['portable-smoke']['passed'])
+            self.assertEqual(report['portable-smoke']['exit_code'], 7)
+            target = root / 'export'
+            export_audit(root, target)
+            self.assertTrue((target / 'portable-smoke.log').is_file())
+            self.assertTrue((target / 'validation-steps.json').is_file())
+
+    def test_preinspection_retains_inventory_notices_and_source_failures(self):
+        from prepare_release import inspect_distribution, stage, check_publication
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            bundle, sources, evidence = (root / key for key in ('bundle', 'sources', 'evidence'))
+            (bundle / 'data').mkdir(parents=True)
+            (bundle / 'data/private.duckdb').write_text('synthetic policy violation')
+            sources.mkdir()
+            inspect_distribution(bundle, sources, evidence)
+            policy = json.loads((evidence / 'prestage-bundle-policy.json').read_text())
+            self.assertFalse(policy['approved'])
+            self.assertTrue(policy['violations'])
+            self.assertTrue((evidence / 'prestage-bundle-inventory.json').is_file())
+            self.assertTrue((evidence / 'windows-notices.zip').is_file())
+            source_report = json.loads((evidence / 'source-verification.json').read_text())
+            self.assertFalse(source_report['all_archives_verified'])
+            self.assertFalse(source_report['wheel_source_correspondence_approved'])
+            with self.assertRaisesRegex(ValueError, 'private.duckdb'):
+                stage(bundle, sources, evidence)
+            approval = root / 'approval.json'
+            dump(approval, {'ownership_confirmed': True})
+            self.assertEqual(check_publication(bundle, sources, evidence, approval), 1)
+            self.assertFalse(json.loads((evidence / 'publication-gate.json').read_text())['approved'])
+            output = root / 'public-evidence'
+            export_audit(evidence, output)
+            self.assertTrue((output / 'source-verification.json').exists())
+            self.assertTrue((output / 'windows-notices.zip').exists())
+            self.assertFalse(list(output.glob('*.exe')))
+            self.assertFalse((output / 'data').exists())
+
+    def test_failed_validation_cannot_be_ignored_by_publication_review(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'bundle').mkdir()
+            (root / 'sources').mkdir()
+            evidence = root / 'evidence'
+            dump(evidence / 'validation-steps.json', {'regression': {'passed': False, 'exit_code': 2}})
+            blockers = publication_blockers(root / 'bundle', root / 'sources', evidence, {})
+            self.assertIn('Failed validation step: regression', blockers)
+
+
 if __name__ == '__main__':
     unittest.main()

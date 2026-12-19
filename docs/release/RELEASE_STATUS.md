@@ -94,3 +94,15 @@ create tags, create a release or publish the repository.
 Native Windows PE inventory generation, Windows smoke/replacement execution,
 actual rebuilt-library compatibility, non-administrator behavior and final public
 source-hosting checks remain **unverified and publication-blocking**.
+
+## Next step: private Windows validation
+
+Follow [WINDOWS_VALIDATION.md](WINDOWS_VALIDATION.md) for the exact Actions dispatch,
+evidence review, local gaming-PC build and manual test procedure. The workflow now
+retains pre-staging inventory and Windows notices independently of smoke success,
+source integrity records, explicit run identity and validation logs/exit statuses.
+It checks repository privacy before artifact upload. Existing publication checks
+remain active, and unresolved approvals still prevent binary ZIP/upload generation.
+No unapproved binary artifact is supplied for PC testing; local builds must be
+identified and reviewed separately from the CI-built payload. All four publication
+blockers above remain unresolved until the required Windows evidence is reviewed.

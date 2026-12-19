@@ -8,6 +8,7 @@ permissions:
 
 jobs:
   build:
+    if: ${{ github.event.repository.private == true }}
     runs-on: windows-latest
     timeout-minutes: 60
     defaults:
@@ -17,6 +18,12 @@ jobs:
       PYTHONUTF8: '1'
       QT_API: pyside6
       PYTHONHASHSEED: '0'
+      LMU_REPOSITORY: ${{ github.repository }}
+      LMU_REPOSITORY_PRIVATE: ${{ github.event.repository.private }}
+      LMU_COMMIT: ${{ github.sha }}
+      LMU_REF: ${{ github.ref }}
+      LMU_RUN_ID: ${{ github.run_id }}
+      LMU_RUN_ATTEMPT: ${{ github.run_attempt }}
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -39,6 +46,7 @@ jobs:
           "VIRTUAL_ENV=$(Join-Path $env:GITHUB_WORKSPACE '.release-venv')" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
 
       - name: Install pinned dependencies and record resolver evidence
+        id: dependencies
         run: |
           New-Item -ItemType Directory -Force build/release-evidence, build/wheels | Out-Null
           python -m pip install --report build/release-evidence/pip-install-report.json -r requirements-build.txt
@@ -53,31 +61,69 @@ jobs:
             "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)"
           } | Set-Content -Encoding utf8 build/release-evidence/wheel-SHA256SUMS.txt
 
+      - name: Record explicit run provenance
+        run: python scripts/prepare_release.py context
+
       - name: Fetch checksum-pinned corresponding sources and notices
-        run: python scripts/fetch_release_sources.py
+        id: sources
+        run: python scripts/run_validation_step.py source-fetch -- python scripts/fetch_release_sources.py
+
+      - name: Preserve source verification evidence even if a download failed
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: python scripts/prepare_release.py sources
 
       - name: Run regression tests
+        id: regression
         env:
           QT_QPA_PLATFORM: offscreen
-        run: python -m unittest discover -s tests -v
+        run: python scripts/run_validation_step.py regression -- python -m unittest discover -s tests -v
 
       - name: Build portable one-directory application
-        run: python -m PyInstaller --clean --noconfirm packaging/windows.spec
+        id: build
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.sources.outcome == 'success' }}
+        run: python scripts/run_validation_step.py pyinstaller-build -- python -m PyInstaller --clean --noconfirm packaging/windows.spec
+
+      - name: Inventory and preserve exact Windows notices before strict staging
+        id: inspect
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: python scripts/run_validation_step.py prestage-inspect -- python scripts/prepare_release.py inspect
 
       - name: Smoke test complete portable directory with synthetic external telemetry
-        run: python scripts/smoke_windows_build.py dist/LMU-Telemetry-Analyzer-v0.3.0/LMU-Telemetry-Analyzer-v0.3.0.exe
+        id: smoke
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: python scripts/run_validation_step.py portable-smoke -- python scripts/smoke_windows_build.py dist/LMU-Telemetry-Analyzer-v0.3.0/LMU-Telemetry-Analyzer-v0.3.0.exe
 
       - name: Validate replaceable external LGPL libraries without repacking
-        run: python scripts/smoke_windows_build.py dist/LMU-Telemetry-Analyzer-v0.3.0/LMU-Telemetry-Analyzer-v0.3.0.exe --replacement
+        id: replacement
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: python scripts/run_validation_step.py replacement-smoke -- python scripts/smoke_windows_build.py dist/LMU-Telemetry-Analyzer-v0.3.0/LMU-Telemetry-Analyzer-v0.3.0.exe --replacement
 
       - name: Include complete notices and generate native/component inventory
-        run: python scripts/prepare_release.py stage
+        id: stage
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: python scripts/run_validation_step.py stage -- python scripts/prepare_release.py stage
+
+      - name: Report publication blockers without creating release archives
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: python scripts/run_validation_step.py publication-gate -- python scripts/prepare_release.py check
 
       - name: Enforce publication blockers and prepare both release ZIPs
+        id: package
         run: python scripts/prepare_release.py package
+
+      - name: Verify repository is still private before any artifact upload
+        id: privacy
+        if: ${{ always() && github.event.repository.private == true }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $headers = @{ Authorization = "Bearer $env:GH_TOKEN"; Accept = 'application/vnd.github+json' }
+          $repo = Invoke-RestMethod -Headers $headers -Uri "https://api.github.com/repos/$env:LMU_REPOSITORY"
+          if ($repo.private -ne $true) { throw 'Repository is not private; all artifact uploads are blocked.' }
 
       # A failed gate must not upload an unaudited public binary, even as a "candidate".
       - name: Upload approved portable ZIP and matching corresponding-source ZIP together
+        if: ${{ success() && steps.package.outcome == 'success' && steps.privacy.outcome == 'success' }}
         uses: actions/upload-artifact@v4
         with:
           name: LMU-Telemetry-Analyzer-v0.3.0-windows-x64-and-sources
@@ -90,7 +136,7 @@ jobs:
         run: python scripts/prepare_release.py audit
 
       - name: Upload audit evidence only (including blocker report)
-        if: always()
+        if: ${{ always() && steps.privacy.outcome == 'success' && github.event.repository.private == true }}
         uses: actions/upload-artifact@v4
         with:
           name: LMU-v0.3.0-release-audit-evidence
