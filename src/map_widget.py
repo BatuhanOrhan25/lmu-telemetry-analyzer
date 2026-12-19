@@ -4,7 +4,7 @@ from PySide6.QtWidgets import QWidget, QVBoxLayout, QLabel
 from matplotlib.figure import Figure
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg
 from matplotlib.collections import LineCollection
-from theme import BACKGROUND, TEXT, SECONDARY, COLORS, style_axis
+from theme import BACKGROUND, TEXT, SECONDARY, COLORS, ACCENT, BEST, style_axis
 from track_map import reconstruct_track, interpolate_segments, visible_track_segments
 from distance_process import sample_timestamps, distance_at_times
 
@@ -58,10 +58,10 @@ class CircuitPanel(QWidget):
             self.title.setText(f'CIRCUIT · TRAJECTORY LAP {track.lap_number}')
         self.marker, = self.axis.plot([], [], marker='o', color=COLORS['Ground Speed'],
                                       markeredgecolor=TEXT, markersize=7, linestyle='none', zorder=5)
-        self.visible_range = LineCollection([], colors='#00E5FF', linewidths=3,
+        self.visible_range = LineCollection([], colors=ACCENT, linewidths=3,
                                             alpha=.9, zorder=3)
         self.axis.add_collection(self.visible_range)
-        self.sector_highlight = LineCollection([], colors='#C084FC', linewidths=5,
+        self.sector_highlight = LineCollection([], colors=BEST, linewidths=5,
                                                alpha=.9, zorder=4)
         self.axis.add_collection(self.sector_highlight)
         self.canvas.draw_idle()

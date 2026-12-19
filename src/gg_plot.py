@@ -3,9 +3,9 @@ import numpy as np
 from matplotlib.figure import Figure
 from matplotlib.ticker import MultipleLocator
 from gg_process import gg_for_lap, verify_signs, sign_description
-from theme import BACKGROUND, BORDER, TEXT, REFERENCE, style_axis
+from theme import BACKGROUND, BORDER, TEXT, REFERENCE, ACCENT, GRID, style_axis
 
-CYAN = '#00E5FF'
+CYAN = ACCENT
 
 
 def create_gg_figure():
@@ -28,8 +28,8 @@ def draw_gg(data, figure, lap, comparison_lap=None, evidence=None, redraw=True):
     axis.yaxis.set_major_locator(MultipleLocator(1))
     axis.xaxis.set_minor_locator(MultipleLocator(.5))
     axis.yaxis.set_minor_locator(MultipleLocator(.5))
-    axis.grid(True, color=BORDER, alpha=.8)
-    axis.grid(True, which='minor', color=BORDER, alpha=.35)
+    axis.grid(True, color=GRID, alpha=.8)
+    axis.grid(True, which='minor', color=GRID, alpha=.35)
     axis.set_axisbelow(True)
     title = 'G-G diagram'
     note = 'Open telemetry to inspect acceleration'

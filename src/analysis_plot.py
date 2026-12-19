@@ -10,7 +10,7 @@ from matplotlib.lines import Line2D
 from data_process import channel_for_lap, gears_for_lap
 from distance_process import distance_at_times, sample_timestamps
 from lap_delta import calculate_lap_delta, LapDelta
-from theme import BACKGROUND, BORDER, TEXT, REFERENCE, COLORS, style_axis
+from theme import BACKGROUND, TEXT, REFERENCE, COLORS, GRID, FASTER, SLOWER, style_axis
 
 GROUPS = {
     'Driving': ('Delta', 'Ground Speed', 'Brake Pos', 'Throttle Pos', 'Steering Pos'),
@@ -86,7 +86,7 @@ def draw_analysis(data, figure, selected, reference=None, horizontal_axis='Dista
     for name, axis in figure.channel_axes.items():
         axis.clear()
         style_axis(axis)
-        axis.grid(True, color=BORDER, alpha=.55)
+        axis.grid(True, color=GRID, alpha=.55)
         axis.set_axisbelow(True)
         if name == 'Delta':
             result = figure.delta_result
@@ -94,7 +94,7 @@ def draw_analysis(data, figure, selected, reference=None, horizontal_axis='Dista
             x = np.where(np.isfinite(result.delta), x, np.nan)
             axis.axhline(0, color=TEXT, linewidth=1.25, zorder=3)
             axis.plot(x, result.delta, color=TEXT, linewidth=1.)
-            for mask, color in [(result.delta <= 0, '#42D392'), (result.delta >= 0, '#FF5C5C')]:
+            for mask, color in [(result.delta <= 0, FASTER), (result.delta >= 0, SLOWER)]:
                 axis.fill_between(x, result.delta, 0, where=mask, interpolate=True, color=color, alpha=.8)
             axis.set_ylabel(LABELS[name])
             if not np.isfinite(result.delta).any():

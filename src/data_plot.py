@@ -1,7 +1,7 @@
 """Reusable Matplotlib figures and exports, independent of Qt and window controls."""
 
 from pathlib import Path
-from theme import BACKGROUND, BORDER, TEXT, REFERENCE, COLORS, style_axis
+from theme import BACKGROUND, BORDER, TEXT, REFERENCE, COLORS, GRID, FASTER, SLOWER, style_axis
 
 import numpy as np
 from distance_process import distance_at_times, sample_timestamps
@@ -81,7 +81,7 @@ def draw_lap(data, figure, axes, lap, gear_axis,
                   for axis in axes for line in axis.lines]
         extent = max((float(x.max()) for x in finite if len(x)), default=1)
     for axis in axes:
-        axis.grid(True, color=BORDER, alpha=0.65)
+        axis.grid(True, color=GRID, alpha=0.65)
         axis.set_xlim(0, max(extent, 0.001))
     axes[-1].set_xlabel('Lap distance (m)' if horizontal_axis == 'Distance'
                         else 'Time since lap start (s)')
@@ -118,12 +118,12 @@ def draw_delta(data, figure, lap, horizontal_axis, visible=True):
     axis.axhline(0, color=TEXT, linewidth=1.2, alpha=.9, zorder=3)
     axis.plot(x, result.delta, color=TEXT, linewidth=.7)
     axis.fill_between(x, result.delta, 0, where=result.delta <= 0,
-                      interpolate=True, color='#42D392', alpha=.8)
+                      interpolate=True, color=FASTER, alpha=.8)
     axis.fill_between(x, result.delta, 0, where=result.delta >= 0,
-                      interpolate=True, color='#FF5C5C', alpha=.8)
+                      interpolate=True, color=SLOWER, alpha=.8)
     axis.set_ylabel('Delta to best\n(s)')
     axis.set_xlabel(label)
-    axis.grid(True, color=BORDER, alpha=.65)
+    axis.grid(True, color=GRID, alpha=.65)
     if not np.isfinite(result.delta).any():
         axis.text(.5, .5, result.diagnostic, color=TEXT, ha='center', transform=axis.transAxes)
 

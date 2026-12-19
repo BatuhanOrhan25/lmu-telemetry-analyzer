@@ -1,9 +1,11 @@
 """Qt presentation for the independent session timing results."""
-from PySide6.QtCore import Qt, Signal
-from PySide6.QtGui import QColor
+from PySide6.QtCore import Qt, Signal, QEvent, QRect
+from PySide6.QtGui import QColor, QFontDatabase
 from PySide6.QtWidgets import (
-    QAbstractItemView, QCheckBox, QHeaderView, QLabel, QTableWidget,
+    QAbstractItemView, QHeaderView, QLabel, QTableWidget,
     QTableWidgetItem, QVBoxLayout, QWidget, QHBoxLayout, QPushButton, QSplitter,
+    QButtonGroup, QFrame, QSizePolicy, QStyledItemDelegate, QStyleOptionViewItem,
+    QStyleOptionButton, QStyle,
 )
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg
 from data_process import get_laps
@@ -11,7 +13,7 @@ from session_analysis import (analyze_session, sector_color, timing_differences,
                               calculate_consistency, sector_navigation_ranges)
 from session_plot import create_progression_figure, draw_progression
 
-PALETTE = {'purple': '#C084FC', 'green': '#42D392', 'red': '#FF5C5C', 'grey': '#A1A1AA'}
+from theme import TIMING_COLORS, SELECTED, PANEL, BORDER, GRID, TEXT, SECONDARY, FASTER, BEST
 
 
 def timing(value):
@@ -19,6 +21,85 @@ def timing(value):
         return '—'
     minutes, seconds = divmod(value, 60)
     return f'{int(minutes)}:{seconds:06.3f}'
+
+
+class SummaryCard(QFrame):
+    """Compact metric presentation using the existing shared palette."""
+    def __init__(self, title, accent=TEXT, parent=None):
+        super().__init__(parent)
+        self.setObjectName('overviewCard')
+        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+        self.setMinimumWidth(0)
+        self.setStyleSheet(f'QFrame#overviewCard {{ background: {PANEL}; border: 1px solid {BORDER}; border-radius: 7px; }}')
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(14, 12, 14, 12)
+        layout.setSpacing(5)
+        self.title = QLabel(title.upper())
+        self.title.setStyleSheet(f'font-size: 11px; font-weight: 600; color: {SECONDARY};')
+        self.value = QLabel('—')
+        self.value.setStyleSheet(f'font-size: 27px; font-weight: 600; color: {accent};')
+        self.detail = QLabel('—')
+        self.detail.setStyleSheet(f'font-size: 11px; color: {SECONDARY};')
+        for label in (self.title, self.value, self.detail):
+            label.setMinimumWidth(0)
+            label.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+            layout.addWidget(label)
+
+    def set_metric(self, value, detail):
+        self.value.setText(value)
+        self.detail.setText(detail)
+        self.setToolTip(f'{self.title.text()}: {value}\n{detail}')
+
+
+class OverviewTableDelegate(QStyledItemDelegate):
+    """Horizontal separators and a centered, keyboard-accessible include control."""
+    @staticmethod
+    def checkbox_rect(option, widget):
+        style = widget.style()
+        width = style.pixelMetric(QStyle.PixelMetric.PM_IndicatorWidth, None, widget)
+        height = style.pixelMetric(QStyle.PixelMetric.PM_IndicatorHeight, None, widget)
+        return QStyle.alignedRect(option.direction, Qt.AlignmentFlag.AlignCenter,
+                                  QRect(0, 0, width, height).size(), option.rect)
+
+    def paint(self, painter, option, index):
+        opt = QStyleOptionViewItem(option)
+        self.initStyleOption(opt, index)
+        if index.column() == SessionOverviewPanel.INCLUDE_COLUMN:
+            opt.features &= ~QStyleOptionViewItem.ViewItemFeature.HasCheckIndicator
+            opt.widget.style().drawControl(QStyle.ControlElement.CE_ItemViewItem, opt, painter, opt.widget)
+            check = QStyleOptionButton()
+            check.rect = self.checkbox_rect(opt, opt.widget)
+            check.palette = opt.palette
+            check.state = QStyle.StateFlag.State_On if index.data(Qt.ItemDataRole.CheckStateRole) == Qt.CheckState.Checked.value else QStyle.StateFlag.State_Off
+            if index.flags() & Qt.ItemFlag.ItemIsEnabled:
+                check.state |= QStyle.StateFlag.State_Enabled
+            if opt.state & QStyle.StateFlag.State_HasFocus:
+                check.state |= QStyle.StateFlag.State_HasFocus
+            opt.widget.style().drawControl(QStyle.ControlElement.CE_CheckBox, check, painter, opt.widget)
+        else:
+            super().paint(painter, opt, index)
+        painter.save()
+        painter.setPen(QColor(GRID))
+        painter.drawLine(option.rect.bottomLeft(), option.rect.bottomRight())
+        painter.restore()
+
+    def editorEvent(self, event, model, option, index):
+        if index.column() != SessionOverviewPanel.INCLUDE_COLUMN:
+            return super().editorEvent(event, model, option, index)
+        if not index.flags() & Qt.ItemFlag.ItemIsEnabled or not index.flags() & Qt.ItemFlag.ItemIsUserCheckable:
+            return False
+        if event.type() in (QEvent.Type.MouseButtonPress, QEvent.Type.MouseButtonDblClick, QEvent.Type.MouseButtonRelease):
+            if event.button() != Qt.MouseButton.LeftButton or not self.checkbox_rect(option, option.widget).contains(event.position().toPoint()):
+                return False
+            if event.type() != QEvent.Type.MouseButtonRelease:
+                return True
+        elif event.type() == QEvent.Type.KeyPress:
+            if event.key() not in (Qt.Key.Key_Space, Qt.Key.Key_Select):
+                return False
+        else:
+            return False
+        state = Qt.CheckState.Unchecked if index.data(Qt.ItemDataRole.CheckStateRole) == Qt.CheckState.Checked.value else Qt.CheckState.Checked
+        return model.setData(index, state, Qt.ItemDataRole.CheckStateRole)
 
 
 class SessionOverviewPanel(QWidget):
@@ -32,52 +113,83 @@ class SessionOverviewPanel(QWidget):
         self.included_laps = set()
         self.navigation_ranges = ()
         layout = QVBoxLayout(self)
-        self.summary = QLabel('Open a recording to view session timings')
-        self.summary.setWordWrap(True)
-        self.summary.setStyleSheet('font-size: 14px; padding: 8px;')
-        layout.addWidget(self.summary)
-        self.differences = QCheckBox('Show individual sector differences to fastest valid lap')
-        self.differences.toggled.connect(self.render)
+        layout.setContentsMargins(14, 14, 14, 8)
+        layout.setSpacing(10)
+        cards = QHBoxLayout()
+        cards.setSpacing(10)
+        self.fastest_card = SummaryCard('Fastest lap', FASTER)
+        self.theoretical_card = SummaryCard('Theoretical best', BEST)
+        self.average_card = SummaryCard('Average lap')
+        self.deviation_card = SummaryCard('Standard deviation')
+        for card in (self.fastest_card, self.theoretical_card, self.average_card, self.deviation_card):
+            cards.addWidget(card, 1)
+        layout.addLayout(cards)
         controls = QHBoxLayout()
-        controls.addWidget(self.differences)
+        controls.setSpacing(0)
+        self.sector_times = QPushButton('Sector Times')
+        self.differences = QPushButton('Sector Deltas')
+        self.sector_mode = QButtonGroup(self)
+        for button in (self.sector_times, self.differences):
+            button.setCheckable(True)
+            button.setObjectName('sectorMode')
+            button.setStyleSheet('QPushButton#sectorMode { padding: 6px 12px; border-radius: 0; }')
+            self.sector_mode.addButton(button)
+            controls.addWidget(button)
+        self.sector_times.setChecked(True)
+        self.differences.toggled.connect(self.render)
         controls.addStretch()
-        self.reset_button = QPushButton('Reset selection')
+        self.reset_button = QPushButton('Reset Selection')
         self.reset_button.clicked.connect(self.reset_selection)
         controls.addWidget(self.reset_button)
         layout.addLayout(controls)
-        self.statistics = QLabel('Mean: —     Median: —     Population σ: —     Included: 0')
-        self.statistics.setStyleSheet('padding: 6px; font-size: 13px;')
-        self.statistics.setWordWrap(True)
-        layout.addWidget(self.statistics)
-        legend = QLabel('Purple · session best valid sector    Green · faster    Red · slower    Grey · equal / unavailable\n'
-                        'Valid = completed, positive recorded time consistent with lap boundaries; initial lap excluded. '
-                        'No explicit validity flag is recorded. — = unavailable.\n'
-                        'Double-click a sector to inspect it in Driving, or a total lap time for the full lap.')
-        legend.setWordWrap(True)
-        legend.setStyleSheet('color: #A1A1AA; padding: 8px;')
-        layout.addWidget(legend)
+        legend_row = QHBoxLayout()
+        legend_row.setSpacing(12)
+        for label, color in (('● Best sector', BEST), ('● Faster', FASTER),
+                             ('● Slower', TIMING_COLORS['red']), ('— Equal / unavailable', SECONDARY)):
+            legend = QLabel(label)
+            legend.setStyleSheet(f'font-size: 11px; color: {color};')
+            legend_row.addWidget(legend)
+        legend_row.addStretch()
+        self.validity_note = QLabel('Validity inferred ⓘ')
+        self.validity_note.setStyleSheet(f'font-size: 11px; color: {SECONDARY};')
+        self.validity_note.setToolTip('No explicit lap-validity flag is recorded. Validity is inferred from a positive recorded lap time consistent with complete lap boundaries. Initial/pit-out, incomplete and invalid laps are excluded from statistics.')
+        legend_row.addWidget(self.validity_note)
+        layout.addLayout(legend_row)
         self.table = QTableWidget(0, 7)
-        self.table.setHorizontalHeaderLabels(['Lap number', 'Sector 1', 'Sector 2', 'Sector 3', 'Total lap time', 'Total time difference', 'Include'])
+        self.table.setHorizontalHeaderLabels(['Lap', 'S1', 'S2', 'S3', 'Lap Time', 'Delta', 'Include'])
         self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
         self.table.horizontalHeader().setSectionResizeMode(self.INCLUDE_COLUMN, QHeaderView.ResizeMode.Fixed)
         self.table.setColumnWidth(self.INCLUDE_COLUMN, 70)
         self.table.horizontalHeaderItem(self.INCLUDE_COLUMN).setToolTip('Include in lap consistency analysis')
         self.table.verticalHeader().hide()
+        self.table.verticalHeader().setDefaultSectionSize(36)
+        self.table.setMinimumHeight(140)
+        self.table.setShowGrid(False)
+        self.table.setItemDelegate(OverviewTableDelegate(self.table))
+        self.table.setStyleSheet(f'QTableWidget {{ font-size: 13px; }} QTableWidget::item {{ padding: 0 10px; }} QHeaderView::section {{ border: none; border-bottom: 1px solid {BORDER}; padding: 8px 10px; font-size: 11px; font-weight: 600; color: {SECONDARY}; }}')
+        self.table.setToolTip('Double-click S1–S3 for sector comparison in Driving, or Lap Time for full-lap comparison. Include controls statistical selection only.')
+        self.table.horizontalHeader().setMinimumSectionSize(65)
+        for column in range(7):
+            alignment = Qt.AlignmentFlag.AlignLeft if column == 0 else Qt.AlignmentFlag.AlignCenter if column == 6 else Qt.AlignmentFlag.AlignRight
+            self.table.horizontalHeaderItem(column).setTextAlignment(alignment | Qt.AlignmentFlag.AlignVCenter)
         self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         self.table.setSelectionMode(QAbstractItemView.SelectionMode.NoSelection)
-        self.table.setStyleSheet('QTableWidget { background: #242428; gridline-color: #3F3F46; } '
-                                 'QHeaderView::section { background: #2B2B30; color: #F4F4F5; padding: 10px; border: 1px solid #3F3F46; }')
+        self.table.setAlternatingRowColors(True)
+        self.table.setMouseTracking(True)
         self.table.itemChanged.connect(self.inclusion_changed)
         self.table.cellDoubleClicked.connect(self.activate_cell)
         self.progression_figure = create_progression_figure()
         self.progression_canvas = FigureCanvasQTAgg(self.progression_figure)
-        self.progression_canvas.setMinimumHeight(180)
+        self.progression_canvas.setMinimumHeight(240)
         self.progression_canvas.setToolTip('Grey crosses are excluded; untimed laps have no point. The green ring always marks the fastest valid lap.')
         self.splitter = QSplitter(Qt.Orientation.Vertical)
         self.splitter.addWidget(self.table)
         self.splitter.addWidget(self.progression_canvas)
         self.splitter.setChildrenCollapsible(False)
-        self.splitter.setSizes([400, 260])
+        self.splitter.setHandleWidth(4)
+        self.splitter.setStretchFactor(0, 1)
+        self.splitter.setStretchFactor(1, 1)
+        self.splitter.setSizes([330, 350])
         layout.addWidget(self.splitter, 1)
 
     def set_recording(self, data, laps):
@@ -86,9 +198,12 @@ class SessionOverviewPanel(QWidget):
         self.navigation_ranges = tuple(sector_navigation_ranges(data, lap) for lap in laps)
         self.included_laps = set(calculate_consistency(self.result).included_laps)
         result = self.result
-        fastest = f'Lap {result.reference.number} · {timing(result.reference.total)}' if result.reference else '—'
-        self.summary.setText(f'Fastest valid lap: {fastest}     |     Theoretical best: {timing(result.theoretical_best)}'
-                             f'     |     Completed valid laps: {result.valid_count}')
+        reference = result.reference
+        self.fastest_card.set_metric(timing(reference.total) if reference else '—',
+                                     f'Lap {reference.number} · {result.valid_count} valid laps' if reference else 'No valid completed lap')
+        difference = (f'{result.theoretical_best-reference.total:+.3f} s vs fastest'
+                      if reference and result.theoretical_best is not None else 'Sector timings unavailable')
+        self.theoretical_card.set_metric(timing(result.theoretical_best), difference)
         self.render()
         self.update_statistics()
 
@@ -103,10 +218,11 @@ class SessionOverviewPanel(QWidget):
             best_lap = lap is reference
             label = f'{lap.number} · BEST' if best_lap else f'{lap.number}'
             if not lap.valid:
-                label += f' · {lap.status}'
+                status = {'Out lap / initial partial': 'Out lap', 'Invalid / untimed': 'Invalid / untimed'}.get(lap.status, lap.status)
+                label += f' · {status}'
             sector_deltas, total_delta = timing_differences(lap, reference)
             values = [label]
-            colors = ['grey']
+            colors = ['green' if best_lap else 'grey']
             for i, value in enumerate(lap.sectors):
                 ref = reference.sectors[i] if reference else None
                 delta = sector_deltas[i]
@@ -114,12 +230,16 @@ class SessionOverviewPanel(QWidget):
                 colors.append(sector_color(value, ref, result.best_sectors[i], lap.valid))
             delta = total_delta
             values.extend([timing(lap.total), '—' if delta is None else f'{delta:+.3f} s'])
-            colors.extend(['purple' if best_lap else 'grey',
+            colors.extend(['green' if best_lap else 'grey',
                            'grey' if delta is None or abs(delta) < .0005 else 'green' if delta < 0 else 'red'])
             for column, (value, color) in enumerate(zip(values, colors)):
                 item = QTableWidgetItem(value)
-                item.setForeground(QColor(PALETTE[color]))
-                item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+                item.setForeground(QColor(TIMING_COLORS[color]))
+                item.setTextAlignment((Qt.AlignmentFlag.AlignLeft if column == 0 else Qt.AlignmentFlag.AlignRight) | Qt.AlignmentFlag.AlignVCenter)
+                if column > 0:
+                    font = QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont)
+                    font.setPixelSize(13)
+                    item.setFont(font)
                 tooltip = '\n'.join((lap.status, *lap.issues))
                 if 1 <= column <= 3:
                     available = reference is not None and self.navigation_ranges[row][column-1] is not None
@@ -132,7 +252,7 @@ class SessionOverviewPanel(QWidget):
                     item.setData(Qt.ItemDataRole.UserRole, 'lap')
                 item.setToolTip(tooltip)
                 if best_lap:
-                    item.setBackground(QColor('#34263F'))
+                    item.setBackground(QColor(SELECTED))
                     font = item.font()
                     font.setBold(True)
                     item.setFont(font)
@@ -142,6 +262,8 @@ class SessionOverviewPanel(QWidget):
             check.setFlags(Qt.ItemFlag.ItemIsUserCheckable | (Qt.ItemFlag.ItemIsEnabled if lap.valid else Qt.ItemFlag.NoItemFlags))
             check.setCheckState(Qt.CheckState.Checked if lap.number in self.included_laps else Qt.CheckState.Unchecked)
             check.setToolTip('Include in consistency analysis' if lap.valid else f'Excluded: {lap.status}')
+            if best_lap:
+                check.setBackground(QColor(SELECTED))
             self.table.setItem(row, self.INCLUDE_COLUMN, check)
         self.table.blockSignals(False)
 
@@ -166,8 +288,8 @@ class SessionOverviewPanel(QWidget):
         self.consistency = calculate_consistency(self.result, self.included_laps)
         result = self.consistency
         deviation = '—' if result.population_stddev is None else f'{result.population_stddev:.3f} s'
-        self.statistics.setText(f'Mean: {timing(result.mean)}     |     Median: {timing(result.median)}'
-                                f'     |     Population σ: {deviation}     |     Included: {result.count}')
+        self.average_card.set_metric(timing(result.mean), f'Median {timing(result.median)}')
+        self.deviation_card.set_metric(deviation, f'{result.count} laps selected')
         draw_progression(self.progression_figure, self.result, result)
 
     def activate_cell(self, row, column):

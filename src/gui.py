@@ -1,7 +1,7 @@
 """PySide6 analysis workspace; calculations and renderers remain independent."""
 from pathlib import Path
 from session_overview import SessionOverviewPanel
-from theme import STYLESHEET, COLORS, TEXT
+from theme import STYLESHEET, COLORS, TEXT, SELECTED, FASTER, SLOWER, apply_theme
 from map_widget import CircuitPanel
 from gg_plot import create_gg_figure, draw_gg
 from gg_process import verify_signs
@@ -47,6 +47,7 @@ class TelemetryWindow(QMainWindow):
         super().__init__()
         self.setWindowTitle(f'LMU Telemetry Analyzer v{VERSION}')
         self.resize(1600, 1050)
+        apply_theme(QApplication.instance())
         self.setStyleSheet(STYLESHEET)
         self.data, self.laps, self.database = None, [], None
         self.output_dir, self.loader, self.pending_lap = output_dir, None, None
@@ -388,7 +389,7 @@ class TelemetryWindow(QMainWindow):
                 font = item.font()
                 font.setBold(True)
                 item.setFont(font)
-                item.setBackground(QColor('#223A30'))
+                item.setBackground(QColor(SELECTED))
                 item.setForeground(QColor(COLORS['Throttle Pos']))
             self.lap_list.addItem(item)
             self.selected_lap.addItem(label)
@@ -436,7 +437,7 @@ class TelemetryWindow(QMainWindow):
             else:
                 delta = selected['duration'] - reference['duration']
                 text = f'Δ total {delta:+.3f} s'
-                color = '#FF5C5C' if delta > 0 else '#42D392' if delta < 0 else TEXT
+                color = SLOWER if delta > 0 else FASTER if delta < 0 else TEXT
         self.comparison_summary.setText(summary)
         self.total_delta.setText(text)
         self.total_delta.setWordWrap(True)
