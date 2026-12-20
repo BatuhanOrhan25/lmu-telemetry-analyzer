@@ -11,6 +11,7 @@ import sys
 
 from packaging.requirements import Requirement
 from packaging.utils import canonicalize_name
+from upstream_notices import NOTICE_CONTEXT_PARTS, verified_index
 
 ROOT = Path(__file__).resolve().parents[1]
 APP_NAME = 'LMU-Telemetry-Analyzer-v0.3.0'
@@ -18,7 +19,7 @@ QT_BINDINGS = {'QtCore', 'QtGui', 'QtWidgets', 'QtSvg'}
 QT_LIBRARIES = {'Core', 'Gui', 'Widgets', 'Svg', 'OpenGL'}
 QT_PLUGINS = {'qwindows', 'qminimal', 'qoffscreen', 'qjpeg', 'qgif', 'qico', 'qsvg', 'qsvgicon', 'qmodernwindows'}
 # No compiler tools, QML, WebEngine, PDF, SQL, multimedia or GPL-only add-ons.
-FORBIDDEN_PARTS = {'data', '.git', '.aws', '.codex', '.agents', '.venv', '.release-venv', 'tests', '__pycache__'}
+FORBIDDEN_PARTS = {'data', '.git', '.aws', '.codex', '.agents', '.venv', '.release-venv', 'tests', 'examples', '__pycache__'}
 
 
 def digest(path):
@@ -216,6 +217,14 @@ def filter_qt_entries(entries):
 
 def inspect_bundle(folder):
     violations = []
+    upstream_prefix = ('licenses', 'qt-upstream')
+    notices = {}
+    present_notices = set()
+    if (folder / 'licenses/qt-upstream').exists():
+        try:
+            notices = verified_index(ROOT)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            violations.append(f'Invalid upstream notice provenance: {error}')
     for path in folder.rglob('*'):
         relative = path.relative_to(folder)
         if path.is_symlink():
@@ -223,10 +232,18 @@ def inspect_bundle(folder):
             continue
         if not path.is_file():
             continue
-        if any(part.lower() in FORBIDDEN_PARTS for part in relative.parts):
-            # mpl-data and timezone package data do not have a standalone "data" path.
+        verified_notice = False
+        if relative.parts[:2] == upstream_prefix:
+            name = Path(*relative.parts[2:]).as_posix()
+            present_notices.add(name)
+            expected = notices.get(name)
+            verified_notice = expected is not None and digest(path) == expected
+            if not verified_notice:
+                violations.append(f'Unverified or changed upstream licensing file: {relative}')
+        forbidden = {part.lower() for part in relative.parts} & FORBIDDEN_PARTS
+        if forbidden and not (verified_notice and forbidden <= NOTICE_CONTEXT_PARTS):
             violations.append(f'Development/personal directory forbidden: {relative}')
-        if path.suffix.lower() in {'.duckdb', '.db', '.pem', '.key', '.pfx', '.env', '.spec', '.pyc'}:
+        if path.name.lower() == '.env' or path.suffix.lower() in {'.duckdb', '.db', '.pem', '.key', '.pfx', '.env', '.spec', '.pyc'}:
             violations.append(f'Forbidden file: {relative}')
         # Qt libraries are an allowlist; newly introduced modules stop the build.
         match = re.fullmatch(r'Qt6([A-Za-z0-9]+)\.dll', path.name, re.I)
@@ -237,6 +254,8 @@ def inspect_bundle(folder):
             violations.append(f'Unapproved Qt Python binding: {relative}')
         if 'plugins' in relative.parts and 'PySide6' in relative.parts and path.suffix.lower() == '.dll' and path.stem.lower() not in QT_PLUGINS:
             violations.append(f'Unapproved Qt plugin: {relative}')
+    for name in sorted(notices.keys() - present_notices):
+        violations.append(f'Missing verified upstream licensing file: licenses/qt-upstream/{name}')
     return violations
 
 

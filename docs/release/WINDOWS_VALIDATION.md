@@ -269,3 +269,32 @@ publication checks to make a wrong-interpreter test pass. An interpreter mismatc
 or missing required distribution fails the new diagnostics rather than falling
 back to system Python. Manually commit/push the fix and start a new Actions run;
 rerunning a job from the old commit does not incorporate this change.
+
+## Upstream notice paths versus project development/private paths
+
+Qt source archives legitimately contain licenses and attribution records beneath
+`tests`, `data` and `examples`. These words do not make a verified licensing document
+personal telemetry or application development material.
+
+The pinned-source fetcher now generates `licenses/qt-upstream/notice-inventory.json`
+from the checksum-verified archives. Each record binds a legal/attribution path and
+its exact bytes to a source component, version and archive SHA-256. Strict staging
+copies that curated inventory and its verified records; it does not copy an arbitrary
+upstream directory wholesale. Original repository licensing files are not deleted or
+renamed. Legacy example assets accidentally collected because their names contained
+“license” remain in the repository, but are not treated as legal documents or staged
+as notices. Full upstream archives remain intact for source delivery.
+
+Only files under the exact `licenses/qt-upstream/` destination that match the trusted
+repository inventory may use upstream `tests`/`data`/`examples` path contexts. Missing,
+changed or unlisted records block validation. Editing the inventory inside a bundle
+cannot approve its contents. Sensitive paths such as `.aws`, virtual environments,
+Git/IDE metadata, symlinks and forbidden file types still fail independently; project
+`data`, `tests` and `examples` directories and other license folders receive no such
+exception. A matching upstream-notice inventory proves notice provenance/integrity,
+not Windows library source correspondence or release approval.
+
+After applying this correction, manually commit/push the reviewed validation files
+and start a **new** workflow run. The normal clean PyInstaller build and verified
+source-fetch step regenerate notice provenance and staging. Do not delete licensing
+files to fix an old staged payload, and do not clear pending publication approvals.

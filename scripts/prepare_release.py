@@ -13,6 +13,8 @@ import sys
 import zipfile
 from urllib.parse import urlsplit, parse_qs
 
+from upstream_notices import copy_verified_notices
+
 from release_support import (APP_NAME, ROOT, collect_licenses, describe_notices, digest,
                              dump, inspect_bundle, inventory)
 
@@ -167,7 +169,7 @@ def stage(bundle, sources, evidence):
     records = collect_licenses(bundle / 'licenses/third-party')
     for name in ('LGPL-3.0.txt', 'GPL-3.0.txt'):
         shutil.copyfile(ROOT / 'licenses' / name, bundle / 'licenses' / name)
-    shutil.copytree(ROOT / 'licenses/qt-upstream', bundle / 'licenses/qt-upstream', dirs_exist_ok=True)
+    copy_verified_notices(ROOT, bundle / 'licenses/qt-upstream')
     describe_notices(records, bundle / 'THIRD_PARTY_NOTICES.md', windows=True)
     python_license = Path(sys.base_prefix) / 'LICENSE.txt'
     if not python_license.is_file():
@@ -203,6 +205,8 @@ def stage(bundle, sources, evidence):
 
 def publication_blockers(bundle, sources, evidence, approval):
     blockers = inspect_bundle(bundle)
+    if not (bundle / 'licenses/qt-upstream').is_dir():
+        blockers.append('Missing required Qt upstream licensing directory')
     steps_file = evidence / 'validation-steps.json'
     if steps_file.is_file():
         steps = json.loads(steps_file.read_text(encoding='utf-8'))
@@ -281,7 +285,7 @@ def package(bundle, sources, evidence, output, approval_path):
             if path.name not in AUDIT_ONLY_FILES:
                 archive.write(path, 'build-info/' + path.name)
         for pattern in ('src/*.py', 'scripts/fetch_release_sources.py', 'scripts/prepare_release.py',
-                        'scripts/release_support.py', 'scripts/smoke_windows_build.py', 'scripts/run_validation_step.py',
+                        'scripts/release_support.py', 'scripts/smoke_windows_build.py', 'scripts/run_validation_step.py', 'scripts/upstream_notices.py',
                         'packaging/hooks/*.py', 'packaging/windows.spec', 'packaging/release/*.json',
                         'tests/test_*.py', 'docs/release/*.md', 'requirements*.txt', 'src/requirements.txt'):
             for path in sorted(ROOT.glob(pattern)):
