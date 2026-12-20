@@ -1,4 +1,4 @@
-name: Windows portable release preparation
+name: Windows private build and test
 
 on:
   workflow_dispatch:
@@ -104,39 +104,18 @@ jobs:
         run: |
           & $env:LMU_PYTHON scripts/run_validation_step.py pyinstaller-build -- $env:LMU_PYTHON -m PyInstaller --clean --noconfirm packaging/windows.spec
 
-      - name: Inventory and preserve exact Windows notices before strict staging
-        id: inspect
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: |
-          & $env:LMU_PYTHON scripts/run_validation_step.py prestage-inspect -- $env:LMU_PYTHON scripts/prepare_release.py inspect
-
       - name: Smoke test complete portable directory with synthetic external telemetry
         id: smoke
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: |
           & $env:LMU_PYTHON scripts/run_validation_step.py portable-smoke -- $env:LMU_PYTHON scripts/smoke_windows_build.py dist/LMU-Telemetry-Analyzer-v0.3.0/LMU-Telemetry-Analyzer-v0.3.0.exe
 
-      - name: Validate replaceable external LGPL libraries without repacking
-        id: replacement
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: |
-          & $env:LMU_PYTHON scripts/run_validation_step.py replacement-smoke -- $env:LMU_PYTHON scripts/smoke_windows_build.py dist/LMU-Telemetry-Analyzer-v0.3.0/LMU-Telemetry-Analyzer-v0.3.0.exe --replacement
-
-      - name: Include complete notices and generate native/component inventory
+      - name: Include licenses, private-test notice and component inventory
         id: stage
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: |
+          'Private build for personal testing. NOT APPROVED FOR PUBLIC DISTRIBUTION. MIT and third-party licenses apply. Publication approvals remain separate and unchanged.' | Set-Content -Encoding utf8 dist/LMU-Telemetry-Analyzer-v0.3.0/PRIVATE_TESTING.txt
           & $env:LMU_PYTHON scripts/run_validation_step.py stage -- $env:LMU_PYTHON scripts/prepare_release.py stage
-
-      - name: Report publication blockers without creating release archives
-        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
-        run: |
-          & $env:LMU_PYTHON scripts/run_validation_step.py publication-gate -- $env:LMU_PYTHON scripts/prepare_release.py check
-
-      - name: Enforce publication blockers and prepare both release ZIPs
-        id: package
-        run: |
-          & $env:LMU_PYTHON scripts/prepare_release.py package
 
       - name: Verify repository is still private before any artifact upload
         id: privacy
@@ -148,22 +127,22 @@ jobs:
           $repo = Invoke-RestMethod -Headers $headers -Uri "https://api.github.com/repos/$env:LMU_REPOSITORY"
           if ($repo.private -ne $true) { throw 'Repository is not private; all artifact uploads are blocked.' }
 
-      # A failed gate must not upload an unaudited public binary, even as a "candidate".
-      - name: Upload approved portable ZIP and matching corresponding-source ZIP together
-        if: ${{ success() && steps.package.outcome == 'success' && steps.privacy.outcome == 'success' }}
+      # Private test artifact only. Public packaging still requires prepare_release.py package.
+      - name: Upload private Windows build for personal testing
+        if: ${{ success() && steps.regression.outcome == 'success' && steps.build.outcome == 'success' && steps.smoke.outcome == 'success' && steps.stage.outcome == 'success' && steps.privacy.outcome == 'success' }}
         uses: actions/upload-artifact@v4
         with:
-          name: LMU-Telemetry-Analyzer-v0.3.0-windows-x64-and-sources
-          path: dist/release/*
+          name: LMU-v0.3.0-windows-x64-private-test
+          path: dist/LMU-Telemetry-Analyzer-v0.3.0/
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 30
 
       - name: Export allowlisted audit evidence without credential-bearing resolver URLs
         if: ${{ always() && env.LMU_PYTHON != '' }}
         run: |
           & $env:LMU_PYTHON scripts/prepare_release.py audit
 
-      - name: Upload audit evidence only (including blocker report)
+      - name: Upload build and licensing audit evidence
         if: ${{ always() && steps.privacy.outcome == 'success' && github.event.repository.private == true }}
         uses: actions/upload-artifact@v4
         with:

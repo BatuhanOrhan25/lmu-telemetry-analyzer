@@ -29,6 +29,11 @@ is supplied. The maintainer must put the two cleared ZIPs and checksum file on t
 same actual release page when publishing manually, after the publication gate is
 cleared. The workflow never creates tags or GitHub Releases.
 
+Private CI builds are a separate personal-testing path. They include the application
+licenses/notices but do not grant public release approval. The private workflow does
+not call the public `check` or `package` commands; the source-delivery and replacement
+requirements in this document remain applicable when preparing public distribution.
+
 ## Exact sources and provenance
 
 The checked-in `packaging/release/source-manifest.json` pins official QtBase,

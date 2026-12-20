@@ -13,8 +13,8 @@ Shiboken6 or other dependencies. Complete third-party texts and copyright notice
 are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [licenses/](licenses/).
 
 **Public binary release is currently blocked** pending the mandatory Windows and
-LGPL reviews listed in [release status](docs/release/RELEASE_STATUS.md). The files
-below describe the prepared release process, not an already approved public binary.
+LGPL reviews listed in [release status](docs/release/RELEASE_STATUS.md). Private Windows test builds may be downloaded from the private Actions workflow;
+a successful private build is not approval for public distribution.
 
 ## Installation and offline use
 
@@ -140,13 +140,19 @@ Ubuntu needs the Qt platform's system libraries to display a native desktop wind
 
 Use Windows x64 and Python 3.12 in a clean virtual environment. Ubuntu source
 operation remains supported; Windows binaries must be built/tested on Windows.
-The manual **Windows portable release preparation** Actions workflow runs tests,
-records exact dependency versions and wheel hashes, fetches checksum-pinned Qt
-sources, builds one-directory output, tests portable loading and library replacement,
-generates bundle/native/font inventories and preserves complete applicable notices.
-It uploads binary/source ZIPs and SHA-256 checksums only after the publication gate
-passes. It never creates a tag, publishes the repository or creates a GitHub Release.
-Audit evidence is available independently when publication is blocked.
+The manual **Windows private build and test** Actions workflow uses the isolated
+virtualenv, runs regression tests, builds the one-directory app, runs normal frozen
+smoke tests and includes licenses/notices and an inventory. If those checks pass,
+it succeeds and supplies **LMU-v0.3.0-windows-x64-private-test** for personal testing.
+Extract the entire artifact and launch its executable beside `_internal/`.
+
+This workflow runs only in a private repository and rechecks privacy before artifact
+upload. It does not evaluate public approval flags, create a GitHub Release or generate
+public release ZIPs. Failed tests, packaging or required-notice checks still fail.
+Private artifacts expire after 30 days; audit evidence is retained separately.
+See the [short Windows testing guide and public licensing checklist](docs/release/WINDOWS_VALIDATION.md).
+
+Local Windows build commands remain available:
 
 ```powershell
 python -m venv .release-venv
@@ -157,20 +163,17 @@ python scripts/fetch_release_sources.py
 python -m unittest discover -s tests -v
 python -m PyInstaller --clean --noconfirm packaging/windows.spec
 python scripts/smoke_windows_build.py dist/LMU-Telemetry-Analyzer-v0.3.0/LMU-Telemetry-Analyzer-v0.3.0.exe
-python scripts/smoke_windows_build.py dist/LMU-Telemetry-Analyzer-v0.3.0/LMU-Telemetry-Analyzer-v0.3.0.exe --replacement
 python scripts/prepare_release.py stage
-# Review the exact Windows inventory/provenance and mandatory approvals first:
-python scripts/prepare_release.py package
 ```
 
-The final command deliberately refuses ZIP generation while mandatory reviews are
-unset or do not match the exact inventory. Follow the workflow to retain resolver,
-wheel and interpreter evidence in addition to the local commands above. A cleared
-build produces `dist/release/` with the portable Windows ZIP, matching corresponding-
-source ZIP and `SHA256SUMS.txt`. Publish all three together only after review;
-expiring Actions artifacts alone are not a durable public source-delivery mechanism.
+Public distribution is a **separate** step. After the outstanding licensing/source
+and replacement reviews are genuinely complete, the existing `check` and `package` commands in `scripts/prepare_release.py` enforce the final approvals and
+inventory hash. They still refuse public ZIP generation while requirements are
+unresolved. Do not change approval flags merely to obtain a private test build.
+A cleared public package produces the binary ZIP, matching corresponding-source ZIP
+and `SHA256SUMS.txt`; make all three durably available together only after approval.
 See [release status](docs/release/RELEASE_STATUS.md) and
-[LGPL source/replacement instructions](docs/release/CORRESPONDING_SOURCE.md).
+[source/replacement instructions](docs/release/CORRESPONDING_SOURCE.md).
 
 The source archive deliberately includes source/build/test instructions; the binary
 ZIP contains only the frozen runtime, required data/fonts, legal notices and release

@@ -21,8 +21,9 @@ copyrights/licenses are separate. The prior v0.2 audit did not approve binary re
 * Portable one-directory spec, external LGPL Python/native libraries, complete-directory
   smoke/replacement probe, file provenance, PE imports, font notices, checksums and
   coordinated binary/source ZIP generation, with a fail-closed publication gate.
-* Binary upload is disabled on any mandatory unresolved approval. Audit evidence may
-  be downloaded separately; labeling a binary "candidate" is not a compliance waiver.
+* Public release packaging remains blocked by unresolved approvals. The separate
+  private build workflow may succeed and supply a personal-testing artifact with
+  licenses/notices, without granting any public licensing or publication approval.
 
 ## Mandatory unresolved publication blockers
 
@@ -95,14 +96,16 @@ Native Windows PE inventory generation, Windows smoke/replacement execution,
 actual rebuilt-library compatibility, non-administrator behavior and final public
 source-hosting checks remain **unverified and publication-blocking**.
 
-## Next step: private Windows validation
+## Private testing is separate from public approval
 
-Follow [WINDOWS_VALIDATION.md](WINDOWS_VALIDATION.md) for the exact Actions dispatch,
-evidence review, local gaming-PC build and manual test procedure. The workflow now
-retains pre-staging inventory and Windows notices independently of smoke success,
-source integrity records, explicit run identity and validation logs/exit statuses.
-It checks repository privacy before artifact upload. Existing publication checks
-remain active, and unresolved approvals still prevent binary ZIP/upload generation.
-No unapproved binary artifact is supplied for PC testing; local builds must be
-identified and reviewed separately from the CI-built payload. All four publication
-blockers above remain unresolved until the required Windows evidence is reviewed.
+Follow [WINDOWS_VALIDATION.md](WINDOWS_VALIDATION.md) for the short testing procedure
+and outstanding licensing checklist. The **Windows private build and test** workflow
+runs regression tests, builds the portable app, runs its normal smoke tests and stages
+licenses/notices and inventory. A successful run provides the private
+`LMU-v0.3.0-windows-x64-private-test` artifact for personal gaming-PC testing, plus
+separate audit evidence. Repository privacy checks remain in place.
+
+Public approval checks are not part of private CI success. The existing `check` and
+`package` commands still enforce them when public distribution is prepared separately.
+No approval is inferred from a green private build, and no review fields are changed.
+All four public publication blockers above remain open until their evidence is reviewed.
