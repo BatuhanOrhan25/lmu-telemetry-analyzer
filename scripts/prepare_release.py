@@ -24,7 +24,7 @@ EVIDENCE_FILES = {
 }
 BUNDLE_EVIDENCE_FILES = EVIDENCE_FILES - {'bundle-inventory.json', 'bundle-policy.json',
                                          'publication-gate.json', 'approved-review.json'}
-AUDIT_ONLY_FILES = {'run-context.json', 'validation-steps.json', 'source-manifest.json',
+AUDIT_ONLY_FILES = {'run-context.json', 'validation-steps.json', 'python-environment.json', 'source-manifest.json',
                     'source-inventory.json', 'source-verification.json', 'windows-THIRD_PARTY_NOTICES.md',
                     'windows-notices.zip', 'prestage-bundle-inventory.json', 'prestage-bundle-policy.json',
                     'source-fetch.log', 'regression.log', 'pyinstaller-build.log',
@@ -80,6 +80,8 @@ def collect_build_info(evidence):
     import shiboken6
     versions = {
         'python': sys.version, 'python_build': platform.python_build(),
+        'python_executable': sys.executable, 'python_prefix': sys.prefix,
+        'python_base_prefix': sys.base_prefix,
         'platform': platform.platform(), 'qt_runtime': QtCore.qVersion(),
         'qt_build': QtCore.QLibraryInfo.build(),
         'pyside': metadata.version('PySide6-Essentials'),
@@ -142,6 +144,8 @@ def record_run_context(evidence):
               'run_id': os.environ.get('LMU_RUN_ID'), 'run_attempt': os.environ.get('LMU_RUN_ATTEMPT'),
               'runner_os': os.environ.get('RUNNER_OS'), 'runner_image': os.environ.get('ImageOS'),
               'runner_image_version': os.environ.get('ImageVersion'), 'python': sys.version}
+    values['python_executable'] = sys.executable
+    values['python_prefix'] = sys.prefix
     dump(evidence / 'run-context.json', values)
 
 

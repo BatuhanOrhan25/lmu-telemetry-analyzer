@@ -2,6 +2,7 @@
 from pathlib import Path
 import io
 import json
+import os
 import sys
 import tarfile
 import tempfile
@@ -118,6 +119,49 @@ class ReleasePreparationTests(unittest.TestCase):
 
 
 class WindowsEvidenceTests(unittest.TestCase):
+    def test_bare_python_uses_wrapper_interpreter_despite_conflicting_path(self):
+        from run_validation_step import run_step, resolve_command
+        with tempfile.TemporaryDirectory(prefix='lmu interpreter test ') as directory:
+            root = Path(directory)
+            fake = root / 'wrong Python'
+            fake.mkdir()
+            executable = fake / 'python'
+            executable.write_text('#!/bin/sh\nexit 97\n')
+            executable.chmod(0o755)
+            (fake / 'python.exe').write_text('Not a Python executable')
+            evidence = root / 'evidence'
+            with patch.dict(os.environ, {'PATH': str(fake)}):
+                os.environ.pop('LMU_PYTHON', None)
+                code = run_step('regression', ['python', '-c',
+                    'import json,sys; print(json.dumps({"child_executable":sys.executable,"prefix":sys.prefix}))'], evidence)
+            self.assertEqual(code, 0)
+            text = (evidence / 'regression.log').read_text()
+            child = json.loads(text.splitlines()[-1])
+            self.assertEqual(child['child_executable'], sys.executable)
+            self.assertEqual(child['prefix'], sys.prefix)
+            report = json.loads((evidence / 'validation-steps.json').read_text())['regression']
+            self.assertEqual(report['command_executable'], sys.executable)
+            self.assertEqual(resolve_command(['python.exe', '-m', 'PyInstaller'])[0], sys.executable)
+            self.assertEqual(resolve_command(['portable-app.exe']), ['portable-app.exe'])
+
+    def test_interpreter_diagnostics_are_exported_and_wrong_interpreter_fails(self):
+        from run_validation_step import write_python_diagnostics, run_step
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            with patch.dict(os.environ):
+                os.environ.pop('LMU_PYTHON', None)
+                self.assertEqual(write_python_diagnostics(root), 0)
+            report = json.loads((root / 'python-environment.json').read_text())
+            self.assertEqual(report['executable'], sys.executable)
+            self.assertEqual(report['missing_dependencies'], [])
+            export_audit(root, root / 'export')
+            self.assertTrue((root / 'export/python-environment.json').exists())
+            with patch.dict(os.environ, {'LMU_PYTHON': str(root / 'wrong/python.exe')}):
+                self.assertEqual(write_python_diagnostics(root), 1)
+                with patch('run_validation_step.subprocess.Popen') as popen:
+                    self.assertNotEqual(run_step('regression', ['python', '-c', 'pass'], root), 0)
+                    popen.assert_not_called()
+
     def test_step_failure_keeps_log_and_exit_status(self):
         from run_validation_step import run_step
         with tempfile.TemporaryDirectory() as directory:

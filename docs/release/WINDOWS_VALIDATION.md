@@ -85,7 +85,7 @@ Expected evidence (some files are absent if their producing step failed):
 | Files | What to inspect |
 | --- | --- |
 | `run-context.json` | Correct private repository, commit, ref, run ID/attempt, runner image and Python version. Never mix evidence from different builds. |
-| `dependency-versions.txt`, `python-version.txt`, `pip-install-report.json`, `wheel-SHA256SUMS.txt` | Exact interpreter/distributions, actual install URLs/hashes and downloaded wheel hashes. Match the installed wheel hashes to the download ledger; do not infer identity from version alone. |
+| `python-environment.json`, `dependency-versions.txt`, `python-version.txt`, `pip-install-report.json`, `wheel-SHA256SUMS.txt` | Exact interpreter/distributions, actual install URLs/hashes and downloaded wheel hashes. Match the installed wheel hashes to the download ledger; do not infer identity from version alone. |
 | `source-manifest.json`, `source-inventory.json`, `source-verification.json`, `source-fetch.log` | All three archives present and matched to pinned SHA-256. `wheel_source_correspondence_approved` remains false deliberately: this is an integrity report, not a source-origin approval. |
 | `build-info.json`, `pyinstaller-provenance.json` | Qt/PySide/Shiboken build identity and origin of every collected file. Resolve unknown/native/system origins; check the exact wheel and source lineage. |
 | `prestage-bundle-inventory.json`, `prestage-bundle-policy.json` | Raw frozen inventory and violations even if strict staging later rejects the bundle. These do not approve distribution. |
@@ -131,26 +131,27 @@ exit code. The last check is expected to return 1 while publication is blocked.
 
 ```powershell
 python -m venv .release-venv
-.\.release-venv\Scripts\Activate.ps1
+$env:LMU_PYTHON = (Resolve-Path '.release-venv/Scripts/python.exe').Path
 New-Item -ItemType Directory -Force build/release-evidence, build/wheels | Out-Null
-python -m pip install --report build/release-evidence/pip-install-report.json -r requirements-build.txt
-python -m pip check
-python -m pip freeze --all | Out-File -Encoding utf8 build/release-evidence/dependency-versions.txt
-python -VV | Out-File -Encoding utf8 build/release-evidence/python-version.txt
-python -m pip download --only-binary=:all: --dest build/wheels -r requirements-build.txt
+& $env:LMU_PYTHON -m pip install --report build/release-evidence/pip-install-report.json -r requirements-build.txt
+& $env:LMU_PYTHON -m pip check
+& $env:LMU_PYTHON scripts/run_validation_step.py diagnostics
+& $env:LMU_PYTHON -m pip freeze --all | Out-File -Encoding utf8 build/release-evidence/dependency-versions.txt
+& $env:LMU_PYTHON -VV | Out-File -Encoding utf8 build/release-evidence/python-version.txt
+& $env:LMU_PYTHON -m pip download --only-binary=:all: --dest build/wheels -r requirements-build.txt
 Get-ChildItem build/wheels -File | ForEach-Object {
   "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)"
 } | Out-File -Encoding utf8 build/release-evidence/wheel-SHA256SUMS.txt
-python scripts/prepare_release.py context
-python scripts/run_validation_step.py source-fetch -- python scripts/fetch_release_sources.py
-python scripts/prepare_release.py sources
-python scripts/run_validation_step.py regression -- python -m unittest discover -s tests -v
-python scripts/run_validation_step.py pyinstaller-build -- python -m PyInstaller --clean --noconfirm packaging/windows.spec
-python scripts/run_validation_step.py prestage-inspect -- python scripts/prepare_release.py inspect
-python scripts/run_validation_step.py portable-smoke -- python scripts/smoke_windows_build.py dist/LMU-Telemetry-Analyzer-v0.3.0/LMU-Telemetry-Analyzer-v0.3.0.exe
-python scripts/run_validation_step.py replacement-smoke -- python scripts/smoke_windows_build.py dist/LMU-Telemetry-Analyzer-v0.3.0/LMU-Telemetry-Analyzer-v0.3.0.exe --replacement
-python scripts/run_validation_step.py stage -- python scripts/prepare_release.py stage
-python scripts/run_validation_step.py publication-gate -- python scripts/prepare_release.py check
+& $env:LMU_PYTHON scripts/prepare_release.py context
+& $env:LMU_PYTHON scripts/run_validation_step.py source-fetch -- $env:LMU_PYTHON scripts/fetch_release_sources.py
+& $env:LMU_PYTHON scripts/prepare_release.py sources
+& $env:LMU_PYTHON scripts/run_validation_step.py regression -- $env:LMU_PYTHON -m unittest discover -s tests -v
+& $env:LMU_PYTHON scripts/run_validation_step.py pyinstaller-build -- $env:LMU_PYTHON -m PyInstaller --clean --noconfirm packaging/windows.spec
+& $env:LMU_PYTHON scripts/run_validation_step.py prestage-inspect -- $env:LMU_PYTHON scripts/prepare_release.py inspect
+& $env:LMU_PYTHON scripts/run_validation_step.py portable-smoke -- $env:LMU_PYTHON scripts/smoke_windows_build.py dist/LMU-Telemetry-Analyzer-v0.3.0/LMU-Telemetry-Analyzer-v0.3.0.exe
+& $env:LMU_PYTHON scripts/run_validation_step.py replacement-smoke -- $env:LMU_PYTHON scripts/smoke_windows_build.py dist/LMU-Telemetry-Analyzer-v0.3.0/LMU-Telemetry-Analyzer-v0.3.0.exe --replacement
+& $env:LMU_PYTHON scripts/run_validation_step.py stage -- $env:LMU_PYTHON scripts/prepare_release.py stage
+& $env:LMU_PYTHON scripts/run_validation_step.py publication-gate -- $env:LMU_PYTHON scripts/prepare_release.py check
 ```
 
 Local `run-context.json` will not contain a GitHub run identity. Record your commit
@@ -244,3 +245,27 @@ The actual public-access check occurs when publication is separately authorized;
 while this repository remains private, do not claim that private artifact access
 satisfies public source availability. No tag, release, Pages deployment, upload to a
 public host or repository visibility change is part of this validation procedure.
+
+
+## Diagnosing interpreter mismatches
+
+The workflow bootstraps the venv with setup-python's explicit `python-path`, then
+uses the absolute `LMU_PYTHON` path for installation and every subsequent Python
+command. The validation wrapper also maps bare `python`/`python.exe` child commands
+to `sys.executable`; it never relies on Windows/PATH to reselect Python. Frozen
+application EXEs remain separate explicit executables, as required by the smoke test.
+
+After rerunning, verify that **Installing into**, **Python executable**, **Command
+executable** and `python-environment.json` all point to
+`.../.release-venv/Scripts/python.exe`. The JSON records installed dependency versions
+and missing required distributions; every step's JSON/log also identifies its
+interpreter. A hosted-toolcache **base_prefix** is normal for a venv; it must not be
+confused with the active `sys.executable` or environment `sys.prefix`. The active
+prefix should be `.release-venv`, distinct from the base prefix.
+
+If installation succeeded but validation cannot import NumPy/Pandas/DuckDB/PySide6
+or find PyInstaller, inspect these interpreter records first. Do not relax pins or
+publication checks to make a wrong-interpreter test pass. An interpreter mismatch
+or missing required distribution fails the new diagnostics rather than falling
+back to system Python. Manually commit/push the fix and start a new Actions run;
+rerunning a job from the old commit does not incorporate this change.
